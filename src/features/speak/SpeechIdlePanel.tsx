@@ -1,7 +1,8 @@
 import { AlertTriangle, Pencil } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { MicOrb } from '../../components/MicOrb';
-import { DEMO_UTTERANCES } from '../../data/demo';
+import { createDemoSeed, DEMO_UTTERANCES } from '../../data/demo';
+import { getTodayIso } from '../../lib/dates';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { SpeechErrorCode } from './speechAdapter';
@@ -85,6 +86,8 @@ export function SpeechIdlePanel({
           className="flex-1"
           onClick={() => {
             const firstDemo = DEMO_UTTERANCES[0];
+            const seeded = createDemoSeed(getTodayIso(), state.lang);
+            dispatch({ type: 'SEED_DEMO', records: seeded.records, followUps: seeded.followUps });
             onChangeDraft(firstDemo);
             onSubmitTranscript(firstDemo);
           }}

@@ -43,6 +43,9 @@ export interface CopyBundle {
   basicModeChip: string;
   aiModeChip: string;
   emptyToday: string;
+  loadDemoToday: string;
+  goToSpeak: string;
+  allCaughtUp: string;
   scheduleNotice: string;
   askTemplate: string;
   skipField: string;
@@ -161,6 +164,9 @@ const hi: CopyBundle = {
   basicModeChip: 'AI बिना कुंजी बंद है। बेसिक मोड चालू।',
   aiModeChip: 'AI मोड चालू',
   emptyToday: 'अभी कोई विज़िट नहीं। बोलकर शुरू कीजिए।',
+  loadDemoToday: 'डेमो सूची दिखाएँ',
+  goToSpeak: 'बोलकर जोड़ें',
+  allCaughtUp: 'आज की सभी तय विज़िट पूरी हो चुकी हैं।',
   scheduleNotice: 'राज्य के अनुसार शेड्यूल अलग हो सकता है। स्थानीय दिशानिर्देश मानें।',
   askTemplate: '{field} बताइए',
   skipField: 'छोड़ें',
@@ -302,6 +308,9 @@ const en: CopyBundle = {
   basicModeChip: 'AI enhancement off: key not set. Basic mode.',
   aiModeChip: 'AI enhancement active',
   emptyToday: 'No visits yet. Speak to start.',
+  loadDemoToday: 'Load demo schedule',
+  goToSpeak: 'Add by voice',
+  allCaughtUp: 'All scheduled visits here are marked done.',
   scheduleNotice: 'Schedules may differ by state. Follow local guidance.',
   askTemplate: 'Tell us {field}',
   skipField: 'Skip',
