@@ -20,6 +20,7 @@
   --alert: #b42318;
   --alert-bg: #fef3f2;
   --ok: #15803d;
+  --ok-ink: #ffffff;
   --ok-bg: #ecfdf3;
   --line: #d5e3e0;
 
@@ -46,6 +47,7 @@
     --alert: #fca5a5;
     --alert-bg: #2e1514;
     --ok: #4ade80;
+    --ok-ink: #0b1514;
     --ok-bg: #10291c;
     --line: #243936;
   }

@@ -1,0 +1,67 @@
+import { AlertTriangle, Check, Info } from 'lucide-react';
+import { APP_VERSION } from '../../lib/constants';
+import { t } from '../../lib/i18n';
+import { useAppState } from '../../state/context';
+
+export function AboutScreen() {
+  const { state } = useAppState();
+  const copy = t(state.lang);
+
+  return (
+    <section className="mx-auto max-w-[720px] space-y-6">
+      <h1 className="text-[1.625rem] font-bold">{copy.aboutTitle}</h1>
+
+      <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-5">
+        <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.howItWorksTitle}</h2>
+        <ol className="mt-3 space-y-2 text-[1rem]">
+          {copy.howItWorksSteps.map((step, index) => (
+            <li key={index} className="flex items-start gap-2.5">
+              <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--teal)]" />
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+        <div className="py-4">
+          <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
+            <AlertTriangle aria-hidden="true" className="h-5 w-5 text-[var(--alert)]" />
+            <span>{copy.aboutSections.privacyTitle}</span>
+          </h2>
+          <p className="mt-2 text-[1rem]">{copy.noDataSaved}</p>
+          <p className="mt-1 text-[1rem] font-semibold text-[var(--alert)]">
+            {copy.noMedicalAdvice}
+          </p>
+        </div>
+
+        <div className="py-4">
+          <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.sourcesTitle}</h2>
+          <p className="mt-2 text-[1rem]">{copy.aboutSections.sourcesBody}</p>
+          <p className="mt-1 text-[0.9375rem] text-[var(--ink-muted)]">{copy.scheduleNotice}</p>
+        </div>
+
+        <div className="py-4">
+          <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
+            <Info aria-hidden="true" className="h-5 w-5 text-[var(--teal)]" />
+            <span>{copy.aboutSections.limitsTitle}</span>
+          </h2>
+          <ul className="mt-2 list-disc space-y-1.5 ps-5 text-[0.9375rem] text-[var(--ink-muted)]">
+            {copy.aboutSections.limitsItems.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-[0.9375rem] text-[var(--ink-muted)]">
+          <span>
+            {copy.aboutSections.versionLabel}: {APP_VERSION}
+          </span>
+          <span>
+            {copy.aboutSections.creditsLabel}: {copy.aboutSections.creditsValue}
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}

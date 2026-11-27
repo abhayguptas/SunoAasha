@@ -112,6 +112,9 @@ export interface CopyBundle {
   headerNavLabel: string;
   bottomNavLabel: string;
   langToggleAria: string;
+  errorTitle: string;
+  errorBody: string;
+  errorReload: string;
 }
 
 const hi: CopyBundle = {
@@ -249,6 +252,9 @@ const hi: CopyBundle = {
   headerNavLabel: 'मुख्य नेविगेशन',
   bottomNavLabel: 'नीचे का नेविगेशन',
   langToggleAria: 'भाषा बदलें: हिंदी या अंग्रेज़ी',
+  errorTitle: 'कुछ गलत हो गया',
+  errorBody: 'पेज फिर से खोलें। कोई जानकारी सेव नहीं होती।',
+  errorReload: 'फिर से खोलें',
 };
 
 const en: CopyBundle = {
@@ -391,6 +397,9 @@ const en: CopyBundle = {
   headerNavLabel: 'Primary navigation',
   bottomNavLabel: 'Bottom navigation',
   langToggleAria: 'Switch language: Hindi or English',
+  errorTitle: 'Something went wrong',
+  errorBody: 'Reload the page to continue. No data is saved.',
+  errorReload: 'Reload',
 };
 
 export const COPY: Record<Lang, CopyBundle> = { hi, en };
