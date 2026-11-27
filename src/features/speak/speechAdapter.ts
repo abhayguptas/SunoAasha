@@ -45,6 +45,7 @@ interface SpeechRecognitionInstance {
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+  abort?: () => void;
 }
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionInstance;
@@ -78,6 +79,18 @@ export class WebSpeechProvider implements SpeechInputProvider {
     }
 
     this.cleanupTimers();
+    if (this.recognition) {
+      try {
+        if (typeof this.recognition.abort === 'function') {
+          this.recognition.abort();
+        } else {
+          this.recognition.stop();
+        }
+      } catch {
+        // Ignore abort errors on previous instance
+      }
+      this.recognition = null;
+    }
     this.active = true;
     this.finalText = '';
 
