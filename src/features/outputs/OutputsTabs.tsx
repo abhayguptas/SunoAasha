@@ -69,7 +69,7 @@ export function OutputsTabs({ record, followUps, onAddAnother }: OutputsTabsProp
   return (
     <section className="sheet-enter w-full space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 text-start shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 font-bold text-[var(--ok)]">
+        <span className="inline-flex items-center gap-1.5 font-bold text-[var(--teal)]">
           <Check aria-hidden="true" className="h-5 w-5" />
           <span>{record.householdName}</span>
         </span>

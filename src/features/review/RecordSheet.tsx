@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { AlertTriangle, Check } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { SpeakerButton } from '../../components/SpeakerButton';
 import { getTodayIso } from '../../lib/dates';
 import { t } from '../../lib/i18n';
-import { speakText } from '../../lib/tts';
+import { stopSpeaking } from '../../lib/tts';
 import { useAppState } from '../../state/context';
 import type { VisitRecord } from '../../types';
 import { checkVisitRecord } from './checks';
@@ -19,23 +19,17 @@ interface RecordSheetProps {
 }
 
 export function RecordSheet({ record, onChange, onConfirm, onSpeakAgain }: RecordSheetProps) {
-  const { state, dispatch } = useAppState();
+  const { state } = useAppState();
   const copy = t(state.lang);
   const todayIso = getTodayIso();
   const flags = checkVisitRecord(record, todayIso);
   const readBackSpeech = buildReadBackText(record, flags, todayIso, state.lang);
-  const lastSpokenKeyRef = useRef<string>('');
 
   useEffect(() => {
-    const key = `${record.id}:${state.lang}`;
-    if (lastSpokenKeyRef.current === key) return;
-    lastSpokenKeyRef.current = key;
-    void speakText(readBackSpeech, state.lang).then((res) => {
-      if (res.missingHindiVoice) {
-        dispatch({ type: 'SHOW_TOAST', message: copy.noHindiVoice });
-      }
-    });
-  }, [record.id, state.lang, dispatch, copy.noHindiVoice, readBackSpeech]);
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
 
   return (
     <section

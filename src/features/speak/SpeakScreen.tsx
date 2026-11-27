@@ -6,6 +6,8 @@ import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import type { ExtractedRecord } from '../extract/schema';
+import { HowItWorksCard } from './HowItWorksCard';
+import { OutputsPreviewSection } from './OutputsPreviewSection';
 import { SpeechIdlePanel } from './SpeechIdlePanel';
 import { useSpeechInput } from './useSpeechInput';
 
@@ -216,6 +218,13 @@ export function SpeakScreen() {
               </Suspense>
             )}
           </section>
+
+          {!showRightPanel && (
+            <>
+              <OutputsPreviewSection />
+              <HowItWorksCard />
+            </>
+          )}
         </div>
 
         {showRightPanel && (
@@ -237,6 +246,7 @@ export function SpeakScreen() {
                 />
               )}
             </Suspense>
+            <HowItWorksCard />
           </div>
         )}
       </div>

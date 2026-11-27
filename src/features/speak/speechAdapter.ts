@@ -64,7 +64,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
   private finalText = '';
   private silenceTimer: number | null = null;
   private maxTimer: number | null = null;
-  private retriedCloud = false;
 
   isSupported(): boolean {
     return getSpeechCtor() !== null;
@@ -81,8 +80,7 @@ export class WebSpeechProvider implements SpeechInputProvider {
     this.cleanupTimers();
     this.active = true;
     this.finalText = '';
-    this.retriedCloud = false;
-    this.startInstance(Ctor, lang, true, callbacks);
+    this.startInstance(Ctor, lang, callbacks);
   }
 
   stop(): void {
@@ -98,7 +96,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
   private startInstance(
     Ctor: SpeechRecognitionCtor,
     lang: SpeechLang,
-    preferLocal: boolean,
     callbacks: SpeechCallbacks,
   ): void {
     const instance = new Ctor();
@@ -107,10 +104,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
     instance.continuous = true;
     instance.interimResults = true;
     instance.maxAlternatives = 1;
-
-    if (preferLocal && 'processLocally' in instance) {
-      instance.processLocally = true;
-    }
 
     const startedAt = Date.now();
     this.maxTimer = window.setTimeout(() => {
@@ -139,17 +132,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
     };
 
     instance.onerror = (event) => {
-      if (
-        preferLocal &&
-        !this.retriedCloud &&
-        (event.error === 'language-not-supported' || event.error === 'service-not-allowed')
-      ) {
-        this.retriedCloud = true;
-        this.cleanupTimers();
-        this.startInstance(Ctor, lang, false, callbacks);
-        return;
-      }
-
       this.active = false;
       this.cleanupTimers();
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
@@ -183,11 +165,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
     try {
       instance.start();
     } catch {
-      if (preferLocal && !this.retriedCloud) {
-        this.retriedCloud = true;
-        this.startInstance(Ctor, lang, false, callbacks);
-        return;
-      }
       this.active = false;
       this.cleanupTimers();
       callbacks.onError('unsupported');
