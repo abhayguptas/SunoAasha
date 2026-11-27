@@ -55,21 +55,25 @@ export function Header() {
         <LangToggle />
       </div>
 
-      <div className="mx-auto flex min-h-[40px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
-        <OfflineChip />
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
-          <Activity aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
-          <span>
-            {copy.aiName} ({state.modelName})
+      <div className="border-t border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto flex min-h-[34px] max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 py-1 text-[0.8125rem] text-[var(--ink-muted)] sm:px-6">
+          <div className="flex items-center gap-3">
+            <OfflineChip />
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Activity aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
+              <span>
+                {copy.aiName} ({state.modelName})
+              </span>
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 rounded-full ${state.aiAvailable ? 'bg-[var(--ok)]' : 'bg-[var(--teal)]'}`}
+            />
+            <span>{state.aiAvailable ? copy.aiModeChip : copy.basicModeChip}</span>
           </span>
-        </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
-          <span
-            aria-hidden="true"
-            className={`h-2 w-2 rounded-full ${state.aiAvailable ? 'bg-[var(--ok)]' : 'bg-[var(--teal)]'}`}
-          />
-          <span>{state.aiAvailable ? copy.aiModeChip : copy.basicModeChip}</span>
-        </span>
+        </div>
       </div>
     </header>
   );

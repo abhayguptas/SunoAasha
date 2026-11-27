@@ -105,14 +105,24 @@ export function SpeechIdlePanel({
 
       <MicOrb mode={mode} label={orbLabel} onPress={onToggleMic} disabled={mode === 'processing'} />
 
-      <div className="space-y-1 text-center">
-        <h1 className="text-[1.875rem] font-medium tracking-tight text-slate-800 sm:text-[2.25rem]">
-          {copy.aiGreetPrefix}{' '}
-          <span className="font-semibold text-[var(--teal)]">{copy.aiName}</span>{' '}
+      <div className="space-y-1.5 text-center">
+        <h1 className="text-[1.875rem] font-bold text-slate-900 sm:text-[2.25rem]">
+          {copy.aiGreetPrefix} <span className="text-[var(--teal)]">{copy.aiName}</span>{' '}
           {copy.aiGreetSuffix}
         </h1>
-        <p className="mx-auto max-w-sm text-[0.9375rem] font-normal text-slate-500">
+        <p className="mx-auto max-w-md text-[0.9375rem] text-slate-600 font-normal">
           {copy.aiSubtitle}
+        </p>
+      </div>
+
+      <div className="w-full max-w-[440px] rounded-xl border border-slate-200 bg-white p-3 text-start shadow-xs">
+        <span className="text-[0.75rem] font-bold uppercase tracking-wider text-slate-400">
+          {state.lang === 'hi' ? 'बोलने का सीधा तरीका:' : 'Direct speech format:'}
+        </span>
+        <p className="mt-0.5 text-[0.875rem] font-medium text-slate-700 italic">
+          {state.lang === 'hi'
+            ? '“सुनीता देवी, 5 दिन का बच्चा, 2.9 किलो, दूध पी रहा है, माँ ठीक हैं”'
+            : '“Sunita Devi, 5-day infant, 2.9 kg, breastfeeding well, mother healthy”'}
         </p>
       </div>
 
@@ -122,7 +132,7 @@ export function SpeechIdlePanel({
           onClick={() => {
             runDemoSample(DEMO_UTTERANCES[0], true);
           }}
-          className="touch-target inline-flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-purple-50/70 px-4 py-2 text-[0.875rem] font-semibold text-[var(--teal)] shadow-2xs transition-all hover:bg-purple-100/70 active:scale-[0.98]"
+          className="touch-target inline-flex items-center gap-2 rounded-lg border border-teal-200 bg-teal-50/70 px-4 py-2 text-[0.875rem] font-semibold text-[var(--teal)] transition-all hover:bg-teal-100/70 active:scale-[0.98]"
         >
           <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current text-[var(--teal)]" />
           <span>{copy.tryDemo}</span>
@@ -130,18 +140,18 @@ export function SpeechIdlePanel({
         <button
           type="button"
           onClick={onToggleTextBox}
-          className="touch-target inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-4 py-2 text-[0.875rem] font-medium text-slate-600 shadow-2xs transition-all hover:border-purple-200 hover:text-slate-900 active:scale-[0.98]"
+          className="touch-target inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-[0.875rem] font-medium text-slate-700 transition-all hover:border-slate-300 hover:text-slate-900 active:scale-[0.98]"
         >
-          <Pencil aria-hidden="true" className="h-3.5 w-3.5 text-slate-400" />
+          <Pencil aria-hidden="true" className="h-3.5 w-3.5 text-slate-500" />
           <span>{copy.typeInstead}</span>
         </button>
       </div>
 
-      <div className="w-full max-w-[320px] space-y-2 pt-1 text-center">
-        <p className="text-[0.75rem] font-medium tracking-wide uppercase text-slate-400">
+      <div className="w-full max-w-[440px] space-y-2 pt-2 text-start">
+        <p className="text-[0.75rem] font-bold uppercase tracking-wider text-slate-500 px-1">
           {copy.demoSamplesLabel}
         </p>
-        <div className="flex flex-col items-center gap-2">
+        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
           {DEMO_UTTERANCES.map((sample, index) => {
             const cfg = SAMPLE_STYLES[index] ?? SAMPLE_STYLES[0];
             const Icon = cfg.icon;
@@ -152,14 +162,24 @@ export function SpeechIdlePanel({
                 onClick={() => {
                   runDemoSample(sample, index === 0);
                 }}
-                className="touch-target inline-flex w-full max-w-[280px] sm:max-w-[300px] items-center justify-start gap-2.5 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-2 text-[0.875rem] font-medium text-slate-700 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-200 hover:border-purple-300 hover:text-slate-900 hover:shadow-xs active:scale-[0.98]"
+                className="flex w-full items-center justify-between gap-3 p-3 text-start transition-colors hover:bg-slate-50 active:bg-slate-100"
               >
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${cfg.bg}`}
-                >
-                  <Icon aria-hidden="true" className={`h-3.5 w-3.5 ${cfg.color}`} />
+                <div className="flex items-start gap-3 min-w-0">
+                  <span
+                    className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${cfg.bg} ${cfg.color}`}
+                  >
+                    <Icon aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[0.875rem] font-semibold text-slate-900 truncate">
+                      {copy.demoLabels[index]}
+                    </p>
+                    <p className="text-[0.8125rem] text-slate-500 truncate font-normal">{sample}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-md border border-slate-200 px-2 py-1 text-[0.75rem] font-medium text-slate-600 hover:text-slate-900">
+                  {state.lang === 'hi' ? 'जाँचें' : 'Test'}
                 </span>
-                <span className="truncate">{copy.demoLabels[index]}</span>
               </button>
             );
           })}
