@@ -62,56 +62,56 @@ export function TodayScreen() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--alert-bg)] text-[var(--alert)]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-rose-50 text-rose-600">
               <AlertTriangle aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>{copy.overdue}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
             {String(groups.overdue.length).padStart(2, '0')}
           </p>
-          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.needsAttentionSub}</p>
+          <p className="text-[0.8125rem] text-slate-500">{copy.needsAttentionSub}</p>
         </div>
 
-        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
               <Check aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>{copy.visitsDone}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
             {String(state.records.length).padStart(2, '0')}
           </p>
-          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.loggedSessionSub}</p>
+          <p className="text-[0.8125rem] text-slate-500">{copy.loggedSessionSub}</p>
         </div>
 
-        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--teal-soft)] text-[var(--teal)]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-purple-50 text-purple-600">
               <CalendarClock aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>{copy.pendingQueueLabel}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
             {String(upcomingCount).padStart(2, '0')}
           </p>
-          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.upcomingSub}</p>
+          <p className="text-[0.8125rem] text-slate-500">{copy.upcomingSub}</p>
         </div>
 
-        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--peach-bg)] text-[var(--peach)]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600">
               <Clock aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>{copy.avgTime}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
             {avgSeconds !== null ? `${avgSeconds} ${copy.secondsShort}` : '—'}
           </p>
-          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.zeroRetypingSub}</p>
+          <p className="text-[0.8125rem] text-slate-500">{copy.zeroRetypingSub}</p>
         </div>
       </div>
 

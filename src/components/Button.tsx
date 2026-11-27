@@ -9,11 +9,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-[var(--teal)] text-[var(--teal-ink)] shadow-xs hover:opacity-95',
-  confirm: 'bg-[var(--ok)] text-[var(--ok-ink)] shadow-xs hover:opacity-95',
+  primary:
+    'bg-[var(--teal)] text-[var(--teal-ink)] shadow-2xs hover:bg-[var(--teal-bright)] font-semibold rounded-full',
+  confirm:
+    'bg-[var(--ok)] text-[var(--ok-ink)] shadow-2xs hover:opacity-95 font-semibold rounded-full',
   secondary:
-    'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-xs hover:border-[var(--teal)]',
-  ghost: 'bg-transparent text-[var(--ink-muted)] hover:bg-[var(--mist)] hover:text-[var(--ink)]',
+    'bg-white text-slate-700 border border-slate-200/90 shadow-2xs hover:border-purple-300 hover:text-[var(--teal)] font-medium rounded-full',
+  ghost: 'bg-transparent text-slate-500 hover:bg-slate-100/70 hover:text-slate-800 rounded-full',
 };
 
 export function Button({

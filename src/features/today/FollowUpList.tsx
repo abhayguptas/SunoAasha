@@ -89,7 +89,7 @@ export function FollowUpList({ groups, doneItems, onMarkDone }: FollowUpListProp
           {items.map((item) => (
             <li
               key={item.id}
-              className={`rounded-[22px] border border-[var(--line)] p-4 shadow-xs ${style.cardBg}`}
+              className={`rounded-2xl border border-slate-200/80 p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)] ${style.cardBg}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1 space-y-1">
@@ -112,7 +112,7 @@ export function FollowUpList({ groups, doneItems, onMarkDone }: FollowUpListProp
                       onMarkDone(item.id);
                     }}
                     aria-label={`${copy.markDone}: ${item.personName} ${item.label}`}
-                    className="touch-target inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-[0.875rem] font-semibold text-[var(--teal)] shadow-xs hover:border-[var(--teal)]"
+                    className="touch-target inline-flex shrink-0 items-center gap-1.5 rounded-full border border-purple-200/80 bg-white px-3.5 py-1.5 text-[0.875rem] font-semibold text-[var(--teal)] shadow-2xs hover:bg-purple-50 transition-colors"
                   >
                     <Check aria-hidden="true" className="h-4 w-4" />
                     <span>{copy.markDone}</span>

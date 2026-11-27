@@ -11,37 +11,41 @@ export function AboutScreen() {
     <section className="mx-auto max-w-[720px] space-y-6">
       <h1 className="text-[1.75rem] font-bold sm:text-[2rem]">{copy.aboutTitle}</h1>
 
-      <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--teal-soft)] text-[var(--teal)]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
             <Sparkles aria-hidden="true" className="h-5 w-5" />
           </span>
-          <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.personaTitle}</h2>
+          <h2 className="text-[1.125rem] font-bold text-slate-900">
+            {copy.aboutSections.personaTitle}
+          </h2>
         </div>
-        <p className="mt-3 text-[1rem] text-[var(--ink)]">{copy.aboutSections.personaBody}</p>
+        <p className="mt-3 text-[1rem] text-slate-700">{copy.aboutSections.personaBody}</p>
         <div className="mt-3 flex flex-wrap gap-2 text-[0.875rem]">
-          <span className="rounded-full bg-[var(--teal-soft)] px-3 py-1 font-semibold text-[var(--teal)]">
+          <span className="rounded-full bg-purple-50 px-3 py-1 font-semibold text-purple-700">
             {copy.personaLabel}: {copy.aiName}
           </span>
-          <span className="rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 font-semibold text-[var(--ink)]">
+          <span className="rounded-full border border-slate-200/80 bg-slate-50 px-3 py-1 font-semibold text-slate-700">
             {copy.modelLabel}: {state.modelName}
           </span>
         </div>
       </div>
 
-      <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
-        <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.howItWorksTitle}</h2>
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+        <h2 className="text-[1.125rem] font-bold text-slate-900">
+          {copy.aboutSections.howItWorksTitle}
+        </h2>
         <ol className="mt-3 space-y-2.5 text-[1rem]">
           {copy.howItWorksSteps.map((step, index) => (
             <li key={index} className="flex items-start gap-2.5">
-              <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--teal)]" />
-              <span>{step}</span>
+              <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-purple-600" />
+              <span className="text-slate-700">{step}</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--surface)] shadow-xs">
+      <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
         <div className="p-5">
           <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
             <AlertTriangle aria-hidden="true" className="h-5 w-5 text-[var(--alert)]" />

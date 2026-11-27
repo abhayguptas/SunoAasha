@@ -36,7 +36,7 @@ export function BottomNav() {
           }}
           className={`touch-target flex items-center justify-center gap-1.5 rounded-full text-[0.875rem] font-semibold shadow-xs transition-opacity ${
             state.activeTab === 'speak'
-              ? 'orb-gradient text-white'
+              ? 'bg-[var(--teal)] text-white'
               : 'bg-[var(--teal-soft)] text-[var(--teal)]'
           }`}
         >

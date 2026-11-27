@@ -1,5 +1,4 @@
 import { AlertTriangle, CalendarClock, HelpCircle, Pencil, Sparkles } from 'lucide-react';
-import { Button } from '../../components/Button';
 import { MicOrb } from '../../components/MicOrb';
 import { DEMO_UTTERANCES } from '../../data/demoUtterances';
 import { getTodayIso } from '../../lib/dates';
@@ -21,10 +20,10 @@ interface SpeechIdlePanelProps {
 }
 
 const SAMPLE_STYLES = [
-  { icon: Sparkles, color: 'text-[var(--teal)]' },
-  { icon: CalendarClock, color: 'text-[var(--ok)]' },
-  { icon: HelpCircle, color: 'text-[var(--peach)]' },
-  { icon: AlertTriangle, color: 'text-[var(--alert)]' },
+  { icon: Sparkles, color: 'text-purple-600', bg: 'bg-purple-50' },
+  { icon: CalendarClock, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+  { icon: HelpCircle, color: 'text-amber-600', bg: 'bg-amber-50' },
+  { icon: AlertTriangle, color: 'text-rose-600', bg: 'bg-rose-50' },
 ] as const;
 
 export function SpeechIdlePanel({
@@ -98,37 +97,40 @@ export function SpeechIdlePanel({
 
       <MicOrb mode={mode} label={orbLabel} onPress={onToggleMic} disabled={mode === 'processing'} />
 
-      <div className="space-y-1.5 text-center">
-        <h1 className="text-[1.75rem] font-bold sm:text-[2.125rem]">
-          {copy.aiGreetPrefix} <span className="text-[var(--teal)]">{copy.aiName}</span>{' '}
+      <div className="space-y-1 text-center">
+        <h1 className="text-[1.875rem] font-medium tracking-tight text-slate-800 sm:text-[2.25rem]">
+          {copy.aiGreetPrefix}{' '}
+          <span className="font-semibold text-[var(--teal)]">{copy.aiName}</span>{' '}
           {copy.aiGreetSuffix}
         </h1>
-        <p className="mx-auto text-[1rem] text-[var(--ink-muted)]">{copy.aiSubtitle}</p>
+        <p className="mx-auto max-w-sm text-[0.9375rem] font-normal text-slate-500">
+          {copy.aiSubtitle}
+        </p>
       </div>
 
-      <div className="flex w-full max-w-[420px] flex-col gap-2.5 sm:flex-row">
-        <Button
-          variant="primary"
-          className="flex-1 rounded-full"
-          icon={<Sparkles aria-hidden="true" className="h-4 w-4" />}
+      <div className="flex w-full max-w-[340px] items-center justify-center gap-2">
+        <button
+          type="button"
           onClick={() => {
             runDemoSample(DEMO_UTTERANCES[0], true);
           }}
+          className="touch-target inline-flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-purple-50/70 px-4 py-2 text-[0.875rem] font-semibold text-[var(--teal)] shadow-2xs transition-all hover:bg-purple-100/70 active:scale-[0.98]"
         >
-          {copy.tryDemo}
-        </Button>
-        <Button
-          variant="secondary"
-          className="flex-1 rounded-full"
-          icon={<Pencil aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />}
+          <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--teal)]" />
+          <span>{copy.tryDemo}</span>
+        </button>
+        <button
+          type="button"
           onClick={onToggleTextBox}
+          className="touch-target inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-4 py-2 text-[0.875rem] font-medium text-slate-600 shadow-2xs transition-all hover:border-purple-200 hover:text-slate-900 active:scale-[0.98]"
         >
-          {copy.typeInstead}
-        </Button>
+          <Pencil aria-hidden="true" className="h-3.5 w-3.5 text-slate-400" />
+          <span>{copy.typeInstead}</span>
+        </button>
       </div>
 
-      <div className="w-full max-w-[440px] space-y-2 pt-1">
-        <p className="text-[0.8125rem] font-semibold text-[var(--ink-muted)]">
+      <div className="w-full max-w-[320px] space-y-2 pt-1 text-center">
+        <p className="text-[0.75rem] font-medium tracking-wide uppercase text-slate-400">
           {copy.demoSamplesLabel}
         </p>
         <div className="flex flex-col items-center gap-2">
@@ -142,10 +144,14 @@ export function SpeechIdlePanel({
                 onClick={() => {
                   runDemoSample(sample, index === 0);
                 }}
-                className="touch-target inline-flex w-full max-w-[340px] items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-[0.9375rem] font-semibold text-[var(--ink)] shadow-xs transition-colors hover:border-[var(--teal)]"
+                className="touch-target inline-flex w-full max-w-[280px] sm:max-w-[300px] items-center justify-start gap-2.5 rounded-full border border-slate-200/80 bg-white/95 px-3.5 py-2 text-[0.875rem] font-medium text-slate-700 shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-200 hover:border-purple-300 hover:text-slate-900 hover:shadow-xs active:scale-[0.98]"
               >
-                <Icon aria-hidden="true" className={`h-4 w-4 shrink-0 ${cfg.color}`} />
-                <span>{copy.demoLabels[index]}</span>
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${cfg.bg}`}
+                >
+                  <Icon aria-hidden="true" className={`h-3.5 w-3.5 ${cfg.color}`} />
+                </span>
+                <span className="truncate">{copy.demoLabels[index]}</span>
               </button>
             );
           })}

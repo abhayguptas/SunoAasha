@@ -15,7 +15,7 @@ export function TypedFallback({ value, onChange, onSubmit }: TypedFallbackProps)
 
   return (
     <form
-      className="sheet-enter w-full max-w-[540px] rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-3 text-start shadow-sm"
+      className="sheet-enter w-full max-w-[500px] rounded-2xl border border-slate-200/80 bg-white p-2.5 text-start shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(value, 'text');
@@ -34,15 +34,15 @@ export function TypedFallback({ value, onChange, onSubmit }: TypedFallbackProps)
             onChange(e.target.value);
           }}
           placeholder={copy.transcriptPlaceholder}
-          className="min-h-[52px] flex-1 resize-none rounded-[14px] bg-[var(--paper)] px-3.5 py-2.5 text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+          className="min-h-[50px] flex-1 resize-none rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-[0.9375rem] text-slate-800 placeholder:text-slate-400 focus:border-purple-300 focus:bg-white focus:outline-none transition-colors"
         />
         <button
           type="submit"
           disabled={!value.trim()}
           aria-label={copy.submitText}
-          className="touch-target orb-gradient inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-xs transition-opacity disabled:opacity-45"
+          className="touch-target inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--teal)] text-white shadow-2xs transition-all hover:bg-[var(--teal-bright)] disabled:opacity-40"
         >
-          <SendHorizontal aria-hidden="true" className="h-5 w-5" />
+          <SendHorizontal aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
     </form>

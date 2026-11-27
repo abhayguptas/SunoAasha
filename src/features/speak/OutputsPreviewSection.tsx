@@ -3,9 +3,9 @@ import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 
 const OUTPUT_CARDS = [
-  { icon: ClipboardList, bg: 'bg-[var(--teal-soft)]', text: 'text-[var(--teal)]' },
-  { icon: FileSpreadsheet, bg: 'bg-[var(--peach-bg)]', text: 'text-[var(--peach)]' },
-  { icon: MessageSquare, bg: 'bg-[var(--ok-bg)]', text: 'text-[var(--ok)]' },
+  { icon: ClipboardList, bg: 'bg-purple-50', text: 'text-purple-600' },
+  { icon: FileSpreadsheet, bg: 'bg-amber-50', text: 'text-amber-600' },
+  { icon: MessageSquare, bg: 'bg-emerald-50', text: 'text-emerald-600' },
 ] as const;
 
 export function OutputsPreviewSection() {
@@ -16,7 +16,7 @@ export function OutputsPreviewSection() {
     <section aria-labelledby="outputs-preview-heading" className="space-y-3 text-start">
       <h2
         id="outputs-preview-heading"
-        className="px-1 text-[1.0625rem] font-bold text-[var(--ink)]"
+        className="px-1 text-[1.0625rem] font-semibold text-slate-800"
       >
         {copy.outputsPreviewTitle}
       </h2>
@@ -27,7 +27,7 @@ export function OutputsPreviewSection() {
           return (
             <div
               key={idx}
-              className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs"
+              className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
             >
               <span
                 aria-hidden="true"
@@ -35,8 +35,8 @@ export function OutputsPreviewSection() {
               >
                 <Icon className="h-5 w-5" />
               </span>
-              <h3 className="mt-3 text-[1rem] font-bold text-[var(--ink)]">{item.title}</h3>
-              <p className="mt-1 text-[0.875rem] text-[var(--ink-muted)]">{item.detail}</p>
+              <h3 className="mt-3 text-[0.9375rem] font-semibold text-slate-900">{item.title}</h3>
+              <p className="mt-1 text-[0.8125rem] text-slate-500">{item.detail}</p>
             </div>
           );
         })}

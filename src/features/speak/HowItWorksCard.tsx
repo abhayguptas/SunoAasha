@@ -7,22 +7,22 @@ export function HowItWorksCard() {
 
   return (
     <section aria-labelledby="how-it-works-heading" className="space-y-3 text-start">
-      <h2 id="how-it-works-heading" className="px-1 text-[1.0625rem] font-bold text-[var(--ink)]">
+      <h2 id="how-it-works-heading" className="px-1 text-[1.0625rem] font-semibold text-slate-800">
         {copy.howItWorksTitle}
       </h2>
       <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {copy.howItWorksSteps.map((step, index) => (
           <li
             key={index}
-            className="flex items-start gap-3 rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
           >
             <span
               aria-hidden="true"
-              className="tabular-nums inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--teal-soft)] text-[0.8125rem] font-bold text-[var(--teal)]"
+              className="tabular-nums inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-50 text-[0.8125rem] font-bold text-purple-600"
             >
               0{index + 1}
             </span>
-            <span className="text-[0.9375rem] leading-snug text-[var(--ink)]">{step}</span>
+            <span className="text-[0.875rem] leading-snug text-slate-700">{step}</span>
           </li>
         ))}
       </ol>

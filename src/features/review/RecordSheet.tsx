@@ -40,7 +40,7 @@ export function RecordSheet({ record, onChange, onConfirm, onSpeakAgain }: Recor
   return (
     <section
       aria-labelledby="review-heading"
-      className="sheet-enter w-full rounded-t-[var(--radius-sheet)] rounded-b-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] p-5 text-start shadow-xs"
+      className="sheet-enter w-full rounded-2xl border border-slate-200/80 bg-white p-5 text-start shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
     >
       <div className="flex items-center justify-between gap-3 pb-3">
         <h2 id="review-heading" className="text-[1.25rem] font-bold text-[var(--ink)]">

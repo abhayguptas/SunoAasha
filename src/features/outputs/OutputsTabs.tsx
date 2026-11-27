@@ -67,7 +67,7 @@ export function OutputsTabs({ record, followUps, onAddAnother }: OutputsTabsProp
   };
 
   return (
-    <section className="sheet-enter w-full space-y-5 rounded-t-[var(--radius-sheet)] rounded-b-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] p-5 text-start shadow-xs">
+    <section className="sheet-enter w-full space-y-5 rounded-2xl border border-slate-200/80 bg-white p-5 text-start shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-bold text-[var(--ok)]">
           <Check aria-hidden="true" className="h-5 w-5" />
@@ -97,7 +97,7 @@ export function OutputsTabs({ record, followUps, onAddAnother }: OutputsTabsProp
         aria-labelledby={`tab-${activeTab}`}
         className="space-y-4"
       >
-        <pre className="whitespace-pre-wrap break-words rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--paper)] p-4 font-sans text-[1rem] leading-relaxed text-[var(--ink)]">
+        <pre className="whitespace-pre-wrap break-words rounded-xl border border-slate-100 bg-slate-50/70 p-4 font-sans text-[0.9375rem] leading-relaxed text-slate-800">
           {currentText}
         </pre>
 
