@@ -81,36 +81,6 @@ export class WebSpeechProvider implements SpeechInputProvider {
     this.active = true;
     this.finalText = '';
 
-    // In modern browsers, request mic permission first so the browser displays
-    // its native permission prompt if not yet granted, and catches denials explicitly.
-    const hasMedia =
-      typeof navigator !== 'undefined' && typeof navigator.mediaDevices.getUserMedia === 'function';
-
-    if (hasMedia) {
-      navigator.mediaDevices
-        .getUserMedia({ audio: true })
-        .then((stream) => {
-          stream.getTracks().forEach((track) => {
-            track.stop();
-          });
-          if (!this.active) return;
-          this.startInstance(Ctor, lang, callbacks);
-        })
-        .catch((err: unknown) => {
-          this.active = false;
-          this.cleanupTimers();
-          const errorName =
-            typeof err === 'object' && err !== null && 'name' in err ? String(err.name) : '';
-          if (errorName === 'NotAllowedError' || errorName === 'PermissionDeniedError') {
-            callbacks.onError('mic_denied');
-          } else {
-            callbacks.onError('network');
-          }
-          callbacks.onEnd();
-        });
-      return;
-    }
-
     this.startInstance(Ctor, lang, callbacks);
   }
 
@@ -132,7 +102,7 @@ export class WebSpeechProvider implements SpeechInputProvider {
     const instance = new Ctor();
     this.recognition = instance;
     instance.lang = lang;
-    instance.continuous = false;
+    instance.continuous = true;
     instance.interimResults = true;
     instance.maxAlternatives = 1;
 

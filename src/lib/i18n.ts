@@ -194,8 +194,7 @@ const hi: CopyBundle = {
   iosInstallHint: 'शेयर बटन दबाएँ, फिर होम स्क्रीन पर जोड़ें।',
   noDataSaved: 'कोई जानकारी सेव नहीं होती। ऐप बंद करने पर सब मिट जाता है।',
   noMedicalAdvice: 'यह ऐप इलाज या दवा की सलाह नहीं देता।',
-  offline:
-    'स्पीच सेवा कनेक्ट नहीं हो सकी (Google Speech API या नेटवर्क सीमा)। नीचे लिखकर आसानी से विज़िट दर्ज करें:',
+  offline: 'आवाज़ रिकॉर्ड करने में समस्या आई। नीचे लिखकर या Wispr Flow डिक्टेशन से विज़िट दर्ज करें:',
   micDenied: 'माइक की अनुमति नहीं मिली। लिखकर बताइए।',
   micUnsupported: 'इस ब्राउज़र में माइक उपलब्ध नहीं है। लिखकर बताइए या डेमो चलाइए।',
   noSpeechHeard: 'आवाज़ सुनाई नहीं दी। फिर बोलिए या लिखकर बताइए।',
@@ -366,8 +365,7 @@ const en: CopyBundle = {
   iosInstallHint: 'Share, then Add to Home Screen.',
   noDataSaved: 'No data is saved. Closing the app clears everything.',
   noMedicalAdvice: 'This app gives no medical advice.',
-  offline:
-    'Speech service could not connect (Google Speech API or network limit). Type the visit details below:',
+  offline: 'Could not access speech input. Type below or dictate using Wispr Flow:',
   micDenied: 'Microphone is blocked. Type instead.',
   micUnsupported: 'Microphone is unavailable in this browser. Type instead or try demo.',
   noSpeechHeard: 'No speech heard. Speak again or type instead.',

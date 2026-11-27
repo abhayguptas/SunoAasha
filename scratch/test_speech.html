@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+<pre id="log"></pre>
+<script>
+const log = document.getElementById('log');
+function print(msg) {
+  log.textContent += msg + '\n';
+}
+
+const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Ctor) {
+  print('NOT_SUPPORTED');
+} else {
+  print('SUPPORTED');
+  try {
+    const r = new Ctor();
+    r.lang = 'hi-IN';
+    r.continuous = false;
+    r.interimResults = true;
+    r.onstart = () => print('EVENT: ON_START');
+    r.onerror = (e) => print('EVENT: ON_ERROR: ' + e.error);
+    r.onend = () => print('EVENT: ON_END');
+    r.start();
+    print('START_CALLED');
+  } catch (e) {
+    print('CATCH_ERROR: ' + e);
+  }
+}
+</script>
+</body>
+</html>
