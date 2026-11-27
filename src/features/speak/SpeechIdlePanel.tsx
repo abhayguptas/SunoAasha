@@ -169,10 +169,24 @@ export function SpeechIdlePanel({
       {speechErrorMessage && (
         <div
           role="status"
-          className="flex w-full max-w-[520px] items-start gap-2.5 rounded-[var(--radius-input)] border border-[var(--alert)] bg-[var(--alert-bg)] px-4 py-3 text-start text-[0.9375rem] text-[var(--alert)]"
+          className="flex w-full max-w-[520px] flex-col gap-2 rounded-[var(--radius-input)] border border-[var(--alert)] bg-[var(--alert-bg)] px-4 py-3 text-start text-[0.9375rem] text-[var(--alert)] shadow-xs"
         >
-          <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
-          <span>{speechErrorMessage}</span>
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+            <div className="flex-1 leading-relaxed">
+              <span>{speechErrorMessage}</span>
+              {!showTextBox && (
+                <button
+                  type="button"
+                  onClick={onToggleTextBox}
+                  className="mt-1.5 inline-flex items-center gap-1.5 font-semibold text-[var(--teal)] underline hover:opacity-85"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  <span>{copy.typeInstead}</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

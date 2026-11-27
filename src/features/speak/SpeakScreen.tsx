@@ -102,7 +102,7 @@ export function SpeakScreen() {
   });
 
   useEffect(() => {
-    if (speech.errorCode === 'mic_denied' || speech.errorCode === 'unsupported') {
+    if (speech.errorCode) {
       setShowTextBox(true);
     }
   }, [speech.errorCode]);
