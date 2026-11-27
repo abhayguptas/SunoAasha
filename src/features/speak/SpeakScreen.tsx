@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button } from '../../components/Button';
-import { MAX_TRANSCRIPT_CHARS, MS_PER_SECOND } from '../../lib/constants';
+import { generateFollowUpsForRecord } from '../../domain/asha/followups';
+import { MAX_TRANSCRIPT_CHARS } from '../../lib/constants';
 import { getTodayIso } from '../../lib/dates';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
-import type { MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
+import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import {
   applyMissingFieldAnswer,
   buildDraftVisitRecord,
@@ -12,6 +12,7 @@ import {
   getMissingFieldQueue,
 } from '../extract/extractRecord';
 import type { ExtractedRecord } from '../extract/schema';
+import { OutputsTabs } from '../outputs/OutputsTabs';
 import { RecordSheet } from '../review/RecordSheet';
 import { HowItWorksCard } from './HowItWorksCard';
 import { MissingFieldPrompt } from './MissingFieldPrompt';
@@ -28,6 +29,7 @@ export function SpeakScreen() {
   const [extracted, setExtracted] = useState<ExtractedRecord | null>(null);
   const [skippedFields, setSkippedFields] = useState<Set<MissingFieldKey>>(new Set());
   const [activeRecord, setActiveRecord] = useState<VisitRecord | null>(null);
+  const [recordFollowUps, setRecordFollowUps] = useState<FollowUp[]>([]);
   const startedAtRef = useRef<number>(Date.now());
 
   const finalizeExtraction = useCallback(
@@ -126,12 +128,15 @@ export function SpeakScreen() {
     setStage('idle');
     setExtracted(null);
     setActiveRecord(null);
+    setRecordFollowUps([]);
     setSkippedFields(new Set());
   };
 
   const handleConfirm = (confirmed: VisitRecord) => {
+    const generated = generateFollowUpsForRecord(confirmed, getTodayIso(), state.lang);
     setActiveRecord(confirmed);
-    dispatch({ type: 'ADD_VISIT', record: confirmed, followUps: [] });
+    setRecordFollowUps(generated);
+    dispatch({ type: 'ADD_VISIT', record: confirmed, followUps: generated });
     setStage('outputs');
   };
 
@@ -140,97 +145,90 @@ export function SpeakScreen() {
   const orbMode = stage === 'processing' ? 'processing' : speech.isListening ? 'listening' : 'idle';
   const showRightPanel = (stage === 'review' || stage === 'outputs') && activeRecord !== null;
 
-  const elapsedSec =
-    activeRecord?.confirmedAt && activeRecord.startedAt
-      ? Math.max(1, Math.round((activeRecord.confirmedAt - activeRecord.startedAt) / MS_PER_SECOND))
-      : null;
-
   return (
-    <div
-      className={`mx-auto space-y-8 ${showRightPanel ? 'max-w-[720px] lg:grid lg:max-w-[1080px] lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0' : 'max-w-[720px]'}`}
-    >
-      <div className={showRightPanel ? 'hidden space-y-8 lg:block' : 'space-y-8'}>
-        <section className="flex flex-col items-center gap-6 pt-2 text-center">
-          <h1 className="text-[1.625rem] font-bold sm:text-[2rem]">{copy.tagline}</h1>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <h1 className="text-center text-[1.625rem] font-bold sm:text-[2rem] lg:text-start">
+        {copy.tagline}
+      </h1>
 
-          {(stage === 'idle' ||
-            stage === 'listening' ||
-            stage === 'processing' ||
-            showRightPanel) && (
-            <SpeechIdlePanel
-              mode={orbMode}
-              transcript={speech.transcript}
-              errorCode={speech.errorCode}
-              showTextBox={showTextBox}
-              draftText={draftText}
-              onToggleMic={toggleMic}
-              onToggleTextBox={() => {
-                setShowTextBox((prev) => !prev);
-              }}
-              onChangeDraft={setDraftText}
-              onSubmitTranscript={processTranscript}
-            />
-          )}
+      <div
+        className={
+          showRightPanel
+            ? 'mx-auto max-w-[720px] space-y-8 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
+            : 'mx-auto max-w-[720px] space-y-8'
+        }
+      >
+        <div className={showRightPanel ? 'hidden space-y-8 lg:block' : 'space-y-8'}>
+          <section className="flex flex-col items-center gap-6 pt-1 text-center">
+            {(stage === 'idle' ||
+              stage === 'listening' ||
+              stage === 'processing' ||
+              showRightPanel) && (
+              <SpeechIdlePanel
+                mode={orbMode}
+                transcript={speech.transcript}
+                errorCode={speech.errorCode}
+                showTextBox={showTextBox}
+                draftText={draftText}
+                onToggleMic={toggleMic}
+                onToggleTextBox={() => {
+                  setShowTextBox((prev) => !prev);
+                }}
+                onChangeDraft={setDraftText}
+                onSubmitTranscript={processTranscript}
+              />
+            )}
 
-          {stage === 'asking-missing' && extracted && currentMissing && (
-            <MissingFieldPrompt
-              field={currentMissing}
-              onAnswer={(answer) => {
-                const updated = applyMissingFieldAnswer(
-                  extracted,
-                  currentMissing,
-                  answer,
-                  getTodayIso(),
-                );
-                finalizeExtraction(updated, skippedFields);
-              }}
-              onSkip={
-                currentMissing === 'weight'
-                  ? () => {
-                      const nextSkipped = new Set(skippedFields);
-                      nextSkipped.add('weight');
-                      setSkippedFields(nextSkipped);
-                      finalizeExtraction(extracted, nextSkipped);
-                    }
-                  : undefined
-              }
-              onRestart={resetToIdle}
-            />
-          )}
-        </section>
-        {!showRightPanel && <HowItWorksCard />}
-      </div>
-
-      {showRightPanel && (
-        <div className="space-y-4">
-          {stage === 'review' && (
-            <RecordSheet
-              record={activeRecord}
-              onChange={setActiveRecord}
-              onConfirm={handleConfirm}
-              onSpeakAgain={resetToIdle}
-            />
-          )}
-          {stage === 'outputs' && (
-            <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-5 text-start">
-              <p className="font-bold text-[var(--ok)]">
-                {copy.looksRight} — {activeRecord.householdName}
-              </p>
-              {elapsedSec !== null && (
-                <p className="mt-1 text-[0.9375rem] text-[var(--ink-muted)]">
-                  {copy.timeToConfirmLabel}: {elapsedSec} {copy.secondsShort}
-                </p>
-              )}
-              <div className="mt-4">
-                <Button variant="primary" onClick={resetToIdle}>
-                  {copy.addAnotherVisit}
-                </Button>
-              </div>
-            </div>
-          )}
-          <HowItWorksCard />
+            {stage === 'asking-missing' && extracted && currentMissing && (
+              <MissingFieldPrompt
+                field={currentMissing}
+                onAnswer={(answer) => {
+                  const updated = applyMissingFieldAnswer(
+                    extracted,
+                    currentMissing,
+                    answer,
+                    getTodayIso(),
+                  );
+                  finalizeExtraction(updated, skippedFields);
+                }}
+                onSkip={
+                  currentMissing === 'weight'
+                    ? () => {
+                        const nextSkipped = new Set(skippedFields);
+                        nextSkipped.add('weight');
+                        setSkippedFields(nextSkipped);
+                        finalizeExtraction(extracted, nextSkipped);
+                      }
+                    : undefined
+                }
+                onRestart={resetToIdle}
+              />
+            )}
+          </section>
+          {!showRightPanel && <HowItWorksCard />}
         </div>
-      )}
+
+        {showRightPanel && (
+          <div className="space-y-6">
+            {stage === 'review' && (
+              <RecordSheet
+                record={activeRecord}
+                onChange={setActiveRecord}
+                onConfirm={handleConfirm}
+                onSpeakAgain={resetToIdle}
+              />
+            )}
+            {stage === 'outputs' && (
+              <OutputsTabs
+                record={activeRecord}
+                followUps={recordFollowUps}
+                onAddAnother={resetToIdle}
+              />
+            )}
+            <HowItWorksCard />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -15,6 +15,7 @@ export interface CopyBundle {
   pleaseCheck: string;
   copy: string;
   copied: string;
+  copyFailed: string;
   share: string;
   overdue: string;
   thisWeek: string;
@@ -132,6 +133,7 @@ const hi: CopyBundle = {
   pleaseCheck: 'कृपया जाँच लीजिए',
   copy: 'कॉपी करें',
   copied: 'कॉपी हो गया',
+  copyFailed: 'सीधे कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें।',
   share: 'शेयर करें',
   overdue: 'देर हो चुकी',
   thisWeek: 'इस हफ़्ते',
@@ -272,6 +274,7 @@ const en: CopyBundle = {
   pleaseCheck: 'Please double-check',
   copy: 'Copy',
   copied: 'Copied',
+  copyFailed: 'Copy was blocked. Select the text and copy manually.',
   share: 'Share',
   overdue: 'Overdue',
   thisWeek: 'This week',
