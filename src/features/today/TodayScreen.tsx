@@ -1,4 +1,13 @@
-import { CalendarClock, Check, Mic } from 'lucide-react';
+import {
+  AlertTriangle,
+  CalendarClock,
+  Check,
+  Clock,
+  Mic,
+  Sun,
+  Sunrise,
+  Sunset,
+} from 'lucide-react';
 import { Button } from '../../components/Button';
 import { groupFollowUps } from '../../domain/asha/followups';
 import { MS_PER_SECOND } from '../../lib/constants';
@@ -6,11 +15,17 @@ import { getTodayIso } from '../../lib/dates';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import { FollowUpList } from './FollowUpList';
+import { SessionQueueCard } from './SessionQueueCard';
 
 export function TodayScreen() {
   const { state, dispatch } = useAppState();
   const copy = t(state.lang);
   const todayIso = getTodayIso();
+
+  const hour = new Date().getHours();
+  const greetingText =
+    hour < 12 ? copy.greetingMorning : hour < 17 ? copy.greetingAfternoon : copy.greetingEvening;
+  const GreetingIcon = hour < 12 ? Sunrise : hour < 17 ? Sun : Sunset;
 
   const confirmedDurations = state.records
     .filter((r) => typeof r.confirmedAt === 'number' && typeof r.startedAt === 'number')
@@ -24,7 +39,9 @@ export function TodayScreen() {
       : null;
 
   const groups = groupFollowUps(state.followUps, todayIso);
-  const pendingCount = groups.overdue.length + groups.this_week.length + groups.later.length;
+  const doneItems = state.followUps.filter((item) => item.done);
+  const upcomingCount = groups.this_week.length + groups.later.length;
+  const pendingCount = groups.overdue.length + upcomingCount;
   const hasAnyData = state.records.length > 0 || state.followUps.length > 0;
 
   const handleLoadDemo = () => {
@@ -35,30 +52,70 @@ export function TodayScreen() {
   };
 
   return (
-    <section className="mx-auto max-w-[720px] space-y-6">
-      <h1 className="text-[1.625rem] font-bold sm:text-[2rem]">{copy.todayTitle}</h1>
+    <section className="mx-auto max-w-[760px] space-y-6">
+      <div className="space-y-1">
+        <p className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[var(--teal)]">
+          <GreetingIcon aria-hidden="true" className="h-4 w-4" />
+          <span>{greetingText}</span>
+        </p>
+        <h1 className="text-[1.75rem] font-bold sm:text-[2rem]">{copy.todayTitle}</h1>
+      </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
           <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <Check aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />
-            <span>{copy.visitsDone}</span>
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--alert-bg)] text-[var(--alert)]">
+              <AlertTriangle aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span>{copy.overdue}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.75rem] font-bold text-[var(--ink)]">
-            {state.records.length}
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+            {String(groups.overdue.length).padStart(2, '0')}
           </p>
+          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.needsAttentionSub}</p>
         </div>
 
-        <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
           <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
-            <CalendarClock aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--ok-bg)] text-[var(--ok)]">
+              <Check aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span>{copy.visitsDone}</span>
+          </div>
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+            {String(state.records.length).padStart(2, '0')}
+          </p>
+          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.loggedSessionSub}</p>
+        </div>
+
+        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--teal-soft)] text-[var(--teal)]">
+              <CalendarClock aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span>{copy.pendingQueueLabel}</span>
+          </div>
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
+            {String(upcomingCount).padStart(2, '0')}
+          </p>
+          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.upcomingSub}</p>
+        </div>
+
+        <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[var(--peach-bg)] text-[var(--peach)]">
+              <Clock aria-hidden="true" className="h-4 w-4" />
+            </span>
             <span>{copy.avgTime}</span>
           </div>
-          <p className="tabular-nums mt-2 text-[1.75rem] font-bold text-[var(--ink)]">
+          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-[var(--ink)]">
             {avgSeconds !== null ? `${avgSeconds} ${copy.secondsShort}` : '—'}
           </p>
+          <p className="text-[0.8125rem] text-[var(--ink-muted)]">{copy.zeroRetypingSub}</p>
         </div>
       </div>
+
+      <SessionQueueCard records={state.records} followUps={state.followUps} todayIso={todayIso} />
 
       {!hasAnyData ? (
         <div className="space-y-4 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
@@ -80,13 +137,14 @@ export function TodayScreen() {
             </Button>
           </div>
         </div>
-      ) : pendingCount === 0 ? (
+      ) : pendingCount === 0 && doneItems.length === 0 ? (
         <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
           <p className="font-semibold text-[var(--ok)]">{copy.allCaughtUp}</p>
         </div>
       ) : (
         <FollowUpList
           groups={groups}
+          doneItems={doneItems}
           onMarkDone={(id) => {
             dispatch({ type: 'MARK_FOLLOWUP_DONE', id });
           }}

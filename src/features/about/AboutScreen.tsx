@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Info } from 'lucide-react';
+import { AlertTriangle, Check, Info, Sparkles } from 'lucide-react';
 import { APP_VERSION } from '../../lib/constants';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
@@ -9,9 +9,27 @@ export function AboutScreen() {
 
   return (
     <section className="mx-auto max-w-[720px] space-y-6">
-      <h1 className="text-[1.625rem] font-bold sm:text-[2rem]">{copy.aboutTitle}</h1>
+      <h1 className="text-[1.75rem] font-bold sm:text-[2rem]">{copy.aboutTitle}</h1>
 
-      <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
+      <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--teal-soft)] text-[var(--teal)]">
+            <Sparkles aria-hidden="true" className="h-5 w-5" />
+          </span>
+          <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.personaTitle}</h2>
+        </div>
+        <p className="mt-3 text-[1rem] text-[var(--ink)]">{copy.aboutSections.personaBody}</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-[0.875rem]">
+          <span className="rounded-full bg-[var(--teal-soft)] px-3 py-1 font-semibold text-[var(--teal)]">
+            {copy.personaLabel}: {copy.aiName}
+          </span>
+          <span className="rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1 font-semibold text-[var(--ink)]">
+            {copy.modelLabel}: {state.modelName}
+          </span>
+        </div>
+      </div>
+
+      <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
         <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.howItWorksTitle}</h2>
         <ol className="mt-3 space-y-2.5 text-[1rem]">
           {copy.howItWorksSteps.map((step, index) => (
@@ -23,7 +41,7 @@ export function AboutScreen() {
         </ol>
       </div>
 
-      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] shadow-xs">
+      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--surface)] shadow-xs">
         <div className="p-5">
           <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
             <AlertTriangle aria-hidden="true" className="h-5 w-5 text-[var(--alert)]" />

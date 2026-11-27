@@ -1,4 +1,4 @@
-import { CalendarClock, Info, Mic } from 'lucide-react';
+import { CalendarClock, Info, Mic, Sparkles } from 'lucide-react';
 import { t } from '../lib/i18n';
 import { useAppState } from '../state/context';
 import type { ActiveTab } from '../types';
@@ -21,13 +21,13 @@ export function Header() {
   const copy = t(state.lang);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-md">
       <div className="mx-auto flex min-h-[68px] max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Logo />
 
         <nav
           aria-label={copy.headerNavLabel}
-          className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper)] p-1 lg:flex"
         >
           {NAV_ITEMS.map(({ id, icon: Icon, labelKey }) => {
             const active = state.activeTab === id;
@@ -57,6 +57,12 @@ export function Header() {
 
       <div className="mx-auto flex min-h-[40px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
         <OfflineChip />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
+          <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
+          <span>
+            {copy.aiName} ({state.modelName})
+          </span>
+        </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
           <span
             aria-hidden="true"

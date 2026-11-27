@@ -32,8 +32,8 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         lang: 'hi',
-        background_color: '#F7FAF9',
-        theme_color: '#0F766E',
+        background_color: '#FAF9FE',
+        theme_color: '#5E3AD9',
         categories: ['health', 'medical', 'productivity'],
         shortcuts: [
           {

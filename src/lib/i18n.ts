@@ -2,6 +2,15 @@ import type { Lang, MissingFieldKey, PersonType } from '../types';
 
 export interface CopyBundle {
   appName: string;
+  aiName: string;
+  aiGreetPrefix: string;
+  aiGreetSuffix: string;
+  aiSubtitle: string;
+  personaLabel: string;
+  modelLabel: string;
+  greetingMorning: string;
+  greetingAfternoon: string;
+  greetingEvening: string;
   tagline: string;
   tapToSpeak: string;
   listening: string;
@@ -22,12 +31,21 @@ export interface CopyBundle {
   later: string;
   markDone: string;
   doneBadge: string;
+  allFilter: string;
   navSpeak: string;
   navToday: string;
   navAbout: string;
   todayTitle: string;
   visitsDone: string;
   avgTime: string;
+  pendingQueueLabel: string;
+  needsAttentionSub: string;
+  loggedSessionSub: string;
+  upcomingSub: string;
+  zeroRetypingSub: string;
+  progressLabel: string;
+  sessionQueueTitle: string;
+  copyWhatsappShort: string;
   install: string;
   dismiss: string;
   iosInstallHint: string;
@@ -54,6 +72,8 @@ export interface CopyBundle {
   submitText: string;
   demoSamplesLabel: string;
   demoLabels: readonly [string, string, string, string];
+  outputsPreviewTitle: string;
+  outputsPreviewItems: readonly { title: string; detail: string }[];
   speechInputLabel: string;
   speechLangToggle: string;
   speakingHi: string;
@@ -102,6 +122,8 @@ export interface CopyBundle {
   howItWorksSteps: readonly [string, string, string, string];
   aboutTitle: string;
   aboutSections: {
+    personaTitle: string;
+    personaBody: string;
     howItWorksTitle: string;
     privacyTitle: string;
     sourcesTitle: string;
@@ -123,6 +145,15 @@ export interface CopyBundle {
 
 const hi: CopyBundle = {
   appName: 'सुनो आशा',
+  aiName: 'आशा',
+  aiGreetPrefix: 'नमस्ते, मैं',
+  aiGreetSuffix: 'हूँ',
+  aiSubtitle: 'आपकी विज़िट लिखने की साथी — एक बार बोलिए, रिकॉर्ड तैयार।',
+  personaLabel: 'AI साथी',
+  modelLabel: 'मॉडल / इंजन',
+  greetingMorning: 'सुप्रभात, आशा साथी',
+  greetingAfternoon: 'नमस्ते, आशा साथी',
+  greetingEvening: 'शुभ संध्या, आशा साथी',
   tagline: 'एक बार बोलिए, रिकॉर्ड तैयार',
   tapToSpeak: 'बोलने के लिए दबाइए',
   listening: 'सुन रहे हैं…',
@@ -143,12 +174,21 @@ const hi: CopyBundle = {
   later: 'आगे',
   markDone: 'हो गया',
   doneBadge: 'पूरा हुआ',
+  allFilter: 'सभी',
   navSpeak: 'बोलिए',
   navToday: 'आज',
   navAbout: 'जानकारी',
   todayTitle: 'आज का काम',
   visitsDone: 'आज की विज़िट',
   avgTime: 'औसत समय',
+  pendingQueueLabel: 'बाकी शेड्यूल',
+  needsAttentionSub: 'तुरंत ध्यान दें',
+  loggedSessionSub: 'सत्र में दर्ज',
+  upcomingSub: 'इस हफ़्ते व आगे',
+  zeroRetypingSub: 'दोबारा लिखना नहीं',
+  progressLabel: 'समय स्थिति',
+  sessionQueueTitle: 'इस सत्र के रिकॉर्ड',
+  copyWhatsappShort: 'व्हाट्सएप कॉपी',
   install: 'फ़ोन में जोड़ें',
   dismiss: 'बंद करें',
   iosInstallHint: 'शेयर बटन दबाएँ, फिर होम स्क्रीन पर जोड़ें।',
@@ -171,10 +211,16 @@ const hi: CopyBundle = {
   askTemplate: '{field} बताइए',
   skipField: 'छोड़ें',
   submitAnswer: 'जवाब जोड़ें',
-  transcriptPlaceholder: 'यहाँ बोलें या टाइप करें, जैसे: आज सुनीता देवी के घर गई थी…',
+  transcriptPlaceholder: 'यहाँ बोलें या टाइप करें: जैसे आज सुनीता देवी के घर गई थी…',
   submitText: 'रिकॉर्ड बनाएँ',
-  demoSamplesLabel: 'अन्य डेमो उदाहरण',
+  demoSamplesLabel: 'एक टैप में उदाहरण आज़माएँ',
   demoLabels: ['डेमो 1: नवजात (हिंदी)', 'डेमो 2: 5 माह बच्ची', 'डेमो 3: वज़न पूछें', 'डेमो 4: वज़न जाँच'],
+  outputsPreviewTitle: 'एक अपडेट से तीन तैयार आउटपुट',
+  outputsPreviewItems: [
+    { title: 'ऐप एंट्री शीट', detail: 'सरकारी ऐप में भरने के लिए साफ़ पंक्तियाँ' },
+    { title: 'रजिस्टर लाइन', detail: 'कॉपी में उतारने के लिए एक सीधी पंक्ति' },
+    { title: 'व्हाट्सएप संदेश', detail: 'सुपरवाइज़र को तुरंत भेजने के लिए तैयार' },
+  ],
   speechInputLabel: 'विज़िट का विवरण लिखें',
   speechLangToggle: 'बोलने की भाषा',
   speakingHi: 'हिंदी (भारत)',
@@ -234,12 +280,15 @@ const hi: CopyBundle = {
   howItWorksTitle: 'यह कैसे काम करता है',
   howItWorksSteps: [
     'माइक दबाकर घर की विज़िट एक बार में बोलें।',
-    'छूटी जानकारी होने पर ऐप बोलकर पूछेगा।',
+    'छूटी जानकारी होने पर आशा बोलकर पूछेगी।',
     'सुने हुए विवरण को पढ़कर या सुनकर जाँचें।',
     'ऐप एंट्री, रजिस्टर लाइन और व्हाट्सएप संदेश तुरंत कॉपी करें।',
   ],
   aboutTitle: 'सुनो आशा के बारे में',
   aboutSections: {
+    personaTitle: 'आशा AI साथी और मॉडल',
+    personaBody:
+      'आशा आपकी रिकॉर्ड लिखने वाली सहायक है। यह केवल आपके बोले हुए शब्दों को व्यवस्थित करती है और सरकारी NHM/MoHFW तिथियाँ दिखाती है।',
     howItWorksTitle: 'यह कैसे काम करता है',
     privacyTitle: 'गोपनीयता और सुरक्षा',
     sourcesTitle: 'शेड्यूल के स्रोत',
@@ -254,7 +303,7 @@ const hi: CopyBundle = {
     ],
     versionLabel: 'संस्करण',
     creditsLabel: 'निर्माता संदर्भ',
-    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare Track',
+    creditsValue: 'India Runs on Voice (Scaler x Wispr Flow) — Healthcare Track',
   },
   skipToContent: 'मुख्य सामग्री पर जाएँ',
   headerNavLabel: 'मुख्य नेविगेशन',
@@ -267,6 +316,15 @@ const hi: CopyBundle = {
 
 const en: CopyBundle = {
   appName: 'SunoASHA',
+  aiName: 'Asha',
+  aiGreetPrefix: "Hey, I'm",
+  aiGreetSuffix: '',
+  aiSubtitle: 'Your home-visit recordkeeping companion — speak once, records ready.',
+  personaLabel: 'AI Companion',
+  modelLabel: 'Model / Engine',
+  greetingMorning: 'Good morning, ASHA',
+  greetingAfternoon: 'Good afternoon, ASHA',
+  greetingEvening: 'Good evening, ASHA',
   tagline: 'Speak once. Records done.',
   tapToSpeak: 'Tap to speak',
   listening: 'Listening…',
@@ -287,12 +345,21 @@ const en: CopyBundle = {
   later: 'Later',
   markDone: 'Done',
   doneBadge: 'Done',
+  allFilter: 'All',
   navSpeak: 'Speak',
   navToday: 'Today',
   navAbout: 'About',
   todayTitle: 'Today',
   visitsDone: 'Visits today',
   avgTime: 'Average time',
+  pendingQueueLabel: 'Pending queue',
+  needsAttentionSub: 'Needs immediate review',
+  loggedSessionSub: 'Confirmed this session',
+  upcomingSub: 'This week and later',
+  zeroRetypingSub: 'Zero re-typing',
+  progressLabel: 'Schedule window',
+  sessionQueueTitle: 'Session visit queue',
+  copyWhatsappShort: 'Copy WhatsApp',
   install: 'Add to phone',
   dismiss: 'Dismiss',
   iosInstallHint: 'Share, then Add to Home Screen.',
@@ -315,14 +382,20 @@ const en: CopyBundle = {
   askTemplate: 'Tell us {field}',
   skipField: 'Skip',
   submitAnswer: 'Add answer',
-  transcriptPlaceholder: 'Speak or type here, e.g. Aaj Sunita Devi ke ghar gayi thi…',
+  transcriptPlaceholder: 'Speak or type here: e.g. Aaj Sunita Devi ke ghar gayi thi…',
   submitText: 'Build record',
-  demoSamplesLabel: 'More demo samples',
+  demoSamplesLabel: 'Try a sample visit in one tap',
   demoLabels: [
     'Demo 1: Newborn (HI)',
     'Demo 2: Child 5m',
     'Demo 3: Ask weight',
     'Demo 4: Weight flag',
+  ],
+  outputsPreviewTitle: 'Three ready records from one voice update',
+  outputsPreviewItems: [
+    { title: 'App entry sheet', detail: 'Clean labelled lines ready for official portals' },
+    { title: 'Register line', detail: 'Single-line summary for paper notebooks' },
+    { title: 'WhatsApp update', detail: 'Formatted message to share with your supervisor' },
   ],
   speechInputLabel: 'Write the visit update',
   speechLangToggle: 'Speech language',
@@ -383,12 +456,15 @@ const en: CopyBundle = {
   howItWorksTitle: 'How it works',
   howItWorksSteps: [
     'Tap the mic and speak one home-visit update naturally.',
-    'If a required detail is missing, the app asks by voice.',
+    'If a required detail is missing, Asha asks by voice.',
     'Listen or scan the read-back sheet and confirm.',
     'Copy the app entry, register line, or WhatsApp message in one tap.',
   ],
   aboutTitle: 'About SunoASHA',
   aboutSections: {
+    personaTitle: 'Asha AI Persona & Engine',
+    personaBody:
+      'Asha is a recordkeeping companion for community health workers. It restates spoken visit details and official NHM/MoHFW schedules without giving medical advice.',
     howItWorksTitle: 'How it works',
     privacyTitle: 'Privacy and safety',
     sourcesTitle: 'Schedule sources',
@@ -403,7 +479,7 @@ const en: CopyBundle = {
     ],
     versionLabel: 'Version',
     creditsLabel: 'Built for',
-    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare Track',
+    creditsValue: 'India Runs on Voice (Scaler x Wispr Flow) — Healthcare Track',
   },
   skipToContent: 'Skip to main content',
   headerNavLabel: 'Primary navigation',

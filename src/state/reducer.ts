@@ -6,6 +6,7 @@ export interface AppState {
   activeTab: ActiveTab;
   speechLang: 'hi-IN' | 'en-IN';
   aiAvailable: boolean;
+  modelName: string;
   healthChecked: boolean;
   isOffline: boolean;
   records: VisitRecord[];
@@ -17,7 +18,7 @@ export type AppAction =
   | { type: 'SET_LANG'; lang: Lang }
   | { type: 'SET_TAB'; tab: ActiveTab }
   | { type: 'SET_SPEECH_LANG'; speechLang: 'hi-IN' | 'en-IN' }
-  | { type: 'SET_HEALTH'; aiAvailable: boolean }
+  | { type: 'SET_HEALTH'; aiAvailable: boolean; modelName: string }
   | { type: 'SET_OFFLINE'; isOffline: boolean }
   | { type: 'ADD_VISIT'; record: VisitRecord; followUps: FollowUp[] }
   | { type: 'MARK_FOLLOWUP_DONE'; id: string }
@@ -30,6 +31,7 @@ export function createInitialState(): AppState {
     activeTab: 'speak',
     speechLang: 'hi-IN',
     aiAvailable: false,
+    modelName: 'Asha Rules Engine',
     healthChecked: false,
     isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
     records: [],
@@ -47,7 +49,12 @@ export function appReducer(state: AppState, action: AppAction): AppState {
     case 'SET_SPEECH_LANG':
       return { ...state, speechLang: action.speechLang };
     case 'SET_HEALTH':
-      return { ...state, aiAvailable: action.aiAvailable, healthChecked: true };
+      return {
+        ...state,
+        aiAvailable: action.aiAvailable,
+        modelName: action.modelName,
+        healthChecked: true,
+      };
     case 'SET_OFFLINE':
       return { ...state, isOffline: action.isOffline };
     case 'ADD_VISIT':

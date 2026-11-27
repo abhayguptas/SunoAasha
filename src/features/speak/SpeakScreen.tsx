@@ -7,6 +7,7 @@ import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import type { ExtractedRecord } from '../extract/schema';
 import { HowItWorksCard } from './HowItWorksCard';
+import { OutputsPreviewSection } from './OutputsPreviewSection';
 import { SpeechIdlePanel } from './SpeechIdlePanel';
 import { useSpeechInput } from './useSpeechInput';
 
@@ -158,20 +159,16 @@ export function SpeakScreen() {
   const showRightPanel = (stage === 'review' || stage === 'outputs') && activeRecord !== null;
 
   return (
-    <div className="mx-auto max-w-[1080px] space-y-6">
-      <h1 className="text-center text-[1.625rem] font-bold sm:text-[2rem] lg:text-start">
-        {copy.tagline}
-      </h1>
-
+    <div className="mx-auto max-w-[1080px] space-y-8">
       <div
         className={
           showRightPanel
             ? 'mx-auto max-w-[720px] space-y-8 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
-            : 'mx-auto max-w-[720px] space-y-8'
+            : 'mx-auto max-w-[720px] space-y-10'
         }
       >
-        <div className={showRightPanel ? 'hidden space-y-8 lg:block' : 'space-y-8'}>
-          <section className="flex flex-col items-center gap-6 pt-1 text-center">
+        <div className={showRightPanel ? 'hidden space-y-8 lg:block' : 'space-y-10'}>
+          <section className="flex flex-col items-center gap-5 pt-2 text-center">
             {(stage === 'idle' ||
               stage === 'listening' ||
               stage === 'processing' ||
@@ -221,7 +218,13 @@ export function SpeakScreen() {
               </Suspense>
             )}
           </section>
-          {!showRightPanel && <HowItWorksCard />}
+
+          {!showRightPanel && (
+            <>
+              <OutputsPreviewSection />
+              <HowItWorksCard />
+            </>
+          )}
         </div>
 
         {showRightPanel && (
