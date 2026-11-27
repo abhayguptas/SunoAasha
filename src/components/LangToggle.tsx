@@ -17,7 +17,7 @@ export function LangToggle() {
       type="button"
       onClick={toggle}
       aria-label={copy.langToggleAria}
-      className="touch-target inline-flex items-center gap-1.5 rounded-[var(--radius-btn)] border border-[var(--line)] bg-[var(--mist)] px-3 py-2 text-[0.9375rem] font-semibold text-[var(--ink)]"
+      className="touch-target inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-[0.9375rem] font-semibold text-[var(--ink)] shadow-xs"
     >
       <Languages aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />
       <span lang="hi" className={state.lang === 'hi' ? 'text-[var(--teal)]' : 'opacity-70'}>

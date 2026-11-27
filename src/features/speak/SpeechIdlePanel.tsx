@@ -1,4 +1,4 @@
-import { AlertTriangle, Pencil } from 'lucide-react';
+import { AlertTriangle, Check, Pencil } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { MicOrb } from '../../components/MicOrb';
 import { DEMO_UTTERANCES } from '../../data/demoUtterances';
@@ -54,7 +54,7 @@ export function SpeechIdlePanel({
 
   return (
     <>
-      <div className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--mist)] p-1 text-[0.875rem]">
+      <div className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1 text-[0.875rem] shadow-xs">
         <span className="sr-only">{copy.speechLangToggle}</span>
         {(['hi-IN', 'en-IN'] as const).map((langCode) => {
           const active = state.speechLang === langCode;
@@ -66,7 +66,7 @@ export function SpeechIdlePanel({
               onClick={() => {
                 dispatch({ type: 'SET_SPEECH_LANG', speechLang: langCode });
               }}
-              className={`min-h-[40px] rounded-full px-3.5 py-1.5 font-semibold ${
+              className={`min-h-[40px] rounded-full px-3.5 py-1.5 font-semibold transition-colors ${
                 active
                   ? 'bg-[var(--teal)] text-[var(--teal-ink)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -83,7 +83,8 @@ export function SpeechIdlePanel({
       <div className="flex w-full max-w-[440px] flex-col gap-3 sm:flex-row">
         <Button
           variant="primary"
-          className="flex-1"
+          className="flex-1 rounded-full"
+          icon={<Check aria-hidden="true" className="h-4 w-4" />}
           onClick={() => {
             const firstDemo = DEMO_UTTERANCES[0];
             onChangeDraft(firstDemo);
@@ -102,8 +103,8 @@ export function SpeechIdlePanel({
         </Button>
         <Button
           variant="secondary"
-          className="flex-1"
-          icon={<Pencil aria-hidden="true" className="h-4 w-4" />}
+          className="flex-1 rounded-full"
+          icon={<Pencil aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />}
           onClick={onToggleTextBox}
         >
           {copy.typeInstead}
@@ -123,7 +124,7 @@ export function SpeechIdlePanel({
       {transcript && (
         <div
           aria-live="polite"
-          className="w-full max-w-[520px] rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--mist)] px-4 py-3 text-start text-[1rem]"
+          className="w-full max-w-[520px] rounded-[20px] border border-[var(--line)] bg-[var(--surface)] px-4 py-3.5 text-start text-[1rem] shadow-xs"
         >
           {transcript}
         </div>

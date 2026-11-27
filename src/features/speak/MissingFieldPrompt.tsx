@@ -46,7 +46,7 @@ export function MissingFieldPrompt({
   return (
     <section
       aria-live="polite"
-      className="sheet-enter w-full max-w-[560px] space-y-5 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-5 text-start"
+      className="sheet-enter w-full max-w-[560px] space-y-5 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-5 text-start shadow-xs"
     >
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-[1.375rem] font-bold text-[var(--ink)]">{question}</h2>

@@ -67,14 +67,14 @@ export function OutputsTabs({ record, followUps, onAddAnother }: OutputsTabsProp
   };
 
   return (
-    <section className="sheet-enter w-full space-y-5 rounded-t-[var(--radius-sheet)] rounded-b-[var(--radius-input)] border border-[var(--line)] bg-[var(--mist)] p-5 text-start">
+    <section className="sheet-enter w-full space-y-5 rounded-t-[var(--radius-sheet)] rounded-b-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] p-5 text-start shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-bold text-[var(--ok)]">
           <Check aria-hidden="true" className="h-5 w-5" />
           <span>{record.householdName}</span>
         </span>
         {elapsedSec !== null && (
-          <span className="text-[0.875rem] text-[var(--ink-muted)]">
+          <span className="tabular-nums rounded-full bg-[var(--mist)] px-3 py-1 text-[0.8125rem] font-semibold text-[var(--ink-muted)]">
             {copy.timeToConfirmLabel}: {elapsedSec} {copy.secondsShort}
           </span>
         )}

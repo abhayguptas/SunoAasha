@@ -21,10 +21,14 @@ export function Header() {
   const copy = t(state.lang);
 
   return (
-    <header className="border-b border-[var(--line)] bg-[var(--paper)]">
+    <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-md">
       <div className="mx-auto flex min-h-[68px] max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Logo lang={state.lang} />
-        <nav aria-label={copy.headerNavLabel} className="hidden items-center gap-2 lg:flex">
+        <Logo />
+
+        <nav
+          aria-label={copy.headerNavLabel}
+          className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1 lg:flex"
+        >
           {NAV_ITEMS.map(({ id, icon: Icon, labelKey }) => {
             const active = state.activeTab === id;
             return (
@@ -35,10 +39,10 @@ export function Header() {
                 onClick={() => {
                   dispatch({ type: 'SET_TAB', tab: id });
                 }}
-                className={`touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] px-4 py-2 text-[1rem] font-semibold ${
+                className={`touch-target inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.9375rem] font-semibold transition-colors ${
                   active
-                    ? 'bg-[var(--mist)] text-[var(--teal)]'
-                    : 'text-[var(--ink-muted)] hover:bg-[var(--mist)]'
+                    ? 'bg-[var(--teal-soft)] text-[var(--teal)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
                 <Icon aria-hidden="true" className="h-4 w-4" />
@@ -47,12 +51,17 @@ export function Header() {
             );
           })}
         </nav>
+
         <LangToggle />
       </div>
-      <div className="mx-auto flex min-h-[42px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
+
+      <div className="mx-auto flex min-h-[40px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
         <OfflineChip />
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--mist)] px-3 py-1 text-[0.875rem] text-[var(--ink-muted)]">
-          <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${state.aiAvailable ? 'bg-[var(--ok)]' : 'bg-[var(--teal)]'}`}
+          />
           <span>{state.aiAvailable ? copy.aiModeChip : copy.basicModeChip}</span>
         </span>
       </div>

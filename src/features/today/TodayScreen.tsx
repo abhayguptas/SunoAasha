@@ -1,4 +1,4 @@
-import { CalendarClock, Mic } from 'lucide-react';
+import { CalendarClock, Check, Mic } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { groupFollowUps } from '../../domain/asha/followups';
 import { MS_PER_SECOND } from '../../lib/constants';
@@ -36,29 +36,38 @@ export function TodayScreen() {
 
   return (
     <section className="mx-auto max-w-[720px] space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-[1.625rem] font-bold">{copy.todayTitle}</h1>
-        <div className="flex gap-4 text-[0.9375rem]">
-          <div className="rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--mist)] px-3.5 py-2">
-            <span className="text-[var(--ink-muted)]">{copy.visitsDone}: </span>
-            <strong className="text-[var(--ink)]">{state.records.length}</strong>
+      <h1 className="text-[1.625rem] font-bold sm:text-[2rem]">{copy.todayTitle}</h1>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
+            <Check aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />
+            <span>{copy.visitsDone}</span>
           </div>
-          <div className="rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--mist)] px-3.5 py-2">
-            <span className="text-[var(--ink-muted)]">{copy.avgTime}: </span>
-            <strong className="text-[var(--ink)]">
-              {avgSeconds !== null ? `${avgSeconds} ${copy.secondsShort}` : '—'}
-            </strong>
+          <p className="tabular-nums mt-2 text-[1.75rem] font-bold text-[var(--ink)]">
+            {state.records.length}
+          </p>
+        </div>
+
+        <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[var(--ink-muted)]">
+            <CalendarClock aria-hidden="true" className="h-4 w-4 text-[var(--teal)]" />
+            <span>{copy.avgTime}</span>
           </div>
+          <p className="tabular-nums mt-2 text-[1.75rem] font-bold text-[var(--ink)]">
+            {avgSeconds !== null ? `${avgSeconds} ${copy.secondsShort}` : '—'}
+          </p>
         </div>
       </div>
 
       {!hasAnyData ? (
-        <div className="space-y-4 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-6 text-center">
+        <div className="space-y-4 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
           <CalendarClock aria-hidden="true" className="mx-auto h-10 w-10 text-[var(--teal)]" />
           <p className="mx-auto text-[1.125rem] font-semibold">{copy.emptyToday}</p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               variant="primary"
+              className="rounded-full"
               icon={<Mic aria-hidden="true" className="h-4 w-4" />}
               onClick={() => {
                 dispatch({ type: 'SET_TAB', tab: 'speak' });
@@ -66,13 +75,13 @@ export function TodayScreen() {
             >
               {copy.goToSpeak}
             </Button>
-            <Button variant="secondary" onClick={handleLoadDemo}>
+            <Button variant="secondary" className="rounded-full" onClick={handleLoadDemo}>
               {copy.loadDemoToday}
             </Button>
           </div>
         </div>
       ) : pendingCount === 0 ? (
-        <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-6 text-center">
+        <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
           <p className="font-semibold text-[var(--ok)]">{copy.allCaughtUp}</p>
         </div>
       ) : (

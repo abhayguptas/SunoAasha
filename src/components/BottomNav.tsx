@@ -18,11 +18,11 @@ export function BottomNav() {
   const copy = t(state.lang);
 
   return (
-    <nav
-      aria-label={copy.bottomNavLabel}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--paper)] pb-[env(safe-area-inset-bottom)] lg:hidden"
-    >
-      <div className="mx-auto grid h-[var(--nav-height)] max-w-[720px] grid-cols-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden">
+      <nav
+        aria-label={copy.bottomNavLabel}
+        className="pointer-events-auto grid h-[var(--nav-height)] w-full max-w-[420px] grid-cols-3 items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--dock-bg)] p-1.5 shadow-sm backdrop-blur-md"
+      >
         {NAV_ITEMS.map(({ id, icon: Icon, labelKey }) => {
           const active = state.activeTab === id;
           return (
@@ -33,16 +33,18 @@ export function BottomNav() {
               onClick={() => {
                 dispatch({ type: 'SET_TAB', tab: id });
               }}
-              className={`touch-target flex flex-col items-center justify-center gap-0.5 text-[0.875rem] font-semibold ${
-                active ? 'text-[var(--teal)]' : 'text-[var(--ink-muted)]'
+              className={`touch-target flex flex-col items-center justify-center gap-0.5 rounded-full text-[0.8125rem] font-semibold transition-colors ${
+                active
+                  ? 'bg-[var(--teal-soft)] text-[var(--teal)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <Icon aria-hidden="true" className="h-5 w-5" />
+              <Icon aria-hidden="true" className="h-[18px] w-[18px]" />
               <span>{copy[labelKey]}</span>
             </button>
           );
         })}
-      </div>
-    </nav>
+      </nav>
+    </div>
   );
 }

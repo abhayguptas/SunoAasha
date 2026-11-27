@@ -9,11 +9,11 @@ export function AboutScreen() {
 
   return (
     <section className="mx-auto max-w-[720px] space-y-6">
-      <h1 className="text-[1.625rem] font-bold">{copy.aboutTitle}</h1>
+      <h1 className="text-[1.625rem] font-bold sm:text-[2rem]">{copy.aboutTitle}</h1>
 
-      <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-5">
+      <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-5 shadow-xs">
         <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.howItWorksTitle}</h2>
-        <ol className="mt-3 space-y-2 text-[1rem]">
+        <ol className="mt-3 space-y-2.5 text-[1rem]">
           {copy.howItWorksSteps.map((step, index) => (
             <li key={index} className="flex items-start gap-2.5">
               <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--teal)]" />
@@ -23,8 +23,8 @@ export function AboutScreen() {
         </ol>
       </div>
 
-      <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-        <div className="py-4">
+      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] shadow-xs">
+        <div className="p-5">
           <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
             <AlertTriangle aria-hidden="true" className="h-5 w-5 text-[var(--alert)]" />
             <span>{copy.aboutSections.privacyTitle}</span>
@@ -35,13 +35,13 @@ export function AboutScreen() {
           </p>
         </div>
 
-        <div className="py-4">
+        <div className="p-5">
           <h2 className="text-[1.125rem] font-bold">{copy.aboutSections.sourcesTitle}</h2>
           <p className="mt-2 text-[1rem]">{copy.aboutSections.sourcesBody}</p>
           <p className="mt-1 text-[0.9375rem] text-[var(--ink-muted)]">{copy.scheduleNotice}</p>
         </div>
 
-        <div className="py-4">
+        <div className="p-5">
           <h2 className="flex items-center gap-2 text-[1.125rem] font-bold">
             <Info aria-hidden="true" className="h-5 w-5 text-[var(--teal)]" />
             <span>{copy.aboutSections.limitsTitle}</span>
@@ -53,7 +53,7 @@ export function AboutScreen() {
           </ul>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-[0.9375rem] text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--paper)] px-5 py-4 text-[0.875rem] text-[var(--ink-muted)]">
           <span>
             {copy.aboutSections.versionLabel}: {APP_VERSION}
           </span>

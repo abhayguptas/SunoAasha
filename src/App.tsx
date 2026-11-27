@@ -28,7 +28,7 @@ function AppShell() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-[calc(var(--nav-height)+2rem)] sm:px-6 lg:pb-10"
+        className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-8 sm:px-6"
       >
         {state.activeTab === 'speak' && <SpeakScreen />}
         {state.activeTab === 'today' && <TodayScreen />}
@@ -37,7 +37,7 @@ function AppShell() {
       <aside className="mx-auto w-full max-w-[1120px] px-4 pb-3 empty:hidden sm:px-6">
         <InstallBanner />
       </aside>
-      <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-4 pb-[calc(var(--nav-height)+1rem)] text-center text-[0.875rem] text-[var(--ink-muted)] lg:pb-4">
+      <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-4 pb-24 text-center text-[0.875rem] text-[var(--ink-muted)] lg:pb-4">
         <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-1 sm:flex-row sm:justify-between">
           <span>{copy.noMedicalAdvice}</span>
           <span>{copy.noDataSaved}</span>

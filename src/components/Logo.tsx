@@ -1,10 +1,4 @@
-import type { Lang } from '../types';
-
-interface LogoProps {
-  lang: Lang;
-}
-
-export function Logo({ lang }: LogoProps) {
+export function Logo() {
   return (
     <div className="flex items-center gap-2.5">
       <svg
@@ -13,7 +7,7 @@ export function Logo({ lang }: LogoProps) {
         className="h-9 w-9 shrink-0"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect width="512" height="512" rx="112" fill="#0F766E" />
+        <rect width="512" height="512" rx="124" fill="#0F766E" />
         <path
           d="M146 380V252a110 110 0 0 1 220 0v128"
           fill="none"
@@ -28,20 +22,13 @@ export function Logo({ lang }: LogoProps) {
           <line x1="296" y1="276" x2="296" y2="336" />
         </g>
       </svg>
-      <div className="flex items-baseline gap-2">
-        <span
-          lang="en"
-          className="text-[1.125rem] font-bold tracking-tight text-[var(--ink)]"
-          style={{ fontFamily: 'var(--font-latin)' }}
-        >
-          SunoASHA
-        </span>
-        {lang === 'hi' && (
-          <span lang="hi" className="text-[1rem] font-bold text-[var(--teal)]">
-            सुनो आशा
-          </span>
-        )}
-      </div>
+      <span
+        lang="en"
+        className="text-[1.25rem] font-bold tracking-[-0.025em] text-[var(--ink)]"
+        style={{ fontFamily: 'var(--font-latin)' }}
+      >
+        SunoASHA
+      </span>
     </div>
   );
 }

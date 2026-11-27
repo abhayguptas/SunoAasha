@@ -1,4 +1,3 @@
-import { Check } from 'lucide-react';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 
@@ -7,18 +6,23 @@ export function HowItWorksCard() {
   const copy = t(state.lang);
 
   return (
-    <section
-      aria-labelledby="how-it-works-heading"
-      className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--mist)] p-5 text-start"
-    >
-      <h2 id="how-it-works-heading" className="text-[1.125rem] font-bold">
+    <section aria-labelledby="how-it-works-heading" className="space-y-3 text-start">
+      <h2 id="how-it-works-heading" className="px-1 text-[1.0625rem] font-bold text-[var(--ink)]">
         {copy.howItWorksTitle}
       </h2>
-      <ol className="mt-3 space-y-2 text-[1rem]">
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {copy.howItWorksSteps.map((step, index) => (
-          <li key={index} className="flex items-start gap-2.5">
-            <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--teal)]" />
-            <span>{step}</span>
+          <li
+            key={index}
+            className="flex items-start gap-3 rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs"
+          >
+            <span
+              aria-hidden="true"
+              className="tabular-nums inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--teal-soft)] text-[0.8125rem] font-bold text-[var(--teal)]"
+            >
+              0{index + 1}
+            </span>
+            <span className="text-[0.9375rem] leading-snug text-[var(--ink)]">{step}</span>
           </li>
         ))}
       </ol>
