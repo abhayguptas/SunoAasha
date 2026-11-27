@@ -1,0 +1,29 @@
+export const APP_VERSION = '1.0.0';
+export const DEFAULT_LANG = 'hi' as const;
+
+export const MAX_TRANSCRIPT_CHARS = 1200;
+export const EXTRACT_TIMEOUT_MS = 8000;
+export const HEALTH_TIMEOUT_MS = 2500;
+export const SPEECH_SILENCE_MS = 2200;
+export const SPEECH_MAX_DURATION_MS = 60000;
+export const TOAST_DURATION_MS = 2800;
+
+export const RATE_LIMIT_WINDOW_MS = 60000;
+export const RATE_LIMIT_MAX_REQUESTS = 30;
+export const DEFAULT_SERVER_PORT = 8080;
+
+export const MIN_WEIGHT_KG = 0.5;
+export const MAX_WEIGHT_KG = 25;
+export const MAX_CHILD_AGE_YEARS = 5;
+
+export const OVERDUE_LOOKBACK_DAYS = 180;
+export const THIS_WEEK_DAYS = 7;
+export const UPCOMING_PREVIEW_LIMIT = 3;
+
+export const HBNC_INSTITUTIONAL_DAYS = [3, 7, 14, 21, 28, 42] as const;
+export const HBNC_HOME_DAYS = [1, 3, 7, 14, 21, 28, 42] as const;
+export const HBYC_MONTHS = [3, 6, 9, 12, 15] as const;
+
+export const NEWBORN_MAX_DAYS = 42;
+export const DAYS_PER_WEEK = 7;
+export const MS_PER_SECOND = 1000;

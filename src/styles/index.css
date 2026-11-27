@@ -1,0 +1,197 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+
+  --ink: #10201f;
+  --ink-muted: #3f5553;
+  --paper: #f7faf9;
+  --mist: #eaf3f1;
+  --teal: #0f766e;
+  --teal-ink: #ffffff;
+  --voice: #f5a524;
+  --ink-on-voice: #10201f;
+  --alert: #b42318;
+  --alert-bg: #fef3f2;
+  --ok: #15803d;
+  --ok-bg: #ecfdf3;
+  --line: #d5e3e0;
+
+  --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-hi: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-orb: 9999px;
+  --radius-sheet: 24px;
+  --radius-btn: 16px;
+  --radius-input: 14px;
+  --nav-height: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6f1ef;
+    --ink-muted: #a4beba;
+    --paper: #0b1514;
+    --mist: #12201f;
+    --teal: #2dd4bf;
+    --teal-ink: #0b1514;
+    --voice: #f5a524;
+    --ink-on-voice: #10201f;
+    --alert: #fca5a5;
+    --alert-bg: #2e1514;
+    --ok: #4ade80;
+    --ok-bg: #10291c;
+    --line: #243936;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-latin);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='hi'] body,
+[lang='hi'] {
+  font-family: var(--font-hi);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+html[lang='hi'] h1,
+html[lang='hi'] h2,
+html[lang='hi'] h3,
+[lang='hi'] h1,
+[lang='hi'] h2,
+[lang='hi'] h3 {
+  line-height: 1.38;
+}
+
+p,
+li {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-btn);
+  background: var(--teal);
+  color: var(--teal-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.touch-target {
+  min-block-size: 48px;
+  min-inline-size: 48px;
+}
+
+@keyframes orb-ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.15;
+  }
+}
+
+@keyframes orb-bar-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orb-ring-active {
+  animation: orb-ring-pulse 1.5s ease-in-out infinite;
+}
+
+.orb-bar-1 {
+  transform-origin: center;
+  animation: orb-bar-bounce 0.85s ease-in-out infinite;
+}
+.orb-bar-2 {
+  transform-origin: center;
+  animation: orb-bar-bounce 0.85s ease-in-out 0.18s infinite;
+}
+.orb-bar-3 {
+  transform-origin: center;
+  animation: orb-bar-bounce 0.85s ease-in-out 0.36s infinite;
+}
+
+.sheet-enter {
+  animation: sheet-enter 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-ring-active,
+  .orb-bar-1,
+  .orb-bar-2,
+  .orb-bar-3,
+  .sheet-enter {
+    animation: none;
+  }
+}

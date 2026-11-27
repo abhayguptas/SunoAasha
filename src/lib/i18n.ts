@@ -1,0 +1,405 @@
+import type { Lang, MissingFieldKey, PersonType } from '../types';
+
+export interface CopyBundle {
+  appName: string;
+  tagline: string;
+  tapToSpeak: string;
+  listening: string;
+  stopListening: string;
+  understanding: string;
+  heard: string;
+  looksRight: string;
+  speakAgain: string;
+  typeInstead: string;
+  tryDemo: string;
+  pleaseCheck: string;
+  copy: string;
+  copied: string;
+  share: string;
+  overdue: string;
+  thisWeek: string;
+  later: string;
+  markDone: string;
+  doneBadge: string;
+  navSpeak: string;
+  navToday: string;
+  navAbout: string;
+  todayTitle: string;
+  visitsDone: string;
+  avgTime: string;
+  install: string;
+  dismiss: string;
+  iosInstallHint: string;
+  noDataSaved: string;
+  noMedicalAdvice: string;
+  offline: string;
+  micDenied: string;
+  micUnsupported: string;
+  noSpeechHeard: string;
+  noHindiVoice: string;
+  llmFallbackNotice: string;
+  parseFailed: string;
+  basicModeChip: string;
+  aiModeChip: string;
+  emptyToday: string;
+  scheduleNotice: string;
+  askTemplate: string;
+  skipField: string;
+  submitAnswer: string;
+  transcriptPlaceholder: string;
+  submitText: string;
+  demoSamplesLabel: string;
+  demoLabels: readonly [string, string, string, string];
+  speechInputLabel: string;
+  speechLangToggle: string;
+  speakingHi: string;
+  speakingEn: string;
+  readBackLabel: string;
+  nextVisitsHeading: string;
+  addAnotherVisit: string;
+  timeToConfirmLabel: string;
+  secondsShort: string;
+  editLabel: string;
+  saveField: string;
+  cancelEdit: string;
+  notSpecified: string;
+  kgUnit: string;
+  daysUnit: string;
+  monthsUnit: string;
+  tabs: {
+    appEntry: string;
+    register: string;
+    whatsapp: string;
+  };
+  fields: {
+    visit_date: string;
+    household_name: string;
+    person_name: string;
+    person_type: string;
+    age: string;
+    dob: string;
+    weight: string;
+    delivery_type: string;
+    notes: string;
+  };
+  askFields: Record<MissingFieldKey, string>;
+  personTypes: Record<PersonType, string>;
+  deliveryTypes: {
+    institutional: string;
+    home: string;
+  };
+  flagMessages: {
+    weight: string;
+    visit_date_future: string;
+    dob_future: string;
+    child_age_over_5: string;
+  };
+  howItWorksTitle: string;
+  howItWorksSteps: readonly [string, string, string, string];
+  aboutTitle: string;
+  aboutSections: {
+    howItWorksTitle: string;
+    privacyTitle: string;
+    sourcesTitle: string;
+    sourcesBody: string;
+    limitsTitle: string;
+    limitsItems: readonly string[];
+    versionLabel: string;
+    creditsLabel: string;
+    creditsValue: string;
+  };
+  skipToContent: string;
+  headerNavLabel: string;
+  bottomNavLabel: string;
+  langToggleAria: string;
+}
+
+const hi: CopyBundle = {
+  appName: 'सुनो आशा',
+  tagline: 'एक बार बोलिए, रिकॉर्ड तैयार',
+  tapToSpeak: 'बोलने के लिए दबाइए',
+  listening: 'सुन रहे हैं…',
+  stopListening: 'रोकें',
+  understanding: 'समझ रहे हैं…',
+  heard: 'हमने यह सुना:',
+  looksRight: 'ठीक है',
+  speakAgain: 'फिर से बोलिए',
+  typeInstead: 'लिखकर बताइए',
+  tryDemo: 'डेमो आज़माइए',
+  pleaseCheck: 'कृपया जाँच लीजिए',
+  copy: 'कॉपी करें',
+  copied: 'कॉपी हो गया',
+  share: 'शेयर करें',
+  overdue: 'देर हो चुकी',
+  thisWeek: 'इस हफ़्ते',
+  later: 'आगे',
+  markDone: 'हो गया',
+  doneBadge: 'पूरा हुआ',
+  navSpeak: 'बोलिए',
+  navToday: 'आज',
+  navAbout: 'जानकारी',
+  todayTitle: 'आज का काम',
+  visitsDone: 'आज की विज़िट',
+  avgTime: 'औसत समय',
+  install: 'फ़ोन में जोड़ें',
+  dismiss: 'बंद करें',
+  iosInstallHint: 'शेयर बटन दबाएँ, फिर होम स्क्रीन पर जोड़ें।',
+  noDataSaved: 'कोई जानकारी सेव नहीं होती। ऐप बंद करने पर सब मिट जाता है।',
+  noMedicalAdvice: 'यह ऐप इलाज या दवा की सलाह नहीं देता।',
+  offline: 'इंटरनेट नहीं है। लिखकर भी काम चलेगा।',
+  micDenied: 'माइक की अनुमति नहीं मिली। लिखकर बताइए।',
+  micUnsupported: 'इस ब्राउज़र में माइक उपलब्ध नहीं है। लिखकर बताइए या डेमो चलाइए।',
+  noSpeechHeard: 'आवाज़ सुनाई नहीं दी। फिर बोलिए या लिखकर बताइए।',
+  noHindiVoice: 'इस फ़ोन में हिंदी आवाज़ नहीं है। स्क्रीन पर पढ़ लीजिए।',
+  llmFallbackNotice: 'AI सेवा उपलब्ध नहीं थी। ऑफ़लाइन नियमों से रिकॉर्ड बनाया गया।',
+  parseFailed: 'पूरा विवरण नहीं मिला। नीचे से सुधारें या फिर बोलें।',
+  basicModeChip: 'AI बिना कुंजी बंद है। बेसिक मोड चालू।',
+  aiModeChip: 'AI मोड चालू',
+  emptyToday: 'अभी कोई विज़िट नहीं। बोलकर शुरू कीजिए।',
+  scheduleNotice: 'राज्य के अनुसार शेड्यूल अलग हो सकता है। स्थानीय दिशानिर्देश मानें।',
+  askTemplate: '{field} बताइए',
+  skipField: 'छोड़ें',
+  submitAnswer: 'जवाब जोड़ें',
+  transcriptPlaceholder: 'यहाँ बोलें या टाइप करें, जैसे: आज सुनीता देवी के घर गई थी…',
+  submitText: 'रिकॉर्ड बनाएँ',
+  demoSamplesLabel: 'अन्य डेमो उदाहरण',
+  demoLabels: ['डेमो 1: नवजात (हिंदी)', 'डेमो 2: 5 माह बच्ची', 'डेमो 3: वज़न पूछें', 'डेमो 4: वज़न जाँच'],
+  speechInputLabel: 'विज़िट का विवरण लिखें',
+  speechLangToggle: 'बोलने की भाषा',
+  speakingHi: 'हिंदी (भारत)',
+  speakingEn: 'English (India)',
+  readBackLabel: 'सुनकर जाँचें',
+  nextVisitsHeading: 'अगली संभावित विज़िट',
+  addAnotherVisit: 'एक और विज़िट जोड़ें',
+  timeToConfirmLabel: 'पूरा करने में लगा समय',
+  secondsShort: 'सेकंड',
+  editLabel: 'बदलें',
+  saveField: 'जोड़ें',
+  cancelEdit: 'रद्द करें',
+  notSpecified: 'नहीं बताया गया',
+  kgUnit: 'किलो',
+  daysUnit: 'दिन',
+  monthsUnit: 'महीने',
+  tabs: {
+    appEntry: 'ऐप एंट्री',
+    register: 'रजिस्टर लाइन',
+    whatsapp: 'व्हाट्सएप',
+  },
+  fields: {
+    visit_date: 'विज़िट की तारीख़',
+    household_name: 'परिवार',
+    person_name: 'व्यक्ति',
+    person_type: 'श्रेणी',
+    age: 'उम्र',
+    dob: 'जन्म तारीख़',
+    weight: 'वज़न',
+    delivery_type: 'प्रसव',
+    notes: 'नोट',
+  },
+  askFields: {
+    visit_date: 'विज़िट की तारीख़',
+    household_name: 'परिवार का नाम',
+    person_name: 'बच्चे या माँ का नाम',
+    person_type: 'नवजात, बच्चा या गर्भवती महिला',
+    age: 'जन्म की तारीख़ या उम्र',
+    weight: 'वज़न (किलो में)',
+  },
+  personTypes: {
+    newborn: 'नवजात',
+    child: 'बच्चा',
+    pregnant_woman: 'गर्भवती महिला',
+    other: 'अन्य',
+  },
+  deliveryTypes: {
+    institutional: 'अस्पताल प्रसव',
+    home: 'घर पर प्रसव',
+  },
+  flagMessages: {
+    weight: 'कृपया जाँच लीजिए: वज़न सामान्य सीमा से बाहर दिख रहा है',
+    visit_date_future: 'कृपया जाँच लीजिए: विज़िट की तारीख़ भविष्य में है',
+    dob_future: 'कृपया जाँच लीजिए: जन्म तारीख़ भविष्य में है',
+    child_age_over_5: 'कृपया जाँच लीजिए: बच्चे की उम्र 5 साल से अधिक दिख रही है',
+  },
+  howItWorksTitle: 'यह कैसे काम करता है',
+  howItWorksSteps: [
+    'माइक दबाकर घर की विज़िट एक बार में बोलें।',
+    'छूटी जानकारी होने पर ऐप बोलकर पूछेगा।',
+    'सुने हुए विवरण को पढ़कर या सुनकर जाँचें।',
+    'ऐप एंट्री, रजिस्टर लाइन और व्हाट्सएप संदेश तुरंत कॉपी करें।',
+  ],
+  aboutTitle: 'सुनो आशा के बारे में',
+  aboutSections: {
+    howItWorksTitle: 'यह कैसे काम करता है',
+    privacyTitle: 'गोपनीयता और सुरक्षा',
+    sourcesTitle: 'शेड्यूल के स्रोत',
+    sourcesBody:
+      'नवजात विज़िट (HBNC), बाल विज़िट (HBYC) और टीकाकरण तिथियाँ MoHFW और NHM दिशानिर्देशों पर आधारित हैं।',
+    limitsTitle: 'ज्ञात सीमाएँ',
+    limitsItems: [
+      'बोलियों पर आवाज़ पहचान कमज़ोर हो सकती है, इसलिए पुष्टि ज़रूरी है।',
+      'ब्राउज़र की डिफ़ॉल्ट आवाज़ पहचान के लिए इंटरनेट ज़रूरी है; ऑफ़लाइन में टाइपिंग और नियम काम करते हैं।',
+      'इस संस्करण में सत्र के बाद कोई डेटा सेव नहीं होता।',
+      'सरकारी पोर्टल में डेटा ऐप से सीधे सबमिट नहीं होता, पर टेक्स्ट कॉपी कर सकते हैं।',
+    ],
+    versionLabel: 'संस्करण',
+    creditsLabel: 'निर्माता संदर्भ',
+    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare Track',
+  },
+  skipToContent: 'मुख्य सामग्री पर जाएँ',
+  headerNavLabel: 'मुख्य नेविगेशन',
+  bottomNavLabel: 'नीचे का नेविगेशन',
+  langToggleAria: 'भाषा बदलें: हिंदी या अंग्रेज़ी',
+};
+
+const en: CopyBundle = {
+  appName: 'SunoASHA',
+  tagline: 'Speak once. Records done.',
+  tapToSpeak: 'Tap to speak',
+  listening: 'Listening…',
+  stopListening: 'Stop',
+  understanding: 'Understanding…',
+  heard: 'Here is what we heard:',
+  looksRight: 'Looks right',
+  speakAgain: 'Speak again',
+  typeInstead: 'Type instead',
+  tryDemo: 'Try demo',
+  pleaseCheck: 'Please double-check',
+  copy: 'Copy',
+  copied: 'Copied',
+  share: 'Share',
+  overdue: 'Overdue',
+  thisWeek: 'This week',
+  later: 'Later',
+  markDone: 'Done',
+  doneBadge: 'Done',
+  navSpeak: 'Speak',
+  navToday: 'Today',
+  navAbout: 'About',
+  todayTitle: 'Today',
+  visitsDone: 'Visits today',
+  avgTime: 'Average time',
+  install: 'Add to phone',
+  dismiss: 'Dismiss',
+  iosInstallHint: 'Share, then Add to Home Screen.',
+  noDataSaved: 'No data is saved. Closing the app clears everything.',
+  noMedicalAdvice: 'This app gives no medical advice.',
+  offline: 'You are offline. Typing still works.',
+  micDenied: 'Microphone is blocked. Type instead.',
+  micUnsupported: 'Microphone is unavailable in this browser. Type instead or try demo.',
+  noSpeechHeard: 'No speech heard. Speak again or type instead.',
+  noHindiVoice: 'This phone has no Hindi voice. Read it on screen.',
+  llmFallbackNotice: 'AI parser unavailable. Parsed with offline rules.',
+  parseFailed: 'Some details were not clear. Edit below or speak again.',
+  basicModeChip: 'AI enhancement off: key not set. Basic mode.',
+  aiModeChip: 'AI enhancement active',
+  emptyToday: 'No visits yet. Speak to start.',
+  scheduleNotice: 'Schedules may differ by state. Follow local guidance.',
+  askTemplate: 'Tell us {field}',
+  skipField: 'Skip',
+  submitAnswer: 'Add answer',
+  transcriptPlaceholder: 'Speak or type here, e.g. Aaj Sunita Devi ke ghar gayi thi…',
+  submitText: 'Build record',
+  demoSamplesLabel: 'More demo samples',
+  demoLabels: [
+    'Demo 1: Newborn (HI)',
+    'Demo 2: Child 5m',
+    'Demo 3: Ask weight',
+    'Demo 4: Weight flag',
+  ],
+  speechInputLabel: 'Write the visit update',
+  speechLangToggle: 'Speech language',
+  speakingHi: 'Hindi (India)',
+  speakingEn: 'English (India)',
+  readBackLabel: 'Listen to record',
+  nextVisitsHeading: 'Next visits',
+  addAnotherVisit: 'Add another visit',
+  timeToConfirmLabel: 'Time to confirm',
+  secondsShort: 's',
+  editLabel: 'Edit',
+  saveField: 'Save',
+  cancelEdit: 'Cancel',
+  notSpecified: 'Not stated',
+  kgUnit: 'kg',
+  daysUnit: 'days',
+  monthsUnit: 'months',
+  tabs: {
+    appEntry: 'App entry',
+    register: 'Register',
+    whatsapp: 'WhatsApp',
+  },
+  fields: {
+    visit_date: 'Visit date',
+    household_name: 'Household',
+    person_name: 'Person',
+    person_type: 'Category',
+    age: 'Age',
+    dob: 'Date of birth',
+    weight: 'Weight',
+    delivery_type: 'Delivery',
+    notes: 'Notes',
+  },
+  askFields: {
+    visit_date: 'visit date',
+    household_name: 'family name',
+    person_name: 'name of baby or mother',
+    person_type: 'newborn, child or pregnant woman',
+    age: 'date of birth or age',
+    weight: 'weight in kg',
+  },
+  personTypes: {
+    newborn: 'Newborn',
+    child: 'Child',
+    pregnant_woman: 'Pregnant woman',
+    other: 'Other',
+  },
+  deliveryTypes: {
+    institutional: 'Institutional delivery',
+    home: 'Home delivery',
+  },
+  flagMessages: {
+    weight: 'Please double-check: weight looks outside expected range',
+    visit_date_future: 'Please double-check: visit date is in the future',
+    dob_future: 'Please double-check: date of birth is in the future',
+    child_age_over_5: 'Please double-check: child age is over 5 years',
+  },
+  howItWorksTitle: 'How it works',
+  howItWorksSteps: [
+    'Tap the mic and speak one home-visit update naturally.',
+    'If a required detail is missing, the app asks by voice.',
+    'Listen or scan the read-back sheet and confirm.',
+    'Copy the app entry, register line, or WhatsApp message in one tap.',
+  ],
+  aboutTitle: 'About SunoASHA',
+  aboutSections: {
+    howItWorksTitle: 'How it works',
+    privacyTitle: 'Privacy and safety',
+    sourcesTitle: 'Schedule sources',
+    sourcesBody:
+      'Newborn visits (HBNC), child visits (HBYC), and immunisation dates follow MoHFW and NHM schedules.',
+    limitsTitle: 'Known limits',
+    limitsItems: [
+      'Speech recognition can be weaker on regional dialects; confirmation is mandatory.',
+      'Default browser speech recognition needs internet; offline supports typing and rules parsing.',
+      'No data is stored between sessions in v1 by design.',
+      'The app does not submit directly into government portals; copy and paste outputs.',
+    ],
+    versionLabel: 'Version',
+    creditsLabel: 'Built for',
+    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare Track',
+  },
+  skipToContent: 'Skip to main content',
+  headerNavLabel: 'Primary navigation',
+  bottomNavLabel: 'Bottom navigation',
+  langToggleAria: 'Switch language: Hindi or English',
+};
+
+export const COPY: Record<Lang, CopyBundle> = { hi, en };
+
+export function t(lang: Lang): CopyBundle {
+  return COPY[lang];
+}
+
+export function formatAskField(lang: Lang, field: MissingFieldKey): string {
+  const bundle = COPY[lang];
+  return bundle.askTemplate.replace('{field}', bundle.askFields[field]);
+}
