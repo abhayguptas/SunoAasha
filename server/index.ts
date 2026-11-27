@@ -1,6 +1,7 @@
 import path from 'node:path';
 import express from 'express';
 import { parseServerEnv } from '../src/lib/env.js';
+import { handleExtractRequest } from './extract.js';
 
 const env = parseServerEnv(process.env);
 const app = express();
@@ -21,12 +22,8 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.post('/api/extract', (_req, res) => {
-  if (!env.GEMINI_API_KEY) {
-    res.status(501).json({ error: 'key_not_set' });
-    return;
-  }
-  res.status(501).json({ error: 'not_implemented' });
+app.post('/api/extract', (req, res) => {
+  void handleExtractRequest(req, res, env);
 });
 
 const distDir = path.resolve(process.cwd(), 'dist');

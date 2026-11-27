@@ -15,5 +15,11 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["server/**/*.ts", "src/lib/constants.ts", "src/lib/env.ts"]
+  "include": [
+    "server/**/*.ts",
+    "src/lib/constants.ts",
+    "src/lib/env.ts",
+    "src/features/extract/prompt.ts",
+    "src/features/extract/schema.ts"
+  ]
 }
