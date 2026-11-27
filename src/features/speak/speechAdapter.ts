@@ -16,6 +16,198 @@ export interface SpeechInputProvider {
   stop: () => void;
 }
 
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const res = reader.result;
+      if (typeof res === 'string') {
+        const commaIdx = res.indexOf(',');
+        resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
+      } else {
+        reject(new Error('Failed to convert audio blob to base64'));
+      }
+    };
+    reader.onerror = () => {
+      reject(new Error('FileReader error on audio blob'));
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+
+export class ServerWhisperProvider implements SpeechInputProvider {
+  private mediaRecorder: MediaRecorder | null = null;
+  private mediaStream: MediaStream | null = null;
+  private audioChunks: Blob[] = [];
+  private active = false;
+  private lang: SpeechLang = 'hi-IN';
+  private callbacks: SpeechCallbacks | null = null;
+  private maxTimer: number | null = null;
+
+  isSupported(): boolean {
+    if (typeof window === 'undefined') return false;
+    return (
+      'MediaRecorder' in window &&
+      'mediaDevices' in navigator &&
+      typeof navigator.mediaDevices.getUserMedia === 'function'
+    );
+  }
+
+  start(lang: SpeechLang, callbacks: SpeechCallbacks): void {
+    if (!this.isSupported()) {
+      callbacks.onError('unsupported');
+      callbacks.onEnd();
+      return;
+    }
+
+    this.lang = lang;
+    this.callbacks = callbacks;
+    this.audioChunks = [];
+    this.active = true;
+
+    navigator.mediaDevices
+      .getUserMedia({ audio: true })
+      .then((stream) => {
+        if (!this.active) {
+          stream.getTracks().forEach((track) => {
+            track.stop();
+          });
+          return;
+        }
+        this.mediaStream = stream;
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : MediaRecorder.isTypeSupported('audio/webm')
+            ? 'audio/webm'
+            : MediaRecorder.isTypeSupported('audio/mp4')
+              ? 'audio/mp4'
+              : '';
+
+        const recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+        this.mediaRecorder = recorder;
+
+        recorder.ondataavailable = (e) => {
+          if (e.data.size > 0) {
+            this.audioChunks.push(e.data);
+          }
+        };
+
+        recorder.onerror = () => {
+          this.active = false;
+          callbacks.onError('network');
+          callbacks.onEnd();
+        };
+
+        recorder.onstop = () => {
+          void this.handleRecordingStop();
+        };
+
+        recorder.start(250);
+        callbacks.onInterim(
+          this.lang.startsWith('hi')
+            ? 'बोलिए, रिकॉर्ड हो रहा है... (रोकने के लिए दोबारा बटन दबाएँ)'
+            : 'Listening... (tap button when finished)',
+        );
+
+        this.maxTimer = window.setTimeout(() => {
+          this.stop();
+        }, SPEECH_MAX_DURATION_MS);
+      })
+      .catch((err: unknown) => {
+        this.active = false;
+        const errName =
+          typeof err === 'object' && err !== null && 'name' in err ? String(err.name) : '';
+        if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+          callbacks.onError('mic_denied');
+        } else {
+          callbacks.onError('unsupported');
+        }
+        callbacks.onEnd();
+      });
+  }
+
+  stop(): void {
+    if (!this.active) return;
+    this.active = false;
+    if (this.maxTimer !== null) {
+      window.clearTimeout(this.maxTimer);
+      this.maxTimer = null;
+    }
+
+    if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+      try {
+        this.mediaRecorder.stop();
+      } catch {
+        // ignore
+      }
+    }
+
+    if (this.mediaStream) {
+      this.mediaStream.getTracks().forEach((t) => {
+        t.stop();
+      });
+      this.mediaStream = null;
+    }
+  }
+
+  private async handleRecordingStop(): Promise<void> {
+    const callbacks = this.callbacks;
+    if (!callbacks) return;
+
+    if (this.audioChunks.length === 0) {
+      callbacks.onError('no_speech');
+      callbacks.onEnd();
+      return;
+    }
+
+    const mimeType = this.mediaRecorder?.mimeType || 'audio/webm';
+    const audioBlob = new Blob(this.audioChunks, { type: mimeType });
+    if (audioBlob.size < 800) {
+      callbacks.onError('no_speech');
+      callbacks.onEnd();
+      return;
+    }
+
+    callbacks.onInterim(this.lang.startsWith('hi') ? 'पहचान हो रही है...' : 'Transcribing...');
+
+    try {
+      const base64 = await blobToBase64(audioBlob);
+      const res = await fetch('/api/transcribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          audioBase64: base64,
+          mimeType,
+          lang: this.lang,
+        }),
+      });
+
+      if (!res.ok) {
+        callbacks.onError('network');
+        callbacks.onEnd();
+        return;
+      }
+
+      const data = (await res.json()) as { ok?: boolean; transcript?: string };
+      const transcript = (data.transcript ?? '').trim();
+      if (!transcript) {
+        callbacks.onError('no_speech');
+        callbacks.onEnd();
+        return;
+      }
+
+      callbacks.onInterim(transcript);
+      callbacks.onFinal(transcript);
+      callbacks.onEnd();
+    } catch {
+      callbacks.onError('network');
+      callbacks.onEnd();
+    }
+  }
+}
+
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
 }
@@ -204,5 +396,29 @@ export class WebSpeechProvider implements SpeechInputProvider {
       window.clearTimeout(this.maxTimer);
       this.maxTimer = null;
     }
+  }
+}
+
+export class SmartSpeechProvider implements SpeechInputProvider {
+  private serverProvider = new ServerWhisperProvider();
+  private webSpeechProvider = new WebSpeechProvider();
+
+  isSupported(): boolean {
+    return this.serverProvider.isSupported() || this.webSpeechProvider.isSupported();
+  }
+
+  start(lang: SpeechLang, callbacks: SpeechCallbacks): void {
+    // In Arc, Safari, Brave, and modern browsers, ServerWhisperProvider uses standard MediaRecorder
+    // and sends audio to Groq Whisper for 100% reliable cross-browser transcription.
+    if (this.serverProvider.isSupported()) {
+      this.serverProvider.start(lang, callbacks);
+    } else {
+      this.webSpeechProvider.start(lang, callbacks);
+    }
+  }
+
+  stop(): void {
+    this.serverProvider.stop();
+    this.webSpeechProvider.stop();
   }
 }

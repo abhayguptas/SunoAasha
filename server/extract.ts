@@ -43,6 +43,104 @@ function isOriginAllowed(req: Request, allowedOrigin: string): boolean {
   }
 }
 
+const GROQ_SYSTEM_PROMPT = `${EXTRACTION_SYSTEM_PROMPT}
+
+You MUST return a JSON object with EXACTLY these keys (use null if unknown):
+- visit_date: string (YYYY-MM-DD) or null
+- household_name: string or null
+- person_type: "newborn" | "child" | "pregnant_woman" | "other" | null
+- person_name: string or null
+- dob_or_delivery_date: string (YYYY-MM-DD) or null
+- age_days: number or null
+- age_months: number or null
+- weight_kg: number or null
+- delivery_type: "institutional" | "home" | null
+- visit_type: "HBNC" | "HBYC" | "ANC" | "immunisation" | "other" | null
+- notes: string or null
+- missing_fields: string[] (names of missing critical fields, e.g. ["person_name", "weight_kg"])
+`;
+
+async function extractWithGroq(
+  transcript: string,
+  today: string,
+  lang: 'hi' | 'en',
+  env: ServerEnv,
+): Promise<unknown> {
+  const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+  const apiRes = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.GROQ_API_KEY}`,
+      'User-Agent': 'Mozilla/5.0 (compatible; SunoASHA/1.0)',
+    },
+    body: JSON.stringify({
+      model: env.GROQ_EXTRACT_MODEL,
+      messages: [
+        { role: 'system', content: GROQ_SYSTEM_PROMPT },
+        { role: 'user', content: buildExtractUserPrompt(transcript, today, lang) },
+      ],
+      response_format: { type: 'json_object' },
+      temperature: 0,
+    }),
+    signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
+  });
+
+  if (!apiRes.ok) {
+    throw new Error(`groq_upstream_error_${apiRes.status}`);
+  }
+
+  const data = (await apiRes.json()) as {
+    choices?: { message?: { content?: string } }[];
+  };
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error('empty_groq_output');
+  }
+  return JSON.parse(content) as unknown;
+}
+
+async function extractWithGemini(
+  transcript: string,
+  today: string,
+  lang: 'hi' | 'en',
+  env: ServerEnv,
+): Promise<unknown> {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent`;
+  const apiRes = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': env.GEMINI_API_KEY,
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: EXTRACTION_SYSTEM_PROMPT }] },
+      contents: [
+        { role: 'user', parts: [{ text: buildExtractUserPrompt(transcript, today, lang) }] },
+      ],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: GEMINI_RESPONSE_SCHEMA,
+        temperature: 0,
+      },
+    }),
+    signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
+  });
+
+  if (!apiRes.ok) {
+    throw new Error(`gemini_upstream_error_${apiRes.status}`);
+  }
+
+  const body = (await apiRes.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+  };
+  const rawJsonText = body.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!rawJsonText) {
+    throw new Error('empty_llm_output');
+  }
+  return JSON.parse(rawJsonText) as unknown;
+}
+
 export async function handleExtractRequest(
   req: Request,
   res: Response,
@@ -59,7 +157,8 @@ export async function handleExtractRequest(
     return;
   }
 
-  if (!env.GEMINI_API_KEY) {
+  const hasKey = Boolean(env.GROQ_API_KEY || env.GEMINI_API_KEY);
+  if (!hasKey) {
     res.status(501).json({ error: 'key_not_set' });
     return;
   }
@@ -71,45 +170,13 @@ export async function handleExtractRequest(
   }
 
   const { transcript, today, lang } = inputResult.data;
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent`;
 
   try {
-    const apiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: EXTRACTION_SYSTEM_PROMPT }] },
-        contents: [
-          { role: 'user', parts: [{ text: buildExtractUserPrompt(transcript, today, lang) }] },
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: GEMINI_RESPONSE_SCHEMA,
-          temperature: 0,
-        },
-      }),
-      signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
-    });
+    const rawParsed = env.GROQ_API_KEY
+      ? await extractWithGroq(transcript, today, lang, env)
+      : await extractWithGemini(transcript, today, lang, env);
 
-    if (!apiRes.ok) {
-      res.status(502).json({ error: 'llm_upstream_error' });
-      return;
-    }
-
-    const body = (await apiRes.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const rawJsonText = body.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawJsonText) {
-      res.status(502).json({ error: 'empty_llm_output' });
-      return;
-    }
-
-    const parsedJson = JSON.parse(rawJsonText) as unknown;
-    const validated = ExtractedRecordSchema.safeParse(parsedJson);
+    const validated = ExtractedRecordSchema.safeParse(rawParsed);
     if (!validated.success) {
       res.status(502).json({ error: 'invalid_llm_schema' });
       return;

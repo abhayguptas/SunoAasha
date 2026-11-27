@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  WebSpeechProvider,
+  SmartSpeechProvider,
   type SpeechErrorCode,
   type SpeechInputProvider,
   type SpeechLang,
@@ -13,7 +13,7 @@ interface UseSpeechInputOptions {
 }
 
 export function useSpeechInput({ speechLang, onFinalTranscript, provider }: UseSpeechInputOptions) {
-  const speechProvider = useMemo(() => provider ?? new WebSpeechProvider(), [provider]);
+  const speechProvider = useMemo(() => provider ?? new SmartSpeechProvider(), [provider]);
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [errorCode, setErrorCode] = useState<SpeechErrorCode | null>(null);
