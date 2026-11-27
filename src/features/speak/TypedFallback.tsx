@@ -1,5 +1,5 @@
 import { Button } from '../../components/Button';
-import { DEMO_UTTERANCES } from '../../data/demo';
+import { DEMO_UTTERANCES } from '../../data/demoUtterances';
 import { MAX_TRANSCRIPT_CHARS } from '../../lib/constants';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';

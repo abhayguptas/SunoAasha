@@ -1,6 +1,5 @@
 import { CalendarClock, Mic } from 'lucide-react';
 import { Button } from '../../components/Button';
-import { createDemoSeed } from '../../data/demo';
 import { groupFollowUps } from '../../domain/asha/followups';
 import { MS_PER_SECOND } from '../../lib/constants';
 import { getTodayIso } from '../../lib/dates';
@@ -29,8 +28,10 @@ export function TodayScreen() {
   const hasAnyData = state.records.length > 0 || state.followUps.length > 0;
 
   const handleLoadDemo = () => {
-    const seeded = createDemoSeed(todayIso, state.lang);
-    dispatch({ type: 'SEED_DEMO', records: seeded.records, followUps: seeded.followUps });
+    void import('../../data/demo').then(({ createDemoSeed }) => {
+      const seeded = createDemoSeed(todayIso, state.lang);
+      dispatch({ type: 'SEED_DEMO', records: seeded.records, followUps: seeded.followUps });
+    });
   };
 
   return (

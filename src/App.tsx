@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { BottomNav } from './components/BottomNav';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
+import { InstallBanner } from './components/InstallBanner';
 import { Toast } from './components/Toast';
 import { AboutScreen } from './features/about/AboutScreen';
 import { SpeakScreen } from './features/speak/SpeakScreen';
@@ -12,6 +14,10 @@ import { AppProvider } from './state/store';
 function AppShell() {
   const { state } = useAppState();
   const copy = t(state.lang);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [state.activeTab]);
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-[var(--paper)] text-[var(--ink)]">
@@ -28,6 +34,9 @@ function AppShell() {
         {state.activeTab === 'today' && <TodayScreen />}
         {state.activeTab === 'about' && <AboutScreen />}
       </main>
+      <aside className="mx-auto w-full max-w-[1120px] px-4 pb-3 empty:hidden sm:px-6">
+        <InstallBanner />
+      </aside>
       <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-4 pb-[calc(var(--nav-height)+1rem)] text-center text-[0.875rem] text-[var(--ink-muted)] lg:pb-4">
         <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-1 sm:flex-row sm:justify-between">
           <span>{copy.noMedicalAdvice}</span>

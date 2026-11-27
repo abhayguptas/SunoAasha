@@ -2,7 +2,6 @@ import { CalendarClock, Info, Mic } from 'lucide-react';
 import { t } from '../lib/i18n';
 import { useAppState } from '../state/context';
 import type { ActiveTab } from '../types';
-import { InstallBanner } from './InstallBanner';
 import { LangToggle } from './LangToggle';
 import { Logo } from './Logo';
 import { OfflineChip } from './OfflineChip';
@@ -23,7 +22,7 @@ export function Header() {
 
   return (
     <header className="border-b border-[var(--line)] bg-[var(--paper)]">
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex min-h-[68px] max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Logo lang={state.lang} />
         <nav aria-label={copy.headerNavLabel} className="hidden items-center gap-2 lg:flex">
           {NAV_ITEMS.map(({ id, icon: Icon, labelKey }) => {
@@ -50,19 +49,12 @@ export function Header() {
         </nav>
         <LangToggle />
       </div>
-      {(state.isOffline || (state.healthChecked && !state.aiAvailable)) && (
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-3 sm:px-6">
-          <OfflineChip />
-          {state.healthChecked && !state.aiAvailable && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--mist)] px-3 py-1 text-[0.875rem] text-[var(--ink-muted)]">
-              <Info aria-hidden="true" className="h-3.5 w-3.5 text-[var(--teal)]" />
-              <span>{copy.basicModeChip}</span>
-            </span>
-          )}
-        </div>
-      )}
-      <div className="mx-auto max-w-[1120px] px-4 pb-2 empty:hidden sm:px-6">
-        <InstallBanner />
+      <div className="mx-auto flex min-h-[42px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
+        <OfflineChip />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--mist)] px-3 py-1 text-[0.875rem] text-[var(--ink-muted)]">
+          <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
+          <span>{state.aiAvailable ? copy.aiModeChip : copy.basicModeChip}</span>
+        </span>
       </div>
     </header>
   );

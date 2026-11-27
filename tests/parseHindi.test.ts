@@ -17,6 +17,8 @@ describe('parseHindi numbers and units', () => {
     expect(extractWeightKg('derh kilo')).toBe(1.5);
     expect(extractWeightKg('sadhe teen kilo')).toBe(3.5);
     expect(extractWeightKg('paanch sau gram')).toBe(0.5);
+    expect(extractWeightKg('4.8 kg')).toBe(4.8);
+    expect(parseHindiNumber('2.9')).toBe(2.9);
     expect(parseHindiNumber('सत्तर')).toBe(70);
     expect(parseHindiNumber('पाँच')).toBe(5);
   });

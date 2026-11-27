@@ -2,6 +2,7 @@ import path from 'node:path';
 import express from 'express';
 import { parseServerEnv } from '../src/lib/env.js';
 import { handleExtractRequest } from './extract.js';
+import { createStaticGzipMiddleware } from './staticGzip.js';
 
 const env = parseServerEnv(process.env);
 const app = express();
@@ -27,7 +28,18 @@ app.post('/api/extract', (req, res) => {
 });
 
 const distDir = path.resolve(process.cwd(), 'dist');
-app.use(express.static(distDir));
+app.use(createStaticGzipMiddleware(distDir));
+app.use(
+  express.static(distDir, {
+    setHeaders: (res, filePath) => {
+      if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
+  }),
+);
 app.get('/{*path}', (_req, res) => {
   res.sendFile(path.join(distDir, 'index.html'));
 });

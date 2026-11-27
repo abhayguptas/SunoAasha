@@ -1,9 +1,9 @@
-@import '@fontsource/plus-jakarta-sans/400.css';
-@import '@fontsource/plus-jakarta-sans/600.css';
-@import '@fontsource/plus-jakarta-sans/700.css';
-@import '@fontsource/noto-sans-devanagari/400.css';
-@import '@fontsource/noto-sans-devanagari/600.css';
-@import '@fontsource/noto-sans-devanagari/700.css';
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+@import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+@import '@fontsource/noto-sans-devanagari/devanagari-600.css';
+@import '@fontsource/noto-sans-devanagari/devanagari-700.css';
 @import 'tailwindcss';
 
 :root {
@@ -158,11 +158,9 @@ li {
 
 @keyframes sheet-enter {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -185,7 +183,7 @@ li {
 }
 
 .sheet-enter {
-  animation: sheet-enter 180ms ease-out both;
+  animation: sheet-enter 140ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

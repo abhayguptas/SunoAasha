@@ -1,23 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { generateFollowUpsForRecord } from '../../domain/asha/followups';
 import { MAX_TRANSCRIPT_CHARS } from '../../lib/constants';
 import { getTodayIso } from '../../lib/dates';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
-import {
-  applyMissingFieldAnswer,
-  buildDraftVisitRecord,
-  extractRecordFromSpeech,
-  getMissingFieldQueue,
-} from '../extract/extractRecord';
 import type { ExtractedRecord } from '../extract/schema';
-import { OutputsTabs } from '../outputs/OutputsTabs';
-import { RecordSheet } from '../review/RecordSheet';
 import { HowItWorksCard } from './HowItWorksCard';
-import { MissingFieldPrompt } from './MissingFieldPrompt';
 import { SpeechIdlePanel } from './SpeechIdlePanel';
 import { useSpeechInput } from './useSpeechInput';
+
+const MissingFieldPrompt = lazy(() =>
+  import('./MissingFieldPrompt').then((m) => ({ default: m.MissingFieldPrompt })),
+);
+const RecordSheet = lazy(() =>
+  import('../review/RecordSheet').then((m) => ({ default: m.RecordSheet })),
+);
+const OutputsTabs = lazy(() =>
+  import('../outputs/OutputsTabs').then((m) => ({ default: m.OutputsTabs })),
+);
 
 export function SpeakScreen() {
   const { state, dispatch } = useAppState();
@@ -27,16 +28,20 @@ export function SpeakScreen() {
   const [showTextBox, setShowTextBox] = useState(false);
   const [draftText, setDraftText] = useState('');
   const [extracted, setExtracted] = useState<ExtractedRecord | null>(null);
+  const [missingQueue, setMissingQueue] = useState<MissingFieldKey[]>([]);
   const [skippedFields, setSkippedFields] = useState<Set<MissingFieldKey>>(new Set());
   const [activeRecord, setActiveRecord] = useState<VisitRecord | null>(null);
   const [recordFollowUps, setRecordFollowUps] = useState<FollowUp[]>([]);
   const startedAtRef = useRef<number>(Date.now());
 
   const finalizeExtraction = useCallback(
-    (nextExtracted: ExtractedRecord, nextSkipped: Set<MissingFieldKey>) => {
+    async (nextExtracted: ExtractedRecord, nextSkipped: Set<MissingFieldKey>) => {
+      const { getMissingFieldQueue, buildDraftVisitRecord } =
+        await import('../extract/extractRecord');
       const queue = getMissingFieldQueue(nextExtracted, nextSkipped);
       if (queue.length > 0) {
         setExtracted(nextExtracted);
+        setMissingQueue(queue);
         setStage('asking-missing');
         return;
       }
@@ -45,6 +50,7 @@ export function SpeakScreen() {
         lang: state.lang,
         startedAt: startedAtRef.current,
       });
+      setMissingQueue([]);
       setActiveRecord(record);
       setStage('review');
     },
@@ -60,17 +66,21 @@ export function SpeakScreen() {
       setSkippedFields(freshSkipped);
       setStage('processing');
 
-      void extractRecordFromSpeech(cleaned, {
-        todayIso: getTodayIso(),
-        lang: state.lang,
-        aiAvailable: state.aiAvailable,
-        isOffline: state.isOffline,
-      }).then((outcome) => {
-        if (outcome.llmFailed) {
-          dispatch({ type: 'SHOW_TOAST', message: copy.llmFallbackNotice });
-        }
-        finalizeExtraction(outcome.extracted, freshSkipped);
-      });
+      void import('../extract/extractRecord')
+        .then(({ extractRecordFromSpeech }) =>
+          extractRecordFromSpeech(cleaned, {
+            todayIso: getTodayIso(),
+            lang: state.lang,
+            aiAvailable: state.aiAvailable,
+            isOffline: state.isOffline,
+          }),
+        )
+        .then((outcome) => {
+          if (outcome.llmFailed) {
+            dispatch({ type: 'SHOW_TOAST', message: copy.llmFallbackNotice });
+          }
+          return finalizeExtraction(outcome.extracted, freshSkipped);
+        });
     },
     [
       copy.llmFallbackNotice,
@@ -126,7 +136,10 @@ export function SpeakScreen() {
   const resetToIdle = () => {
     speech.stop();
     setStage('idle');
+    setShowTextBox(false);
+    setDraftText('');
     setExtracted(null);
+    setMissingQueue([]);
     setActiveRecord(null);
     setRecordFollowUps([]);
     setSkippedFields(new Set());
@@ -140,7 +153,6 @@ export function SpeakScreen() {
     setStage('outputs');
   };
 
-  const missingQueue = extracted ? getMissingFieldQueue(extracted, skippedFields) : [];
   const currentMissing = missingQueue[0];
   const orbMode = stage === 'processing' ? 'processing' : speech.isListening ? 'listening' : 'idle';
   const showRightPanel = (stage === 'review' || stage === 'outputs') && activeRecord !== null;
@@ -180,29 +192,33 @@ export function SpeakScreen() {
             )}
 
             {stage === 'asking-missing' && extracted && currentMissing && (
-              <MissingFieldPrompt
-                field={currentMissing}
-                onAnswer={(answer) => {
-                  const updated = applyMissingFieldAnswer(
-                    extracted,
-                    currentMissing,
-                    answer,
-                    getTodayIso(),
-                  );
-                  finalizeExtraction(updated, skippedFields);
-                }}
-                onSkip={
-                  currentMissing === 'weight'
-                    ? () => {
-                        const nextSkipped = new Set(skippedFields);
-                        nextSkipped.add('weight');
-                        setSkippedFields(nextSkipped);
-                        finalizeExtraction(extracted, nextSkipped);
-                      }
-                    : undefined
-                }
-                onRestart={resetToIdle}
-              />
+              <Suspense fallback={null}>
+                <MissingFieldPrompt
+                  field={currentMissing}
+                  onAnswer={(answer) => {
+                    void import('../extract/extractRecord').then(({ applyMissingFieldAnswer }) => {
+                      const updated = applyMissingFieldAnswer(
+                        extracted,
+                        currentMissing,
+                        answer,
+                        getTodayIso(),
+                      );
+                      return finalizeExtraction(updated, skippedFields);
+                    });
+                  }}
+                  onSkip={
+                    currentMissing === 'weight'
+                      ? () => {
+                          const nextSkipped = new Set(skippedFields);
+                          nextSkipped.add('weight');
+                          setSkippedFields(nextSkipped);
+                          void finalizeExtraction(extracted, nextSkipped);
+                        }
+                      : undefined
+                  }
+                  onRestart={resetToIdle}
+                />
+              </Suspense>
             )}
           </section>
           {!showRightPanel && <HowItWorksCard />}
@@ -210,21 +226,23 @@ export function SpeakScreen() {
 
         {showRightPanel && (
           <div className="space-y-6">
-            {stage === 'review' && (
-              <RecordSheet
-                record={activeRecord}
-                onChange={setActiveRecord}
-                onConfirm={handleConfirm}
-                onSpeakAgain={resetToIdle}
-              />
-            )}
-            {stage === 'outputs' && (
-              <OutputsTabs
-                record={activeRecord}
-                followUps={recordFollowUps}
-                onAddAnother={resetToIdle}
-              />
-            )}
+            <Suspense fallback={null}>
+              {stage === 'review' && (
+                <RecordSheet
+                  record={activeRecord}
+                  onChange={setActiveRecord}
+                  onConfirm={handleConfirm}
+                  onSpeakAgain={resetToIdle}
+                />
+              )}
+              {stage === 'outputs' && (
+                <OutputsTabs
+                  record={activeRecord}
+                  followUps={recordFollowUps}
+                  onAddAnother={resetToIdle}
+                />
+              )}
+            </Suspense>
             <HowItWorksCard />
           </div>
         )}

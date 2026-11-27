@@ -1,4 +1,4 @@
-import { formatPersonSummary } from '../../domain/asha/fields';
+import { formatAgeSummary, formatPersonSummary } from '../../domain/asha/fields';
 import { formatDisplayDate } from '../../lib/dates';
 import { t } from '../../lib/i18n';
 import type { FollowUp, Lang, VisitRecord } from '../../types';
@@ -57,13 +57,14 @@ export function buildWhatsAppMessage(
   const copy = t(lang);
   const dateText = formatDisplayDate(record.visitDate, lang);
   const typeLabel = copy.personTypes[record.personType];
-  const personDisplay = formatPersonSummary(record, todayIso, lang);
+  const ageText = formatAgeSummary(record.dob, todayIso, lang);
+  const personDetail = ageText ?? record.personName;
 
   if (lang === 'hi') {
     const lines = [
       `आज की विज़िट (${dateText})`,
       `परिवार: ${record.householdName}`,
-      `${typeLabel}: ${personDisplay}`,
+      `${typeLabel}: ${personDetail}`,
     ];
     if (typeof record.weightKg === 'number') {
       lines.push(`वज़न: ${record.weightKg} किलो`);
@@ -82,7 +83,7 @@ export function buildWhatsAppMessage(
   const lines = [
     `Today's visit (${dateText})`,
     `Household: ${record.householdName}`,
-    `${typeLabel}: ${personDisplay}`,
+    `${typeLabel}: ${personDetail}`,
   ];
   if (typeof record.weightKg === 'number') {
     lines.push(`Weight: ${record.weightKg} kg`);

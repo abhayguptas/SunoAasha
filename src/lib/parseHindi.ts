@@ -151,7 +151,8 @@ export function normalizeDigits(input: string): string {
 function tokenizeWords(input: string): string[] {
   return normalizeDigits(input)
     .toLowerCase()
-    .replace(/[।,.;:!?()[\]"'']/g, ' ')
+    .replace(/[।,;:!?()[\]"'']/g, ' ')
+    .replace(/(?<!\d)\.(?!\d)/g, ' ')
     .split(/\s+/)
     .filter(Boolean);
 }

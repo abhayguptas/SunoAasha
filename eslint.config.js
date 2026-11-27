@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-server', 'dev-dist', 'node_modules', 'scripts', 'eslint.config.js'] },
+  { ignores: ['dist', 'dist-server', 'dev-dist', 'node_modules', 'scripts', 'eslint.config.js', 'pwa-assets.config.ts'] },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
