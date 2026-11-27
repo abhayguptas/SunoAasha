@@ -31,7 +31,7 @@ export function createInitialState(): AppState {
     activeTab: 'speak',
     speechLang: 'hi-IN',
     aiAvailable: false,
-    modelName: 'Asha Rules Engine',
+    modelName: 'Sakhi Rules Engine',
     healthChecked: false,
     isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
     records: [],

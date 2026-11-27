@@ -38,14 +38,14 @@ export function AppProvider({ children }: AppProviderProps) {
 
     void fetch('/api/health', { signal: controller.signal })
       .then(async (res) => {
-        if (!res.ok) return { aiAvailable: false, modelName: 'Asha Rules Engine' };
+        if (!res.ok) return { aiAvailable: false, modelName: 'Sakhi Rules Engine' };
         const data = (await res.json()) as { aiAvailable?: boolean; modelName?: string };
         return {
           aiAvailable: Boolean(data.aiAvailable),
-          modelName: data.modelName ?? 'Asha Rules Engine',
+          modelName: data.modelName ?? 'Sakhi Rules Engine',
         };
       })
-      .catch(() => ({ aiAvailable: false, modelName: 'Asha Rules Engine' }))
+      .catch(() => ({ aiAvailable: false, modelName: 'Sakhi Rules Engine' }))
       .then((result) => {
         if (active) {
           dispatch({

@@ -145,7 +145,7 @@ export interface CopyBundle {
 
 const hi: CopyBundle = {
   appName: 'सुनो आशा',
-  aiName: 'आशा',
+  aiName: 'सखी',
   aiGreetPrefix: 'नमस्ते, मैं',
   aiGreetSuffix: 'हूँ',
   aiSubtitle: 'आपकी विज़िट लिखने की साथी — एक बार बोलिए, रिकॉर्ड तैयार।',
@@ -286,9 +286,9 @@ const hi: CopyBundle = {
   ],
   aboutTitle: 'सुनो आशा के बारे में',
   aboutSections: {
-    personaTitle: 'आशा AI साथी और मॉडल',
+    personaTitle: 'सखी AI साथी और मॉडल',
     personaBody:
-      'आशा आपकी रिकॉर्ड लिखने वाली सहायक है। यह केवल आपके बोले हुए शब्दों को व्यवस्थित करती है और सरकारी NHM/MoHFW तिथियाँ दिखाती है।',
+      'सखी (Sakhi) ASHA कार्यकर्ताओं के लिए एक सहायक है। यह केवल आपके बोले हुए विज़िट विवरण को व्यवस्थित करती है और सरकारी NHM/MoHFW तिथियाँ दिखाती है।',
     howItWorksTitle: 'यह कैसे काम करता है',
     privacyTitle: 'गोपनीयता और सुरक्षा',
     sourcesTitle: 'शेड्यूल के स्रोत',
@@ -316,7 +316,7 @@ const hi: CopyBundle = {
 
 const en: CopyBundle = {
   appName: 'SunoASHA',
-  aiName: 'Asha',
+  aiName: 'Sakhi',
   aiGreetPrefix: "Hey, I'm",
   aiGreetSuffix: '',
   aiSubtitle: 'Your home-visit recordkeeping companion — speak once, records ready.',
@@ -462,9 +462,9 @@ const en: CopyBundle = {
   ],
   aboutTitle: 'About SunoASHA',
   aboutSections: {
-    personaTitle: 'Asha AI Persona & Engine',
+    personaTitle: 'Sakhi AI Companion & Engine',
     personaBody:
-      'Asha is a recordkeeping companion for community health workers. It restates spoken visit details and official NHM/MoHFW schedules without giving medical advice.',
+      'Sakhi is a recordkeeping companion built specifically for ASHA health workers. It restates spoken visit details and official NHM/MoHFW schedules without giving medical advice.',
     howItWorksTitle: 'How it works',
     privacyTitle: 'Privacy and safety',
     sourcesTitle: 'Schedule sources',

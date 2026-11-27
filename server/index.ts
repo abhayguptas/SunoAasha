@@ -20,7 +20,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     aiAvailable: Boolean(env.GEMINI_API_KEY),
-    modelName: env.GEMINI_API_KEY ? env.GEMINI_MODEL : 'Asha Rules Engine',
+    modelName: env.GEMINI_API_KEY ? env.GEMINI_MODEL : 'Sakhi Rules Engine',
   });
 });
 
