@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Info, Sparkles } from 'lucide-react';
+import { AlertTriangle, Check, HeartPulse, Info } from 'lucide-react';
 import { APP_VERSION } from '../../lib/constants';
 import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
@@ -14,7 +14,7 @@ export function AboutScreen() {
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-            <Sparkles aria-hidden="true" className="h-5 w-5" />
+            <HeartPulse aria-hidden="true" className="h-5 w-5" />
           </span>
           <h2 className="text-[1.125rem] font-bold text-slate-900">
             {copy.aboutSections.personaTitle}

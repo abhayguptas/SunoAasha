@@ -1,4 +1,4 @@
-import { Mic, RefreshCw, Sparkles, Square } from 'lucide-react';
+import { Mic, RefreshCw, Square } from 'lucide-react';
 
 interface MicOrbProps {
   mode: 'idle' | 'listening' | 'processing';
@@ -46,13 +46,7 @@ export function MicOrb({ mode, label, onPress, disabled = false }: MicOrbProps) 
               <Square aria-hidden="true" className="h-3 w-3 fill-[#7C3AED] text-[#7C3AED]" />
             </div>
           ) : (
-            <div className="relative flex items-center justify-center">
-              <Mic aria-hidden="true" className="h-10 w-10 text-[var(--teal)] stroke-[2]" />
-              <Sparkles
-                aria-hidden="true"
-                className="absolute -top-1 -right-2 h-4 w-4 text-purple-400"
-              />
-            </div>
+            <Mic aria-hidden="true" className="h-10 w-10 text-[var(--teal)] stroke-[2]" />
           )}
         </button>
       </div>

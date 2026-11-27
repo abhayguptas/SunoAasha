@@ -1,4 +1,4 @@
-import { CalendarClock, Info, Mic, Sparkles } from 'lucide-react';
+import { Activity, CalendarClock, Info, Mic } from 'lucide-react';
 import { t } from '../lib/i18n';
 import { useAppState } from '../state/context';
 import type { ActiveTab } from '../types';
@@ -58,7 +58,7 @@ export function Header() {
       <div className="mx-auto flex min-h-[40px] max-w-[1120px] flex-wrap items-center gap-2 px-4 pb-2.5 sm:px-6">
         <OfflineChip />
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[0.8125rem] font-medium text-[var(--ink-muted)]">
-          <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
+          <Activity aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--teal)]" />
           <span>
             {copy.aiName} ({state.modelName})
           </span>

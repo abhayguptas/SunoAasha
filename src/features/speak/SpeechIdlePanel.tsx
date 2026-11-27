@@ -1,4 +1,12 @@
-import { AlertTriangle, CalendarClock, HelpCircle, Pencil, Sparkles } from 'lucide-react';
+import {
+  AlertTriangle,
+  Baby,
+  CalendarCheck,
+  ClipboardCheck,
+  Pencil,
+  Play,
+  Scale,
+} from 'lucide-react';
 import { MicOrb } from '../../components/MicOrb';
 import { DEMO_UTTERANCES } from '../../data/demoUtterances';
 import { getTodayIso } from '../../lib/dates';
@@ -20,10 +28,10 @@ interface SpeechIdlePanelProps {
 }
 
 const SAMPLE_STYLES = [
-  { icon: Sparkles, color: 'text-purple-600', bg: 'bg-purple-50' },
-  { icon: CalendarClock, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-  { icon: HelpCircle, color: 'text-amber-600', bg: 'bg-amber-50' },
-  { icon: AlertTriangle, color: 'text-rose-600', bg: 'bg-rose-50' },
+  { icon: Baby, color: 'text-purple-600', bg: 'bg-purple-50' },
+  { icon: CalendarCheck, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+  { icon: Scale, color: 'text-amber-600', bg: 'bg-amber-50' },
+  { icon: ClipboardCheck, color: 'text-rose-600', bg: 'bg-rose-50' },
 ] as const;
 
 export function SpeechIdlePanel({
@@ -116,7 +124,7 @@ export function SpeechIdlePanel({
           }}
           className="touch-target inline-flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-purple-50/70 px-4 py-2 text-[0.875rem] font-semibold text-[var(--teal)] shadow-2xs transition-all hover:bg-purple-100/70 active:scale-[0.98]"
         >
-          <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--teal)]" />
+          <Play aria-hidden="true" className="h-3.5 w-3.5 fill-current text-[var(--teal)]" />
           <span>{copy.tryDemo}</span>
         </button>
         <button
