@@ -7,4 +7,6 @@ dev-dist
 .env.*
 docs
 coverage
+out
+video
 *.log
