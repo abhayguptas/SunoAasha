@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260">
+  <rect x="1" y="1" width="1198" height="258" rx="20" fill="#F7F6F2" stroke="#E2E0D8" stroke-width="1.5" />
+
+  <g transform="translate(52, 86) scale(0.6875)">
+    <rect width="128" height="128" rx="28" fill="#0F4C45" />
+    <g
+      fill="none"
+      stroke="#F7F6F2"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M34 86 V54 C34 37.4 47.4 24 64 24 C80.6 24 94 37.4 94 54 V86" />
+      <path d="M28 86 H100" />
+      <line x1="50" y1="49" x2="50" y2="71" />
+      <line x1="64" y1="43" x2="64" y2="77" />
+      <line x1="78" y1="49" x2="78" y2="71" />
+    </g>
+  </g>
+
+  <text
+    x="172"
+    y="96"
+    font-family="'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  >
+    <tspan fill="#161918" font-size="44" font-weight="700" letter-spacing="-0.8">SunoASHA</tspan>
+    <tspan dx="16" fill="#0F4C45" font-size="28" font-weight="600">सुनो आशा</tspan>
+  </text>
+
+  <text
+    x="172"
+    y="134"
+    fill="#525855"
+    font-size="20"
+    font-weight="400"
+    font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  >
+    Voice-first recordkeeping PWA for India's ASHA community health workers
+  </text>
+
+  <g
+    font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="14"
+    font-weight="600"
+  >
+    <g transform="translate(172, 166)">
+      <rect width="166" height="36" rx="18" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.25" />
+      <circle cx="19" cy="18" r="4.5" fill="#1E6F50" />
+      <text x="32" y="23" fill="#161918">Offline-First PWA</text>
+    </g>
+
+    <g transform="translate(350, 166)">
+      <rect width="166" height="36" rx="18" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.25" />
+      <circle cx="19" cy="18" r="4.5" fill="#0F4C45" />
+      <text x="32" y="23" fill="#161918">Zero Data Stored</text>
+    </g>
+
+    <g transform="translate(528, 166)">
+      <rect width="218" height="36" rx="18" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.25" />
+      <circle cx="19" cy="18" r="4.5" fill="#C85A32" />
+      <text x="32" y="23" fill="#161918">Hindi • Hinglish • English</text>
+    </g>
+  </g>
+</svg>

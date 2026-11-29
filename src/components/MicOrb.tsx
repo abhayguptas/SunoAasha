@@ -45,10 +45,10 @@ export function MicOrb({ mode, label, stopLabel, onPress, disabled = false }: Mi
         disabled={disabled || isProcessing}
         aria-pressed={isListening}
         aria-label={ariaText}
-        className={`flex h-[88px] w-[88px] items-center justify-center rounded-full ring-4 transition-colors duration-200 ease-out active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 ${
+        className={`flex h-[88px] w-[88px] items-center justify-center rounded-full border-4 transition-colors duration-200 ease-out active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 ${
           isListening
-            ? 'bg-[var(--voice)] text-[var(--ink-on-voice)] ring-[var(--voice-ring)] hover:bg-[var(--voice-hover)]'
-            : 'bg-[var(--teal)] text-[var(--teal-ink)] ring-[var(--teal-soft)] hover:bg-[var(--teal-hover)]'
+            ? 'border-[var(--voice-ring)] bg-[var(--voice)] text-[var(--ink-on-voice)] hover:bg-[var(--voice-hover)]'
+            : 'border-[var(--teal-soft)] bg-[var(--teal)] text-[var(--teal-ink)] hover:bg-[var(--teal-hover)]'
         }`}
       >
         {isListening ? (

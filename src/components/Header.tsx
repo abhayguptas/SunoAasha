@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-sm">
       <div className="mx-auto flex min-h-[56px] max-w-[1120px] items-center justify-between gap-2 px-3 py-1 sm:px-6">
-        <Logo subtitle={copy.appName} />
+        <Logo subtitle={state.lang === 'en' ? 'सुनो आशा' : undefined} />
 
         <nav aria-label={copy.headerNavLabel} className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map(({ id, icon: Icon, labelKey }) => {

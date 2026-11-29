@@ -1,79 +1,86 @@
-# SunoASHA (सुनो आशा)
+![SunoASHA Banner](./docs/readme-banner.svg)
 
-Run: `docker compose up --build`, then open `http://localhost:8080`
+After a home visit, an ASHA worker speaks one update in Hindi, Hinglish, or English. SunoASHA extracts structured visit details, asks for missing fields by voice, reads back the record for confirmation, flags implausible values without blocking, and produces three ready-to-use outputs alongside official NHM follow-up schedules.
 
-Voice-first recordkeeping PWA for India's ASHA community health workers. Speak one home-visit update in Hindi, Hinglish, or English; SunoASHA extracts structured fields, asks for missing details by voice, reads back what it heard for confirmation, flags implausible numbers without blocking, and generates three ready-to-use outputs plus official follow-up schedules.
+> **Privacy & Clinical Safety:** Gives no medical advice—only restates the worker's words and official NHM/MoHFW schedules. **Zero data is saved**; all session state stays strictly in memory.
 
-> **This app gives no medical advice.** It restates the worker's own words and shows official NHM/MoHFW schedules only. **No data is saved** — everything lives in memory for the current session.
+## Quickstart
 
-## What works without API keys
+Run locally with a single command (zero API keys required):
 
-Keyless mode is the default (`Basic mode`). With no `GEMINI_API_KEY` set:
+```bash
+docker compose up --build
+# Open http://localhost:8080
+```
 
-- The app starts immediately on `http://localhost:8080` and displays `"AI enhancement off: key not set. Basic mode."`
-- Spoken transcripts (via Chrome Web Speech API), typed text (including Gboard voice or Wispr Flow keyboard dictation), and the one-tap **Try demo** button all run end-to-end through the offline Hindi/Hinglish/English rules parser (`src/lib/parseHindi.ts`).
-- Missing-field voice prompts, Hindi read-back (`speechSynthesis`), input error checks, three formatted outputs (App entry, Register line, WhatsApp), and the Today follow-up schedule all work without external API keys or internet.
-- `POST /api/extract` returns `501 {"error":"key_not_set"}` when `GEMINI_API_KEY` is empty, and the client automatically uses the deterministic rules parser.
+For local development and verification:
 
-## Environment variables
+- `npm install` — Install dependencies
+- `npm run dev` — Run Vite client (`http://localhost:5173`) proxied to the Express server (`http://localhost:8080`)
+- `npm test` — Run Vitest unit tests (`parseHindi`, `checks`, `followups`, `i18n`, `dates`, `tts`)
+- `npm run lint` — Run strict ESLint and Prettier formatting checks
+- `npm run build` — Type-check client and server and build `dist/` and `dist-server/`
+- `npm start` — Serve the production build and `/api/*` endpoints from Node
+
+## Core Workflow
+
+| Step | Worker Experience | System Behavior |
+| --- | --- | --- |
+| 1. **Speak or Dictate** | One-tap Hindi, Hinglish, or English voice capture, keyboard dictation (Gboard / Wispr Flow), or one-tap demo scenarios. | Captures microphone audio or text input behind the `SpeechInputProvider` adapter without blocking typing fallback. |
+| 2. **Guided Gap-Check & Read-Back** | Voice prompts for missing details, non-blocking plausibility warnings (`Please double-check`), and Hindi read-back (`speechSynthesis`). | Validates extracted JSON via Zod, asks one missing field at a time, and flags out-of-range numbers without locking saving. |
+| 3. **Three Outputs + Follow-Up Plan** | One-tap copy or share for **App Entry**, **Register Line**, and **WhatsApp Supervisor Message**, plus upcoming visit dates. | Computes HBNC, HBYC, and immunization milestones purely in memory from MoHFW/NHM rules (`src/domain/asha`). |
+
+## Keyless Basic Mode vs. Optional AI Enhancement
+
+`GEMINI_API_KEY` and `GROQ_API_KEY` are optional. SunoASHA starts and finishes the full recording flow without external credentials.
+
+| Mode | Configuration | Behavior |
+| --- | --- | --- |
+| **Basic Mode (Default)** | No API key configured | Deterministic rules parser (`src/lib/parseHindi.ts`), browser Web Speech API, Hindi TTS read-back, input checks, all 3 outputs, and NHM schedules run offline and locally (`POST /api/extract` returns `501 {"error":"key_not_set"}` and triggers rules fallback cleanly). |
+| **AI-Enhanced Mode** | `GEMINI_API_KEY` (or `GROQ_API_KEY`) set | Enables Zod-validated LLM semantic extraction via `gemini-2.5-flash` (or open-weight Groq models configured via env) for natural, multi-sentence speech, plus server-side audio transcription when `GROQ_API_KEY` is provided. |
+
+## Field Context
+
+- **Digital duplication:** A 2025 study in Muzaffarpur, Bihar (81 participants; fieldwork June–December 2023) documented digital fatigue and duplicate reporting across WhatsApp groups and government portals.
+- **Late-night paperwork:** A New Lines investigation described an ASHA working until midnight to complete online and paper records across roughly seven apps, spreadsheets, WhatsApp threads, and physical registers.
+- **Pay linked to records:** Under NHM incentive guidelines, six newborn home visits (days 3, 7, 14, 21, 28, 42) pay Rs 250, and five child home visits (months 3, 6, 9, 12, 15) pay Rs 50 per visit.
+- **Workforce scale:** Bihar alone had 94,976 ASHAs recorded in NHM-MIS (September 2023).
+
+## Architecture & Design Principles
+
+- **Single-Container Stateless Stack:** A lightweight Express server (`server/index.ts`) serves both the Workbox Vite PWA (`dist/`) and stateless `/api/*` routes with hardened headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: microphone=(self)`) and zero transcript logging.
+- **Built for Entry-Level Android:** Production main JS bundle stays compact (~`101 KB` gzip), paired with self-hosted Fontsource fonts and offline Workbox precaching for 2–4 GB RAM handsets on weak connectivity.
+- **Sunlight-Legible Civic UI:** Warm Khadi (`#F7F6F2`) paper canvas, `#FFFFFF` hairline-bordered cards (`#E2E0D8`), Deep Civic Forest Teal (`#0F4C45`) primary controls, Muted Terracotta (`#C85A32`) active-recording accent, custom arch-and-wave vector emblem ([logo.svg](./public/logo.svg)), and `Noto Sans Devanagari` + `Plus Jakarta Sans` typography with `48px` minimum touch targets.
+
+## Environment Variables
 
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | No | `""` | Optional Google Gemini API key for LLM-enhanced extraction |
 | `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model ID used by `/api/extract` |
 | `ALLOWED_ORIGIN` | No | Same-origin `Host` | Optional explicit origin allowlist for `POST /api/extract` |
-| `PORT` | No | `8080` | HTTP port for Express server |
+| `PORT` | No | `8080` | HTTP port for the Express server |
 
-See `.env.example` for a template. Never commit `.env` or secret keys.
+Optional Groq speech/extraction variables (`GROQ_API_KEY`, `GROQ_EXTRACT_MODEL`, `GROQ_WHISPER_MODEL`) and custom endpoint/prompt overrides are documented in [.env.example](./.env.example).
 
-## Local development
+## Known Limitations, Roadmap & Official Sources
 
-```sh
-npm install
-npm run dev
-```
+### Known Limitations (v1)
 
-- Vite dev client runs with `/api` proxied to Express on port `8080`.
-- Useful commands:
-  - `npm run lint` — ESLint (strict TypeScript) + Prettier check
-  - `npm test` — Vitest unit tests (`parseHindi`, `checks`, `followups`, `i18n`, `dates`)
-  - `npm run build` — Type-checks client + server and builds `dist/` + `dist-server/`
-  - `npm start` — Runs production Express server serving `dist/` and `/api/*`
+- Speech recognition accuracy drops on strong regional dialects; review and read-back confirmation remain mandatory before generating records.
+- Live voice recognition requires internet connectivity; offline mode supports typing, keyboard dictation, demo scenarios, and the deterministic Hindi/Hinglish/English parser.
+- Session records remain strictly in memory (`React context + useReducer`) and clear when closed.
+- Outputs are formatted for one-tap copy and WhatsApp sharing rather than automated submission into government portals.
+- Field testing with real ASHAs is planned next via a 1-week pilot tracking time diaries before/after, duplicate entries per visit, and weekly corrections.
+- Schedules vary slightly by state; always follow local NHM/block guidance.
 
-## Why this stack
-
-One repository, one command to run, one deploy artifact, small gzip bundle (< 130 KB JS) for 2–4 GB Android phones, zero database to maintain, and self-hosted Fontsource fonts + Workbox precaching so the shell works offline.
-
-## Problem context (verified facts)
-
-- A 2025 study in Muzaffarpur, Bihar (81 participants; fieldwork Jun–Dec 2023) documented digital fatigue and duplicate reporting across WhatsApp and official portals among frontline health workers.
-- A New Lines investigation described an ASHA working until midnight to complete offline and online records tied to task-based incentives across roughly seven apps, WhatsApp groups, spreadsheets, and paper registers.
-- Example from NHM incentive guidelines: six newborn home visits (days 3, 7, 14, 21, 28, 42) pay Rs 250; child home visits (3, 6, 9, 12, 15 months) pay Rs 50 per visit.
-- Bihar alone had 94,976 ASHAs (NHM-MIS, September 2023).
-
-## Decisions
-
-1. **Express + Docker Compose replaces Vercel serverless (`api/extract.ts`, `vercel.json`)**: Per the Submission Override in `idea-details.md`, a single stateless Node/Express server (`server/index.ts`) serves the built Vite PWA (`dist/`) and `POST /api/extract` so reviewers can run `docker compose up --build` with zero secret keys. Security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: microphone=(self)`) are applied on every Express response.
-2. **High-contrast civic UI & clutter-free UX**: Styled in an institutional, sunlight-legible light palette (`#F7F6F2` Warm Khadi paper, `#FFFFFF` bordered cards with `#E2E0D8` hairlines, `#0F4C45` Deep Civic Forest Teal primary brand/action, `#C85A32` Muted Terracotta active-listening/highlight accent, and `#161918` Charcoal text), paired with `Noto Sans Devanagari` + `Plus Jakarta Sans`, a custom arch-and-book voice emblem, a clean `56px` sticky header with zero LLM/debug jargon, a full-width docked bottom bar on mobile, and stacked 3-output result cards (`App Entry`, `Register Line`, `WhatsApp Report`).
-3. **Full P0–P7 completion after core-flow priority**: Core voice capture, missing-field questioning, read-back review, and 3 outputs were built and tested first, followed by Today follow-ups, dark mode (`prefers-color-scheme`), install banner, SEO/OG metadata, and Lighthouse verification.
-4. **Keyless health check (`GET /api/health`)**: Added a tiny read-only health endpoint used both for Docker healthchecks and to show the `"Basic mode"` chip upfront without failing an extraction request first.
-
-## Known limits
-
-- Speech recognition is weaker on regional dialects; worker confirmation on the review sheet is mandatory.
-- Default browser speech recognition (`Web Speech API`) in Chrome requires an active internet connection; offline mode supports typing, keyboard dictation, demo mode, and the deterministic rules parser.
-- No data is persisted between sessions in v1 by design (`React context + useReducer` in memory only).
-- The app cannot submit directly into government portals; the ASHA copies or shares the formatted outputs.
-- Not field-tested with real ASHAs yet. Planned 1-week pilot metrics: time diary before/after, duplicate entries per visit, and corrections per week.
-- Visit and vaccination schedules vary by state; the app displays a reminder to follow local guidance.
-
-## Future
+### Roadmap
 
 - Encrypted on-device storage with explicit worker consent.
-- On-device speech recognition (Bhashini / Sarvam / Whisper providers behind `SpeechInputProvider`).
-- Additional Indian languages and reusable domain packs (e.g., Anganwadi workers) by swapping `src/domain/asha`.
+- On-device speech recognition behind the existing `SpeechInputProvider` interface (Bhashini, Sarvam, or local Whisper).
+- Additional regional languages and swappable frontline domain packs (such as Anganwadi workers) inside `src/domain/`.
 
-## Sources
+### Official Sources
 
 - [MoHFW National Immunization Schedule](https://www.mohfw.gov.in/sites/default/files/National%20Immunization%20Schedule.pdf)
 - [NHM ASHA Incentives Document](https://www.nhm.gov.in/New-Update-2025-26/ASHA-incentive/ASHA%20Incentives.pdf)
