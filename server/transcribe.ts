@@ -9,8 +9,8 @@ const TranscribeRequestSchema = z.object({
 });
 
 const WHISPER_PROMPTS = {
-  hi: 'आशा कार्यकर्ता विज़िट रिकॉर्ड: सुनीता देवी, मीरा यादव, राजू, नवजात, बच्चा, बच्ची, गर्भवती, उम्र दिन महीने साल, वज़न किलो ग्राम, आज, कल, परसों, दूध पी रहा है, खांसी बुखार नहीं है, अस्पताल में जन्म, सब ठीक है, टीकाकरण।',
-  en: 'ASHA worker home visit update: Sunita Devi, Anita Sharma, newborn, baby, child, pregnant woman, age days weeks months years, weight kg grams, today, yesterday, hospital delivery, breastfeeding well, immunization.',
+  hi: 'आशा कार्यकर्ता विज़िट रिकॉर्ड: परिवार का नाम, गुप्ता फैमिली, शर्मा परिवार, सुनीता देवी, मीरा यादव, राजू, नवजात, बच्चा, बच्ची, गर्भवती महिला, उम्र दिन महीने साल, बावन साल, वज़न किलो ग्राम, आज, कल, परसों, दूध पी रहा है, खांसी बुखार नहीं है, अस्पताल में जन्म, सब ठीक है, टीकाकरण।',
+  en: 'ASHA worker home visit update: family name Gupta family, Sunita Devi, Anita Sharma, newborn, baby, child, pregnant woman, age days weeks months years, weight kg grams, today, yesterday, hospital delivery, breastfeeding well, immunization.',
 } as const;
 
 const SILENCE_HALLUCINATIONS = new Set([

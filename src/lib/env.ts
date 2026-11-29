@@ -4,7 +4,7 @@ const ServerEnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(8080),
   GROQ_API_KEY: z.string().trim().optional().default(''),
   GROQ_EXTRACT_MODEL: z.string().trim().min(1).default('qwen/qwen3.8-27b'),
-  GROQ_WHISPER_MODEL: z.string().trim().min(1).default('whisper-large-v3-turbo'),
+  GROQ_WHISPER_MODEL: z.string().trim().min(1).default('whisper-large-v3'),
   GEMINI_API_KEY: z.string().trim().optional().default(''),
   GEMINI_MODEL: z.string().trim().min(1).default('gemini-2.5-flash'),
   ALLOWED_ORIGIN: z.string().trim().optional().default(''),

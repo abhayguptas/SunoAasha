@@ -28,6 +28,9 @@ export const ExtractRequestSchema = z.object({
   transcript: z.string().trim().min(1).max(MAX_TRANSCRIPT_CHARS),
   today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   lang: z.enum(['hi', 'en']),
+  targetField: z
+    .enum(['visit_date', 'household_name', 'person_type', 'person_name', 'age', 'weight'])
+    .optional(),
 });
 
 export type ExtractRequest = z.infer<typeof ExtractRequestSchema>;

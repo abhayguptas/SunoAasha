@@ -24,6 +24,7 @@ export async function extractRecordFromSpeech(
     lang: Lang;
     aiAvailable: boolean;
     isOffline: boolean;
+    targetField?: MissingFieldKey;
   },
 ): Promise<ExtractOutcome> {
   const todayIso = options.todayIso ?? getTodayIso();
@@ -42,7 +43,12 @@ export async function extractRecordFromSpeech(
     const response = await fetch('/api/extract', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ transcript, today: todayIso, lang: options.lang }),
+      body: JSON.stringify({
+        transcript,
+        today: todayIso,
+        lang: options.lang,
+        targetField: options.targetField,
+      }),
       signal: controller.signal,
     });
 
@@ -59,8 +65,12 @@ export async function extractRecordFromSpeech(
       return { extracted: rulesResult, usedFallback: true, llmFailed: true };
     }
 
+    const finalExtracted = options.targetField
+      ? parsed.data
+      : mergeWithRulesSafety(parsed.data, rulesResult);
+
     return {
-      extracted: mergeWithRulesSafety(parsed.data, rulesResult),
+      extracted: finalExtracted,
       usedFallback: false,
       llmFailed: false,
     };
@@ -83,9 +93,32 @@ function mergeWithRulesSafety(llm: ExtractedRecord, rules: ExtractedRecord): Ext
     weight_kg: llm.weight_kg ?? rules.weight_kg,
     delivery_type: llm.delivery_type ?? rules.delivery_type,
     visit_type: llm.visit_type ?? rules.visit_type,
-    notes: llm.notes ?? rules.notes,
+    notes: llm.notes,
     missing_fields: llm.missing_fields,
   };
+}
+
+export function stripEntityCarrierPhrases(raw: string): string {
+  const cleaned = raw
+    .trim()
+    .replace(/^(?:अरे|जी|हाँ|हां|देखो|सुनो|जी\s+हाँ|ok|yes|hello)\s*[,।]?\s*/i, '')
+    .replace(
+      /^(?:(?:इस|ये|यह)\s+)?(?:परिवार|घर|फैमिली|फेमली|माँ|मां|बच्चे|मरीज|व्यक्ति|परिवार\s+जन)\s+(?:का|की|के)\s+नाम\s+(?:है|हैं|था|थी)?\s*[:\-–]?\s*/i,
+      '',
+    )
+    .replace(/^(?:मेरा|उनका|इनका)?\s*नाम\s+(?:है|हैं)?\s*[:\-–]?\s*/i, '')
+    .replace(
+      /^(?:the\s+)?(?:family|household|mother|person|patient)\s+name\s+(?:is|was)?\s*[:\-–]?\s*/i,
+      '',
+    )
+    .replace(/^(?:parivar|ghar|family|maa)\s+(?:ka|ki)\s+naam\s+(?:hai|he|hae)?\s*/i, '')
+    .replace(
+      /\s+(?:के\s+घर(?:\s+गए(?:\s+थे)?)?|के\s+यहाँ|के\s+यहां|परिवार\s+है|नाम\s+है|hai|hae|है)[।.]*$/i,
+      '',
+    )
+    .replace(/[।.]+$/g, '')
+    .trim();
+  return cleaned || raw.trim();
 }
 
 export function getMissingFieldQueue(
@@ -138,16 +171,18 @@ export function applyMissingFieldAnswer(
       return date ? { ...extracted, visit_date: date } : extracted;
     }
     case 'household_name':
-      return { ...extracted, household_name: answer };
+      return { ...extracted, household_name: stripEntityCarrierPhrases(answer) };
     case 'person_name':
-      return { ...extracted, person_name: answer };
+      return { ...extracted, person_name: stripEntityCarrierPhrases(answer) };
     case 'person_type': {
       const lower = answer.toLowerCase();
       if (/नवजात|navjat|newborn/.test(lower)) return { ...extracted, person_type: 'newborn' };
       if (/गर्भवती|garbhvati|pregnant/.test(lower)) {
         return { ...extracted, person_type: 'pregnant_woman' };
       }
-      if (/बच्चा|बच्ची|child|baby/.test(lower)) return { ...extracted, person_type: 'child' };
+      if (/बच्चा|बच्ची|बचा|बची|child|baby/.test(lower)) {
+        return { ...extracted, person_type: 'child' };
+      }
       return { ...extracted, person_type: 'other' };
     }
     case 'age': {
@@ -174,8 +209,7 @@ export function buildDraftVisitRecord(
   const copy = t(options.lang);
   const personType = extracted.person_type ?? 'other';
   const householdName = extracted.household_name ?? extracted.person_name ?? copy.notSpecified;
-  const derivedPersonLabel =
-    extracted.person_name ?? `${copy.personTypes[personType]} (${householdName})`;
+  const derivedPersonLabel = extracted.person_name ?? householdName;
 
   const dob =
     extracted.dob_or_delivery_date ??
@@ -193,7 +227,13 @@ export function buildDraftVisitRecord(
     weightKg: extracted.weight_kg ?? undefined,
     visitType:
       extracted.visit_type ??
-      (personType === 'newborn' ? 'HBNC' : personType === 'child' ? 'HBYC' : 'other'),
+      (personType === 'newborn'
+        ? 'HBNC'
+        : personType === 'child'
+          ? 'HBYC'
+          : personType === 'pregnant_woman'
+            ? 'ANC'
+            : 'other'),
     notes: extracted.notes ?? undefined,
     flags: [],
     startedAt: options.startedAt,

@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { generateFollowUpsForRecord } from '../../domain/asha/followups';
 import { MAX_TRANSCRIPT_CHARS } from '../../lib/constants';
 import { getTodayIso } from '../../lib/dates';
-import { formatAskField, t } from '../../lib/i18n';
+import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import type { ExtractedRecord } from '../extract/schema';
@@ -176,33 +176,45 @@ export function SpeakScreen() {
     const todayIso = getTodayIso();
     const { applyMissingFieldAnswer, extractRecordFromSpeech, getMissingFieldQueue } =
       await import('../extract/extractRecord');
-    let updated = applyMissingFieldAnswer(baseExtracted, field, answer, todayIso);
-    let stillMissing = getMissingFieldQueue(updated, skippedFields).includes(field);
 
-    if (stillMissing && state.aiAvailable && !state.isOffline) {
-      const promptLine = `${formatAskField(state.lang, field)}: ${answer}`;
-      const llmOutcome = await extractRecordFromSpeech(promptLine, {
+    let updated = baseExtracted;
+
+    // Route natural conversational replies through the AI semantic layer first so
+    // carrier phrases ("परिवार का नाम है गुप्ता फैमिली") and intent are cleanly parsed.
+    if (state.aiAvailable && !state.isOffline) {
+      setStage('processing');
+      const llmOutcome = await extractRecordFromSpeech(answer, {
         todayIso,
         lang: state.lang,
         aiAvailable: true,
         isOffline: false,
+        targetField: field,
       });
-      const aiExt = llmOutcome.extracted;
-      updated = {
-        ...updated,
-        visit_date: updated.visit_date ?? aiExt.visit_date,
-        household_name: updated.household_name ?? aiExt.household_name,
-        person_name: updated.person_name ?? aiExt.person_name,
-        person_type: updated.person_type ?? aiExt.person_type,
-        dob_or_delivery_date: updated.dob_or_delivery_date ?? aiExt.dob_or_delivery_date,
-        age_days: updated.age_days ?? aiExt.age_days,
-        age_months: updated.age_months ?? aiExt.age_months,
-        weight_kg: updated.weight_kg ?? aiExt.weight_kg,
-      };
-      stillMissing = getMissingFieldQueue(updated, skippedFields).includes(field);
+      if (!llmOutcome.llmFailed) {
+        const aiExt = llmOutcome.extracted;
+        updated = {
+          ...updated,
+          visit_date: updated.visit_date ?? aiExt.visit_date,
+          household_name: updated.household_name ?? aiExt.household_name,
+          person_name: updated.person_name ?? aiExt.person_name,
+          person_type: updated.person_type ?? aiExt.person_type,
+          dob_or_delivery_date: updated.dob_or_delivery_date ?? aiExt.dob_or_delivery_date,
+          age_days: updated.age_days ?? aiExt.age_days,
+          age_months: updated.age_months ?? aiExt.age_months,
+          weight_kg: updated.weight_kg ?? aiExt.weight_kg,
+          delivery_type: updated.delivery_type ?? aiExt.delivery_type,
+          visit_type: updated.visit_type ?? aiExt.visit_type,
+          notes: updated.notes ?? aiExt.notes,
+        };
+      }
     }
 
-    if (stillMissing) {
+    if (getMissingFieldQueue(updated, skippedFields).includes(field)) {
+      updated = applyMissingFieldAnswer(updated, field, answer, todayIso);
+    }
+
+    if (getMissingFieldQueue(updated, skippedFields).includes(field)) {
+      setStage('asking-missing');
       dispatch({ type: 'SHOW_TOAST', message: copy.answerNotUnderstood });
       return;
     }

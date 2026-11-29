@@ -34,5 +34,11 @@ export function formatPersonSummary(record: VisitRecord, todayIso: string, lang:
   if (age) {
     return `${typeLabel}, ${age}`;
   }
+  if (!record.personName || record.personName === record.householdName) {
+    return typeLabel;
+  }
+  if (record.personName.startsWith(typeLabel)) {
+    return record.personName;
+  }
   return `${typeLabel} (${record.personName})`;
 }

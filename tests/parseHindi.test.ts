@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEMO_UTTERANCES } from '../src/data/demo';
+import { formatPersonSummary } from '../src/domain/asha/fields';
 import {
   applyMissingFieldAnswer,
   buildDraftVisitRecord,
@@ -90,5 +91,23 @@ describe('parseHindi numbers and units', () => {
     );
     expect(threeDaysAgo.visit_date).toBe('2026-11-24');
     expect(threeDaysAgo.age_months).toBe(2);
+  });
+
+  it('strips conversational carrier phrases on household answers and avoids double-wrapping person summary', () => {
+    const base = parseHindi('आज गर्भवती महिला की विज़िट थी', TODAY);
+    const updated = applyMissingFieldAnswer(
+      base,
+      'household_name',
+      'परिवार का नाम है गुप्ता फैमिली।',
+      TODAY,
+    );
+    expect(updated.household_name).toBe('गुप्ता फैमिली');
+
+    const draft = buildDraftVisitRecord(updated, {
+      todayIso: TODAY,
+      lang: 'hi',
+      startedAt: 1000,
+    });
+    expect(formatPersonSummary(draft, TODAY, 'hi')).toBe('गर्भवती महिला');
   });
 });
