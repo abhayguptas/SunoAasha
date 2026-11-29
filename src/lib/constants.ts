@@ -13,6 +13,9 @@ export const SILENCE_THRESHOLD_RMS = 0.014;
 export const INITIAL_NO_SPEECH_MS = 8500;
 export const SILENCE_POLL_INTERVAL_MS = 120;
 export const TOAST_DURATION_MS = 2800;
+export const TTS_VOICE_LOAD_TIMEOUT_MS = 350;
+export const TTS_CANCEL_SETTLE_MS = 40;
+export const TTS_SPEECH_RATE = 0.95;
 export const LLM_TEMPERATURE = 0;
 
 export const UPSTREAM_USER_AGENT = 'Mozilla/5.0 (compatible; SunoASHA/1.0)';

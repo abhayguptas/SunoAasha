@@ -36,12 +36,14 @@ export function MissingFieldPrompt({
 
   useEffect(() => {
     setAnswer('');
+    let cancelled = false;
     void speakText(question, state.lang).then((res) => {
-      if (res.missingHindiVoice) {
+      if (!cancelled && res.missingHindiVoice) {
         dispatch({ type: 'SHOW_TOAST', message: copy.noHindiVoice });
       }
     });
     return () => {
+      cancelled = true;
       stopSpeaking();
     };
   }, [question, state.lang, dispatch, copy.noHindiVoice]);
