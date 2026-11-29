@@ -1,64 +1,88 @@
-import { Mic, RefreshCw, Square } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Loader2, Mic } from 'lucide-react';
+import { MS_PER_SECOND } from '../lib/constants';
 
 interface MicOrbProps {
   mode: 'idle' | 'listening' | 'processing';
   label: string;
+  stopLabel?: string;
   onPress: () => void;
   disabled?: boolean;
 }
 
-export function MicOrb({ mode, label, onPress, disabled = false }: MicOrbProps) {
+function formatElapsedSeconds(totalSeconds: number): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+export function MicOrb({ mode, label, stopLabel, onPress, disabled = false }: MicOrbProps) {
   const isListening = mode === 'listening';
   const isProcessing = mode === 'processing';
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
+  useEffect(() => {
+    if (!isListening) {
+      setElapsedSeconds(0);
+      return;
+    }
+    const startedAt = Date.now();
+    const timer = window.setInterval(() => {
+      setElapsedSeconds(Math.floor((Date.now() - startedAt) / MS_PER_SECOND));
+    }, MS_PER_SECOND);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [isListening]);
+
+  const ariaText = isListening && stopLabel ? `${label} — ${stopLabel}` : label;
 
   return (
-    <div className="flex flex-col items-center gap-2.5">
-      <div className="orb-atmosphere relative flex h-[160px] w-[160px] items-center justify-center rounded-full sm:h-[180px] sm:w-[180px]">
-        {/* Soft atmospheric halo ring */}
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute h-[142px] w-[142px] rounded-full border border-purple-200/50 bg-white/40 transition-all duration-300 sm:h-[158px] sm:w-[158px] ${
-            isListening ? 'orb-ring-active ring-4 ring-purple-200/60 opacity-90' : 'opacity-60'
-          }`}
-        />
-        <button
-          type="button"
-          onClick={onPress}
-          disabled={disabled || isProcessing}
-          aria-pressed={isListening}
-          aria-label={label}
-          className="relative flex h-[116px] w-[116px] flex-col items-center justify-center rounded-full border-[1.5px] border-purple-200/80 bg-white text-[var(--teal)] shadow-[0_6px_28px_-4px_rgba(139,92,246,0.18),0_2px_8px_rgba(0,0,0,0.03)] transition-all duration-200 hover:border-purple-300 hover:shadow-[0_8px_32px_-4px_rgba(139,92,246,0.24)] active:scale-[0.97] disabled:opacity-75 sm:h-[128px] sm:w-[128px]"
-        >
-          {isListening ? (
-            <div className="flex flex-col items-center gap-1.5">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 64 40"
-                className="h-8 w-12"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g stroke="#7C3AED" strokeWidth="5" strokeLinecap="round">
-                  <line x1="16" y1="10" x2="16" y2="30" className="orb-bar-1" />
-                  <line x1="32" y1="4" x2="32" y2="36" className="orb-bar-2" />
-                  <line x1="48" y1="10" x2="48" y2="30" className="orb-bar-3" />
-                </g>
-              </svg>
-              <Square aria-hidden="true" className="h-3 w-3 fill-[#7C3AED] text-[#7C3AED]" />
-            </div>
-          ) : (
-            <Mic aria-hidden="true" className="h-10 w-10 text-[var(--teal)] stroke-[2]" />
-          )}
-        </button>
-      </div>
-
-      <div aria-live="polite" className="flex min-h-[1.25rem] items-center gap-1.5 text-center">
-        {isProcessing && (
-          <RefreshCw
+    <div className="flex flex-col items-center gap-3">
+      <button
+        type="button"
+        onClick={onPress}
+        disabled={disabled || isProcessing}
+        aria-pressed={isListening}
+        aria-label={ariaText}
+        className={`flex h-[88px] w-[88px] items-center justify-center rounded-full ring-4 transition-colors duration-200 ease-out active:scale-[0.98] disabled:cursor-wait disabled:opacity-90 ${
+          isListening
+            ? 'bg-[var(--voice)] text-[var(--ink-on-voice)] ring-[var(--voice-ring)] hover:bg-[var(--voice-hover)]'
+            : 'bg-[var(--teal)] text-[var(--teal-ink)] ring-[var(--teal-soft)] hover:bg-[var(--teal-hover)]'
+        }`}
+      >
+        {isListening ? (
+          <span aria-hidden="true" className="flex h-7 items-center gap-[4px]">
+            <span className="mic-eq-bar mic-eq-bar-1 h-4 w-[3px] rounded-full bg-white" />
+            <span className="mic-eq-bar mic-eq-bar-2 h-7 w-[3px] rounded-full bg-white" />
+            <span className="mic-eq-bar mic-eq-bar-3 h-5 w-[3px] rounded-full bg-white" />
+            <span className="mic-eq-bar mic-eq-bar-4 h-7 w-[3px] rounded-full bg-white" />
+            <span className="mic-eq-bar mic-eq-bar-5 h-3.5 w-[3px] rounded-full bg-white" />
+          </span>
+        ) : isProcessing ? (
+          <Loader2
             aria-hidden="true"
-            className="h-3.5 w-3.5 text-[var(--teal)] motion-safe:animate-spin"
+            strokeWidth={1.75}
+            className="h-8 w-8 text-white motion-safe:animate-spin"
           />
+        ) : (
+          <Mic aria-hidden="true" strokeWidth={1.75} className="h-8 w-8 text-white" />
         )}
-        <span className="text-[0.875rem] font-medium text-[var(--ink-muted)]">{label}</span>
+      </button>
+
+      <div aria-live="polite" className="flex min-h-[1.5rem] items-center gap-2 text-center">
+        {isListening ? (
+          <>
+            <span className="tabular-nums text-[0.9375rem] font-semibold text-[var(--voice)]">
+              {formatElapsedSeconds(elapsedSeconds)}
+            </span>
+            <span className="text-[0.9375rem] font-semibold text-[var(--ink)]">
+              {stopLabel ?? label}
+            </span>
+          </>
+        ) : (
+          <span className="text-[0.9375rem] font-semibold text-[var(--ink)]">{label}</span>
+        )}
       </div>
     </div>
   );

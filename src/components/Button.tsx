@@ -10,12 +10,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--teal)] text-[var(--teal-ink)] shadow-2xs hover:bg-[var(--teal-bright)] font-semibold rounded-full',
+    'bg-[var(--teal)] text-[var(--teal-ink)] hover:bg-[var(--teal-hover)] active:bg-[var(--teal-hover)] font-semibold',
   confirm:
-    'bg-[var(--teal)] text-white shadow-2xs hover:bg-[var(--teal-bright)] font-semibold rounded-full',
+    'bg-[var(--teal)] text-[var(--teal-ink)] hover:bg-[var(--teal-hover)] active:bg-[var(--teal-hover)] font-semibold',
   secondary:
-    'bg-white text-slate-700 border border-slate-200/90 shadow-2xs hover:border-purple-300 hover:text-[var(--teal)] font-medium rounded-full',
-  ghost: 'bg-transparent text-slate-500 hover:bg-slate-100/70 hover:text-slate-800 rounded-full',
+    'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line-strong)] hover:border-[var(--teal)] hover:text-[var(--teal)] font-semibold',
+  ghost:
+    'bg-transparent text-[var(--ink-muted)] hover:bg-[var(--mist)] hover:text-[var(--ink)] font-semibold',
 };
 
 export function Button({
@@ -29,7 +30,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`touch-target inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] px-4 py-3 text-[1rem] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`touch-target inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] px-4 py-3 text-[0.9375rem] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
       {...rest}
     >
       {icon}

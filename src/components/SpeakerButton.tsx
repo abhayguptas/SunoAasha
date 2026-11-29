@@ -34,9 +34,9 @@ export function SpeakerButton({ text, label, className = '' }: SpeakerButtonProp
       onClick={handleSpeak}
       aria-label={label ?? copy.readBackLabel}
       aria-busy={speaking}
-      className={`touch-target inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper)] px-3.5 py-2 text-[0.9375rem] font-semibold text-[var(--teal)] hover:border-[var(--teal)] ${className}`}
+      className={`touch-target inline-flex items-center justify-center gap-2 rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2 text-[0.9375rem] font-semibold text-[var(--teal)] transition-colors duration-150 hover:border-[var(--teal)] hover:bg-[var(--teal-soft)]/50 ${className}`}
     >
-      <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
+      <Volume2 aria-hidden="true" strokeWidth={1.75} className="h-5 w-5 shrink-0" />
       {label && <span>{label}</span>}
     </button>
   );

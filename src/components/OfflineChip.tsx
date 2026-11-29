@@ -10,9 +10,9 @@ export function OfflineChip() {
   return (
     <div
       role="status"
-      className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--mist)] px-3 py-1.5 text-[0.875rem] font-semibold text-[var(--ink)]"
+      className="inline-flex items-center gap-2 rounded-[10px] border border-[var(--line)] bg-[var(--mist)] px-3 py-2 text-[0.875rem] font-semibold text-[var(--ink)]"
     >
-      <WifiOff aria-hidden="true" className="h-4 w-4 text-[var(--alert)]" />
+      <WifiOff aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-[var(--alert)]" />
       <span>{copy.offline}</span>
     </div>
   );

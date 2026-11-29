@@ -28,7 +28,7 @@ function AppShell() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-6 pb-8 sm:px-6"
+        className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-5 pb-8 sm:px-6 lg:pb-10"
       >
         {state.activeTab === 'speak' && <SpeakScreen />}
         {state.activeTab === 'today' && <TodayScreen />}
@@ -37,11 +37,16 @@ function AppShell() {
       <aside className="mx-auto w-full max-w-[1120px] px-4 pb-3 empty:hidden sm:px-6">
         <InstallBanner />
       </aside>
-      <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-4 pb-24 text-center text-[0.875rem] text-[var(--ink-muted)] lg:pb-4">
-        <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-1 sm:flex-row sm:justify-between">
-          <span>{copy.noMedicalAdvice}</span>
-          <span>{copy.noDataSaved}</span>
-        </div>
+      <footer className="border-t border-[var(--line)] bg-[var(--paper)] px-4 py-3 pb-[88px] text-center text-[0.8125rem] text-[var(--ink-muted)] lg:pb-4">
+        <details className="mx-auto max-w-[720px]">
+          <summary className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[10px] px-3 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]">
+            {copy.aboutTitle}
+          </summary>
+          <div className="mt-1 space-y-1 pb-2 text-[0.875rem] text-[var(--ink-muted)]">
+            <p className="mx-auto">{copy.noMedicalAdvice}</p>
+            <p className="mx-auto">{copy.noDataSaved}</p>
+          </div>
+        </details>
       </footer>
       <BottomNav />
       <Toast />

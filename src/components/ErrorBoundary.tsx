@@ -39,15 +39,19 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       const copy = t(getDocumentLang());
       return (
         <main className="mx-auto flex min-h-[100dvh] max-w-[480px] flex-col items-center justify-center gap-4 px-6 text-center">
-          <AlertTriangle aria-hidden="true" className="h-10 w-10 text-[var(--alert)]" />
+          <AlertTriangle
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="h-10 w-10 text-[var(--alert)]"
+          />
           <h1 className="text-[1.375rem] font-bold">{copy.errorTitle}</h1>
           <p className="text-[1rem] text-[var(--ink-muted)]">{copy.errorBody}</p>
           <button
             type="button"
             onClick={this.handleReset}
-            className="touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] bg-[var(--teal)] px-5 py-3 font-semibold text-[var(--teal-ink)]"
+            className="touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] bg-[var(--teal)] px-5 py-3 font-semibold text-[var(--teal-ink)] hover:bg-[var(--teal-hover)]"
           >
-            <RefreshCw aria-hidden="true" className="h-5 w-5" />
+            <RefreshCw aria-hidden="true" strokeWidth={1.75} className="h-5 w-5" />
             <span>{copy.errorReload}</span>
           </button>
         </main>

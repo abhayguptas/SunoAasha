@@ -9,52 +9,51 @@
 :root {
   color-scheme: light;
 
-  --ink: #1e1b2e;
-  --ink-muted: #64607d;
-  --paper: #faf9fd;
+  --ink: #161918;
+  --ink-muted: #525855;
+  --paper: #f7f6f2;
   --surface: #ffffff;
-  --mist: #f5f3fa;
-  --teal: #7c3aed;
-  --teal-bright: #8b5cf6;
-  --teal-soft: #f5f3ff;
+  --mist: #eceae2;
+  --teal: #0f4c45;
+  --teal-hover: #0a3631;
+  --teal-bright: #0a3631;
+  --teal-soft: #e3ecea;
   --teal-ink: #ffffff;
-  --voice: #7c3aed;
+  --voice: #c85a32;
+  --voice-hover: #af4b26;
+  --voice-soft: #fbf0ec;
+  --voice-ring: #f3d7cd;
   --ink-on-voice: #ffffff;
   --alert: #b42318;
-  --alert-bg: #fdecec;
-  --ok: #0f766e;
+  --alert-bg: #fdf2f2;
+  --ok: #1e6f50;
   --ok-ink: #ffffff;
-  --ok-bg: #e2f6f2;
-  --peach: #b45309;
-  --peach-bg: #fef1e4;
-  --line: #ede9f6;
-  --dock-bg: rgba(255, 255, 255, 0.94);
+  --ok-bg: #eaf4ef;
+  --peach: #9c4a1a;
+  --peach-bg: #fbf1eb;
+  --line: #e2e0d8;
+  --line-strong: #d5d2c8;
+  --dock-bg: #ffffff;
+  --elevation-card: 0 1px 2px rgba(20, 24, 22, 0.04);
 
   --font-latin: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-hi: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
 
+  --radius-card: 14px;
+  --radius-tile: 12px;
   --radius-orb: 9999px;
-  --radius-sheet: 24px;
-  --radius-btn: 9999px;
-  --radius-input: 18px;
+  --radius-sheet: 14px;
+  --radius-btn: 12px;
+  --radius-input: 12px;
   --nav-height: 64px;
 }
 
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image:
-    radial-gradient(
-      circle at 50% 15%,
-      rgba(139, 92, 246, 0.09) 0%,
-      rgba(245, 243, 255, 0.4) 40%,
-      transparent 68%
-    ),
-    radial-gradient(circle at 85% 8%, rgba(236, 72, 153, 0.04) 0%, transparent 35%);
-  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-latin);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -63,14 +62,14 @@ body {
 html[lang='hi'] body,
 [lang='hi'] {
   font-family: var(--font-hi);
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 h1,
 h2,
 h3 {
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -80,8 +79,8 @@ html[lang='hi'] h3,
 [lang='hi'] h1,
 [lang='hi'] h2,
 [lang='hi'] h3 {
-  line-height: 1.38;
-  letter-spacing: -0.01em;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
 }
 
 p,
@@ -94,25 +93,11 @@ li {
   font-variant-numeric: tabular-nums;
 }
 
-.orb-atmosphere {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(139, 92, 246, 0.16) 0%,
-    rgba(216, 180, 254, 0.08) 46%,
-    transparent 72%
-  );
-}
-
-.orb-white-card {
-  background: #ffffff;
-  border: 1.5px solid rgba(139, 92, 246, 0.22);
-  box-shadow:
-    0 4px 24px -2px rgba(139, 92, 246, 0.14),
-    0 2px 6px rgba(0, 0, 0, 0.03);
-}
-
-.orb-gradient {
-  background: #7c3aed;
+.civic-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elevation-card);
 }
 
 :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
@@ -157,22 +142,10 @@ li {
   min-inline-size: 48px;
 }
 
-@keyframes orb-ring-pulse {
+@keyframes mic-eq-bar {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.12);
-    opacity: 0.18;
-  }
-}
-
-@keyframes orb-bar-bounce {
-  0%,
-  100% {
-    transform: scaleY(0.55);
+    transform: scaleY(0.35);
   }
   50% {
     transform: scaleY(1);
@@ -181,39 +154,42 @@ li {
 
 @keyframes sheet-enter {
   from {
+    opacity: 0;
     transform: translateY(6px);
   }
   to {
+    opacity: 1;
     transform: translateY(0);
   }
 }
 
-.orb-ring-active {
-  animation: orb-ring-pulse 1.5s ease-in-out infinite;
+.mic-eq-bar {
+  transform-origin: center;
+  animation: mic-eq-bar 0.8s ease-in-out infinite;
 }
 
-.orb-bar-1 {
-  transform-origin: center;
-  animation: orb-bar-bounce 0.85s ease-in-out infinite;
+.mic-eq-bar-1 {
+  animation-delay: 0ms;
 }
-.orb-bar-2 {
-  transform-origin: center;
-  animation: orb-bar-bounce 0.85s ease-in-out 0.18s infinite;
+.mic-eq-bar-2 {
+  animation-delay: 140ms;
 }
-.orb-bar-3 {
-  transform-origin: center;
-  animation: orb-bar-bounce 0.85s ease-in-out 0.36s infinite;
+.mic-eq-bar-3 {
+  animation-delay: 280ms;
+}
+.mic-eq-bar-4 {
+  animation-delay: 140ms;
+}
+.mic-eq-bar-5 {
+  animation-delay: 0ms;
 }
 
 .sheet-enter {
-  animation: sheet-enter 140ms ease-out;
+  animation: sheet-enter 180ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb-ring-active,
-  .orb-bar-1,
-  .orb-bar-2,
-  .orb-bar-3,
+  .mic-eq-bar,
   .sheet-enter {
     animation: none;
   }

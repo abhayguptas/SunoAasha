@@ -1,40 +1,57 @@
-export function Logo() {
+interface LogoProps {
+  subtitle?: string;
+}
+
+export function Logo({ subtitle }: LogoProps) {
   return (
     <div className="flex items-center gap-2.5">
       <svg
         aria-hidden="true"
-        viewBox="0 0 512 512"
+        viewBox="0 0 36 36"
         className="h-9 w-9 shrink-0"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <linearGradient id="sunoasha-logo-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7B5CFF" />
-            <stop offset="100%" stopColor="#5E3AD9" />
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="132" fill="url(#sunoasha-logo-grad)" />
+        <rect width="36" height="36" rx="9" fill="#0F4C45" />
         <path
-          d="M150 378V252a106 106 0 0 1 212 0v126"
+          d="M10 24.5V16.5a8 8 0 0 1 16 0v8"
           fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="34"
+          stroke="#F7F6F2"
+          strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <g stroke="#E9E2FF" strokeWidth="30" strokeLinecap="round">
-          <line x1="216" y1="274" x2="216" y2="334" />
-          <line x1="256" y1="234" x2="256" y2="370" />
-          <line x1="296" y1="274" x2="296" y2="334" />
+        <path
+          d="M8.5 27.5c3.2-1.6 6.5-1.6 9.5.4 3-2 6.3-2 9.5-.4"
+          fill="none"
+          stroke="#F7F6F2"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <g stroke="#F7F6F2" strokeWidth="2.2" strokeLinecap="round">
+          <line x1="14.2" y1="16.2" x2="14.2" y2="21.4" />
+          <line x1="18" y1="13.2" x2="18" y2="23" />
+          <line x1="21.8" y1="16.2" x2="21.8" y2="21.4" />
         </g>
       </svg>
-      <span
-        lang="en"
-        className="text-[1.25rem] font-bold tracking-[-0.025em] text-[var(--ink)]"
-        style={{ fontFamily: 'var(--font-latin)' }}
-      >
-        SunoASHA
-      </span>
+      <div className="flex flex-col justify-center leading-none">
+        <span
+          lang="en"
+          className="text-[1.125rem] tracking-[-0.025em] sm:text-[1.25rem]"
+          style={{ fontFamily: 'var(--font-latin)' }}
+        >
+          <span className="font-medium text-[var(--ink)]">Suno</span>
+          <span className="font-semibold text-[var(--teal)]">ASHA</span>
+        </span>
+        {subtitle && (
+          <span
+            lang="hi"
+            className="hidden text-[0.6875rem] font-medium text-[var(--ink-muted)] sm:block"
+          >
+            {subtitle}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

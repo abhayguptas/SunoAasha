@@ -50,9 +50,13 @@ export function InstallBanner() {
   };
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--mist)] px-3.5 py-2 text-[0.875rem]">
-      <div className="flex items-center gap-2">
-        <Download aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--teal)]" />
+    <div className="civic-card flex items-center justify-between gap-3 px-4 py-2.5 text-[0.875rem]">
+      <div className="flex items-center gap-2 text-[var(--ink)]">
+        <Download
+          aria-hidden="true"
+          strokeWidth={1.75}
+          className="h-4 w-4 shrink-0 text-[var(--teal)]"
+        />
         <span>{deferredPrompt ? copy.install : copy.iosInstallHint}</span>
       </div>
       <div className="flex items-center gap-1">
@@ -60,7 +64,7 @@ export function InstallBanner() {
           <button
             type="button"
             onClick={handleInstall}
-            className="touch-target rounded-[var(--radius-btn)] bg-[var(--teal)] px-3 py-1.5 text-[0.875rem] font-semibold text-[var(--teal-ink)]"
+            className="touch-target rounded-[10px] bg-[var(--teal)] px-3 py-1.5 text-[0.875rem] font-semibold text-[var(--teal-ink)] transition-colors duration-150 hover:bg-[var(--teal-hover)]"
           >
             {copy.install}
           </button>
@@ -71,9 +75,9 @@ export function InstallBanner() {
             setDismissed(true);
           }}
           aria-label={copy.dismiss}
-          className="touch-target inline-flex items-center justify-center rounded-[var(--radius-btn)] p-2 text-[var(--ink-muted)] hover:bg-[var(--paper)]"
+          className="touch-target inline-flex items-center justify-center rounded-[10px] p-2 text-[var(--ink-muted)] transition-colors duration-150 hover:bg-[var(--mist)]"
         >
-          <X aria-hidden="true" className="h-4 w-4" />
+          <X aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
         </button>
       </div>
     </div>

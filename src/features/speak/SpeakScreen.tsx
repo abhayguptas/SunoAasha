@@ -6,8 +6,6 @@ import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import type { ExtractedRecord } from '../extract/schema';
-import { HowItWorksCard } from './HowItWorksCard';
-import { OutputsPreviewSection } from './OutputsPreviewSection';
 import { SpeechIdlePanel } from './SpeechIdlePanel';
 import { useSpeechInput } from './useSpeechInput';
 
@@ -179,8 +177,6 @@ export function SpeakScreen() {
 
     let updated = baseExtracted;
 
-    // Route natural conversational replies through the AI semantic layer first so
-    // carrier phrases ("परिवार का नाम है गुप्ता फैमिली") and intent are cleanly parsed.
     if (state.aiAvailable && !state.isOffline) {
       setStage('processing');
       const llmOutcome = await extractRecordFromSpeech(answer, {
@@ -223,68 +219,63 @@ export function SpeakScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-[1080px] space-y-8">
+    <div className="mx-auto max-w-[1080px]">
       <div
         className={
           showRightPanel
-            ? 'mx-auto max-w-[720px] space-y-8 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
-            : 'mx-auto max-w-[720px] space-y-10'
+            ? 'mx-auto max-w-[720px] space-y-6 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
+            : 'mx-auto max-w-[540px]'
         }
       >
-        <div className={showRightPanel ? 'hidden space-y-8 lg:block' : 'space-y-10'}>
-          <section className="flex flex-col items-center gap-5 pt-2 text-center">
-            {(stage === 'idle' ||
-              stage === 'listening' ||
-              stage === 'processing' ||
-              showRightPanel) && (
-              <SpeechIdlePanel
-                mode={orbMode}
-                transcript={speech.transcript}
-                errorCode={speech.errorCode}
-                showTextBox={showTextBox}
-                draftText={draftText}
-                onToggleMic={toggleMic}
-                onToggleTextBox={() => {
-                  setShowTextBox((prev) => !prev);
-                }}
-                onChangeDraft={setDraftText}
-                onSubmitTranscript={processTranscript}
-              />
-            )}
-
-            {stage === 'asking-missing' && extracted && currentMissing && (
-              <Suspense fallback={null}>
-                <MissingFieldPrompt
-                  field={currentMissing}
-                  onAnswer={(answer) => {
-                    void handleMissingFieldAnswer(extracted, currentMissing, answer);
-                  }}
-                  onSkip={
-                    currentMissing === 'weight'
-                      ? () => {
-                          const nextSkipped = new Set(skippedFields);
-                          nextSkipped.add('weight');
-                          setSkippedFields(nextSkipped);
-                          void finalizeExtraction(extracted, nextSkipped);
-                        }
-                      : undefined
-                  }
-                  onRestart={resetToIdle}
-                />
-              </Suspense>
-            )}
-          </section>
-
-          {!showRightPanel && (
-            <>
-              <OutputsPreviewSection />
-              <HowItWorksCard />
-            </>
+        <section
+          className={`flex flex-col items-center gap-5 pt-1 text-center ${
+            showRightPanel ? 'hidden lg:flex' : ''
+          }`}
+        >
+          {(stage === 'idle' ||
+            stage === 'listening' ||
+            stage === 'processing' ||
+            showRightPanel) && (
+            <SpeechIdlePanel
+              mode={orbMode}
+              transcript={speech.transcript}
+              errorCode={speech.errorCode}
+              showTextBox={showTextBox}
+              draftText={draftText}
+              onToggleMic={toggleMic}
+              onToggleTextBox={() => {
+                setShowTextBox((prev) => !prev);
+              }}
+              onChangeDraft={setDraftText}
+              onSubmitTranscript={processTranscript}
+            />
           )}
-        </div>
+
+          {stage === 'asking-missing' && extracted && currentMissing && (
+            <Suspense fallback={null}>
+              <MissingFieldPrompt
+                field={currentMissing}
+                onAnswer={(answer) => {
+                  void handleMissingFieldAnswer(extracted, currentMissing, answer);
+                }}
+                onSkip={
+                  currentMissing === 'weight'
+                    ? () => {
+                        const nextSkipped = new Set(skippedFields);
+                        nextSkipped.add('weight');
+                        setSkippedFields(nextSkipped);
+                        void finalizeExtraction(extracted, nextSkipped);
+                      }
+                    : undefined
+                }
+                onRestart={resetToIdle}
+              />
+            </Suspense>
+          )}
+        </section>
 
         {showRightPanel && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <Suspense fallback={null}>
               {stage === 'review' && (
                 <RecordSheet
@@ -302,7 +293,6 @@ export function SpeakScreen() {
                 />
               )}
             </Suspense>
-            <HowItWorksCard />
           </div>
         )}
       </div>

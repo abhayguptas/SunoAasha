@@ -27,7 +27,7 @@ export function SessionQueueCard({ records, followUps, todayIso }: SessionQueueC
   };
 
   return (
-    <div className="space-y-3 rounded-[22px] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-xs">
+    <div className="civic-card space-y-3 p-4 sm:p-5">
       <h2 className="text-[1.0625rem] font-bold text-[var(--ink)]">{copy.sessionQueueTitle}</h2>
       <ul className="divide-y divide-[var(--line)]">
         {records.slice(0, 4).map((record) => (
@@ -38,13 +38,13 @@ export function SessionQueueCard({ records, followUps, todayIso }: SessionQueueC
             <div className="flex min-w-0 items-center gap-3">
               <span
                 aria-hidden="true"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--teal-soft)] text-[var(--teal)]"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[var(--teal-soft)] text-[var(--teal)]"
               >
-                <FileText className="h-5 w-5" />
+                <FileText strokeWidth={1.75} className="h-5 w-5" />
               </span>
               <div className="min-w-0">
                 <p className="truncate font-bold text-[var(--ink)]">{record.householdName}</p>
-                <p className="truncate text-[0.875rem] text-[var(--ink-muted)]">
+                <p className="tabular-nums truncate text-[0.875rem] text-[var(--ink-muted)]">
                   {formatPersonSummary(record, todayIso, state.lang)}
                   {typeof record.weightKg === 'number'
                     ? ` · ${record.weightKg} ${copy.kgUnit}`
@@ -58,9 +58,9 @@ export function SessionQueueCard({ records, followUps, todayIso }: SessionQueueC
                 handleQuickCopy(record);
               }}
               aria-label={`${copy.copyWhatsappShort}: ${record.householdName}`}
-              className="touch-target inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper)] px-3 py-1.5 text-[0.8125rem] font-semibold text-[var(--teal)] hover:border-[var(--teal)]"
+              className="touch-target inline-flex min-h-[48px] shrink-0 items-center gap-1.5 rounded-[10px] border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2 text-[0.875rem] font-semibold text-[var(--teal)] transition-colors duration-150 hover:border-[var(--teal)]"
             >
-              <Copy aria-hidden="true" className="h-3.5 w-3.5" />
+              <Copy aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
               <span>{copy.copy}</span>
             </button>
           </li>

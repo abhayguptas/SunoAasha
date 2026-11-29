@@ -56,13 +56,25 @@ export function MissingFieldPrompt({
           ? copy.offline
           : speech.transcript;
 
+  const VoiceIcon = speech.isTranscribing ? RefreshCw : speech.isListening ? Square : Mic;
+  const voiceLabel = speech.isTranscribing
+    ? copy.understanding
+    : speech.isListening
+      ? copy.stopListening
+      : copy.replyByVoice;
+
   return (
     <section
       aria-live="polite"
-      className="sheet-enter w-full max-w-[560px] space-y-5 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-5 text-start shadow-xs"
+      className="sheet-enter civic-card w-full max-w-[540px] space-y-4 border-l-[3px] border-l-[var(--voice)] p-5 text-start"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-[1.375rem] font-bold text-[var(--ink)]">{question}</h2>
+        <div className="space-y-1">
+          <span className="inline-block rounded-[8px] bg-[var(--voice-soft)] px-2.5 py-0.5 text-[0.8125rem] font-semibold text-[var(--voice)]">
+            {copy.sakhiAsksPrefix}
+          </span>
+          <h2 className="text-[1.25rem] font-bold text-[var(--ink)]">{`“${question}”`}</h2>
+        </div>
         <SpeakerButton text={question} />
       </div>
 
@@ -77,28 +89,22 @@ export function MissingFieldPrompt({
               if (speech.isListening) speech.stop();
               else speech.start();
             }}
-            className="touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] bg-[var(--voice)] px-4 py-3 font-semibold text-[var(--ink-on-voice)] disabled:opacity-75"
+            className={`touch-target inline-flex min-h-[48px] items-center gap-2 rounded-[12px] px-4 py-2.5 text-[0.9375rem] font-semibold text-white transition-colors duration-150 disabled:opacity-75 ${
+              speech.isListening
+                ? 'bg-[var(--voice)] hover:bg-[var(--voice-hover)]'
+                : 'bg-[var(--teal)] hover:bg-[var(--teal-hover)]'
+            }`}
           >
-            {speech.isTranscribing ? (
-              <>
-                <RefreshCw aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" />
-                <span>{copy.understanding}</span>
-              </>
-            ) : speech.isListening ? (
-              <>
-                <Square aria-hidden="true" className="h-4 w-4 fill-current" />
-                <span>{copy.stopListening}</span>
-              </>
-            ) : (
-              <>
-                <Mic aria-hidden="true" className="h-5 w-5" />
-                <span>{copy.tapToSpeak}</span>
-              </>
-            )}
+            <VoiceIcon
+              aria-hidden="true"
+              strokeWidth={1.75}
+              className={`h-4 w-4 ${speech.isTranscribing ? 'motion-safe:animate-spin' : ''}`}
+            />
+            <span>{voiceLabel}</span>
           </button>
         )}
         {statusText && !speech.isTranscribing && (
-          <span className="text-[1rem] text-[var(--ink-muted)]">{statusText}</span>
+          <span className="text-[0.9375rem] text-[var(--ink-muted)]">{statusText}</span>
         )}
       </div>
 
@@ -120,9 +126,9 @@ export function MissingFieldPrompt({
             setAnswer(e.target.value);
           }}
           placeholder={copy.askFields[field]}
-          className="w-full rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-[1rem] text-[var(--ink)]"
+          className="min-h-[48px] w-full rounded-[12px] border border-[var(--line-strong)] bg-[var(--paper)] px-3.5 py-2.5 text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--teal)] focus:bg-[var(--surface)] focus:outline-none"
         />
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <Button type="submit" variant="primary" disabled={!answer.trim()}>
             {copy.submitAnswer}
           </Button>

@@ -6,8 +6,9 @@ export interface CopyBundle {
   aiGreetPrefix: string;
   aiGreetSuffix: string;
   aiSubtitle: string;
-  personaLabel: string;
-  modelLabel: string;
+  statusReady: string;
+  statusOffline: string;
+  sakhiAsksPrefix: string;
   greetingMorning: string;
   greetingAfternoon: string;
   greetingEvening: string;
@@ -26,6 +27,7 @@ export interface CopyBundle {
   copied: string;
   copyFailed: string;
   share: string;
+  sendWhatsapp: string;
   overdue: string;
   thisWeek: string;
   later: string;
@@ -43,7 +45,6 @@ export interface CopyBundle {
   loggedSessionSub: string;
   upcomingSub: string;
   zeroRetypingSub: string;
-  progressLabel: string;
   sessionQueueTitle: string;
   copyWhatsappShort: string;
   install: string;
@@ -59,8 +60,6 @@ export interface CopyBundle {
   llmFallbackNotice: string;
   answerNotUnderstood: string;
   parseFailed: string;
-  basicModeChip: string;
-  aiModeChip: string;
   emptyToday: string;
   loadDemoToday: string;
   goToSpeak: string;
@@ -69,12 +68,11 @@ export interface CopyBundle {
   askTemplate: string;
   skipField: string;
   submitAnswer: string;
+  replyByVoice: string;
   transcriptPlaceholder: string;
   submitText: string;
   demoSamplesLabel: string;
   demoLabels: readonly [string, string, string, string];
-  outputsPreviewTitle: string;
-  outputsPreviewItems: readonly { title: string; detail: string }[];
   speechInputLabel: string;
   speechLangToggle: string;
   speakingHi: string;
@@ -91,6 +89,15 @@ export interface CopyBundle {
   kgUnit: string;
   daysUnit: string;
   monthsUnit: string;
+  outputCardsHeading: string;
+  outputCards: {
+    appEntryTitle: string;
+    appEntrySubtitle: string;
+    registerTitle: string;
+    registerSubtitle: string;
+    whatsappTitle: string;
+    whatsappSubtitle: string;
+  };
   tabs: {
     appEntry: string;
     register: string;
@@ -105,6 +112,7 @@ export interface CopyBundle {
     dob: string;
     weight: string;
     delivery_type: string;
+    status: string;
     notes: string;
   };
   askFields: Record<MissingFieldKey, string>;
@@ -150,8 +158,9 @@ const hi: CopyBundle = {
   aiGreetPrefix: 'नमस्ते, मैं',
   aiGreetSuffix: 'हूँ',
   aiSubtitle: 'आपकी विज़िट लिखने की साथी — एक बार बोलिए, रिकॉर्ड तैयार।',
-  personaLabel: 'AI साथी',
-  modelLabel: 'मॉडल / इंजन',
+  statusReady: 'तैयार',
+  statusOffline: 'ऑफ़लाइन',
+  sakhiAsksPrefix: 'सखी पूछ रही है:',
   greetingMorning: 'सुप्रभात, आशा साथी',
   greetingAfternoon: 'नमस्ते, आशा साथी',
   greetingEvening: 'शुभ संध्या, आशा साथी',
@@ -159,17 +168,18 @@ const hi: CopyBundle = {
   tapToSpeak: 'बोलने के लिए दबाइए',
   listening: 'सुन रहे हैं…',
   stopListening: 'रोकें',
-  understanding: 'समझ रहे हैं…',
+  understanding: 'विवरण तैयार हो रहा है...',
   heard: 'हमने यह सुना:',
   looksRight: 'ठीक है',
   speakAgain: 'फिर से बोलिए',
-  typeInstead: 'लिखकर बताइए',
-  tryDemo: 'डेमो आज़माइए',
+  typeInstead: 'लिखकर दर्ज करें',
+  tryDemo: 'डेमो सुनें',
   pleaseCheck: 'कृपया जाँच लीजिए',
   copy: 'कॉपी करें',
   copied: 'कॉपी हो गया',
   copyFailed: 'सीधे कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें।',
   share: 'शेयर करें',
+  sendWhatsapp: 'WhatsApp पर भेजें',
   overdue: 'देर हो चुकी',
   thisWeek: 'इस हफ़्ते',
   later: 'आगे',
@@ -187,7 +197,6 @@ const hi: CopyBundle = {
   loggedSessionSub: 'सत्र में दर्ज',
   upcomingSub: 'इस हफ़्ते व आगे',
   zeroRetypingSub: 'दोबारा लिखना नहीं',
-  progressLabel: 'समय स्थिति',
   sessionQueueTitle: 'इस सत्र के रिकॉर्ड',
   copyWhatsappShort: 'व्हाट्सएप कॉपी',
   install: 'फ़ोन में जोड़ें',
@@ -195,16 +204,14 @@ const hi: CopyBundle = {
   iosInstallHint: 'शेयर बटन दबाएँ, फिर होम स्क्रीन पर जोड़ें।',
   noDataSaved: 'कोई जानकारी सेव नहीं होती। ऐप बंद करने पर सब मिट जाता है।',
   noMedicalAdvice: 'यह ऐप इलाज या दवा की सलाह नहीं देता।',
-  offline: 'स्पीच सेवा से संपर्क नहीं हो सका। कृपया नीचे लिखकर या Wispr Flow डिक्टेशन से विज़िट दर्ज करें:',
-  micDenied: 'माइक की अनुमति नहीं मिली। लिखकर बताइए।',
-  micUnsupported: 'इस ब्राउज़र में माइक उपलब्ध नहीं है। लिखकर बताइए या डेमो चलाइए।',
-  noSpeechHeard: 'आवाज़ सुनाई नहीं दी। फिर बोलिए या लिखकर बताइए।',
+  offline: 'इंटरनेट या स्पीच सेवा उपलब्ध नहीं। नीचे लिखकर या डिक्टेशन से विज़िट दर्ज करें:',
+  micDenied: 'माइक की अनुमति नहीं मिली। लिखकर दर्ज करें।',
+  micUnsupported: 'इस ब्राउज़र में माइक उपलब्ध नहीं है। लिखकर दर्ज करें या डेमो आज़माएँ।',
+  noSpeechHeard: 'आवाज़ सुनाई नहीं दी। फिर बोलिए या लिखकर दर्ज करें।',
   noHindiVoice: 'इस फ़ोन में हिंदी आवाज़ नहीं है। स्क्रीन पर पढ़ लीजिए।',
-  llmFallbackNotice: 'AI सेवा उपलब्ध नहीं थी। ऑफ़लाइन नियमों से रिकॉर्ड बनाया गया।',
+  llmFallbackNotice: 'इंटरनेट सेवा सीमित थी। ऑफ़लाइन नियमों से रिकॉर्ड बनाया गया।',
   answerNotUnderstood: 'यह मान स्पष्ट नहीं था। कृपया फिर से बोलें या टाइप करें।',
   parseFailed: 'पूरा विवरण नहीं मिला। नीचे से सुधारें या फिर बोलें।',
-  basicModeChip: 'AI बिना कुंजी बंद है। बेसिक मोड चालू।',
-  aiModeChip: 'AI मोड चालू',
   emptyToday: 'अभी कोई विज़िट नहीं। बोलकर शुरू कीजिए।',
   loadDemoToday: 'डेमो सूची दिखाएँ',
   goToSpeak: 'बोलकर जोड़ें',
@@ -213,16 +220,11 @@ const hi: CopyBundle = {
   askTemplate: '{field} बताइए',
   skipField: 'छोड़ें',
   submitAnswer: 'जवाब जोड़ें',
+  replyByVoice: 'माइक से बोलें',
   transcriptPlaceholder: 'यहाँ बोलें या टाइप करें: जैसे आज सुनीता देवी के घर गई थी…',
   submitText: 'रिकॉर्ड बनाएँ',
   demoSamplesLabel: 'एक टैप में उदाहरण आज़माएँ',
-  demoLabels: ['डेमो 1: नवजात (हिंदी)', 'डेमो 2: 5 माह बच्ची', 'डेमो 3: वज़न पूछें', 'डेमो 4: वज़न जाँच'],
-  outputsPreviewTitle: 'एक अपडेट से तीन तैयार आउटपुट',
-  outputsPreviewItems: [
-    { title: 'ऐप एंट्री शीट', detail: 'सरकारी ऐप में भरने के लिए साफ़ पंक्तियाँ' },
-    { title: 'रजिस्टर लाइन', detail: 'कॉपी में उतारने के लिए एक सीधी पंक्ति' },
-    { title: 'व्हाट्सएप संदेश', detail: 'सुपरवाइज़र को तुरंत भेजने के लिए तैयार' },
-  ],
+  demoLabels: ['नवजात विज़िट', '5 माह शिशु', 'वज़न पूछें', 'वज़न जाँच'],
   speechInputLabel: 'विज़िट का विवरण लिखें',
   speechLangToggle: 'बोलने की भाषा',
   speakingHi: 'हिंदी (भारत)',
@@ -239,6 +241,15 @@ const hi: CopyBundle = {
   kgUnit: 'किलो',
   daysUnit: 'दिन',
   monthsUnit: 'महीने',
+  outputCardsHeading: 'तैयार रिकॉर्ड',
+  outputCards: {
+    appEntryTitle: '1. ऐप एंट्री',
+    appEntrySubtitle: 'POSHAN / सरकारी पोर्टल के लिए',
+    registerTitle: '2. रजिस्टर लाइन',
+    registerSubtitle: 'रजिस्टर कॉपी में उतारने के लिए',
+    whatsappTitle: '3. व्हाट्सएप संदेश',
+    whatsappSubtitle: 'सुपरवाइज़र को तुरंत भेजने के लिए',
+  },
   tabs: {
     appEntry: 'ऐप एंट्री',
     register: 'रजिस्टर लाइन',
@@ -247,12 +258,13 @@ const hi: CopyBundle = {
   fields: {
     visit_date: 'विज़िट की तारीख़',
     household_name: 'परिवार',
-    person_name: 'व्यक्ति',
+    person_name: 'नाम / व्यक्ति',
     person_type: 'श्रेणी',
     age: 'उम्र',
     dob: 'जन्म तारीख़',
     weight: 'वज़न',
     delivery_type: 'प्रसव',
+    status: 'स्थिति / विवरण',
     notes: 'नोट',
   },
   askFields: {
@@ -282,15 +294,15 @@ const hi: CopyBundle = {
   howItWorksTitle: 'यह कैसे काम करता है',
   howItWorksSteps: [
     'माइक दबाकर घर की विज़िट एक बार में बोलें।',
-    'छूटी जानकारी होने पर आशा बोलकर पूछेगी।',
+    'छूटी जानकारी होने पर सखी बोलकर पूछेगी।',
     'सुने हुए विवरण को पढ़कर या सुनकर जाँचें।',
     'ऐप एंट्री, रजिस्टर लाइन और व्हाट्सएप संदेश तुरंत कॉपी करें।',
   ],
-  aboutTitle: 'सुनो आशा के बारे में',
+  aboutTitle: 'जानकारी व मार्गदर्शन',
   aboutSections: {
-    personaTitle: 'सखी AI साथी और मॉडल',
+    personaTitle: 'सखी — आपका रिकॉर्ड साथी',
     personaBody:
-      'सखी (Sakhi) ASHA कार्यकर्ताओं के लिए एक सहायक है। यह केवल आपके बोले हुए विज़िट विवरण को व्यवस्थित करती है और सरकारी NHM/MoHFW तिथियाँ दिखाती है।',
+      'सखी ASHA कार्यकर्ताओं और आंगनवाड़ी स्टाफ़ के लिए एक रिकॉर्ड सहायता टूल है। यह केवल आपके बोले हुए विज़िट विवरण को व्यवस्थित करती है और सरकारी NHM/MoHFW तिथियाँ दिखाती है।',
     howItWorksTitle: 'यह कैसे काम करता है',
     privacyTitle: 'गोपनीयता और सुरक्षा',
     sourcesTitle: 'शेड्यूल के स्रोत',
@@ -298,14 +310,14 @@ const hi: CopyBundle = {
       'नवजात विज़िट (HBNC), बाल विज़िट (HBYC) और टीकाकरण तिथियाँ MoHFW और NHM दिशानिर्देशों पर आधारित हैं।',
     limitsTitle: 'ज्ञात सीमाएँ',
     limitsItems: [
-      'बोलियों पर आवाज़ पहचान कमज़ोर हो सकती है, इसलिए पुष्टि ज़रूरी है।',
-      'ब्राउज़र की डिफ़ॉल्ट आवाज़ पहचान के लिए इंटरनेट ज़रूरी है; ऑफ़लाइन में टाइपिंग और नियम काम करते हैं।',
+      'क्षेत्रीय बोलियों पर आवाज़ पहचान कमज़ोर हो सकती है, इसलिए पुष्टि ज़रूरी है।',
+      'सीधे आवाज़ पहचान के लिए इंटरनेट ज़रूरी है; ऑफ़लाइन में टाइपिंग और नियम काम करते हैं।',
       'इस संस्करण में सत्र के बाद कोई डेटा सेव नहीं होता।',
-      'सरकारी पोर्टल में डेटा ऐप से सीधे सबमिट नहीं होता, पर टेक्स्ट कॉपी कर सकते हैं।',
+      'सरकारी पोर्टल में डेटा ऐप से सीधे सबमिट नहीं होता, पर टेक्स्ट एक टैप में कॉपी कर सकते हैं।',
     ],
     versionLabel: 'संस्करण',
-    creditsLabel: 'निर्माता संदर्भ',
-    creditsValue: 'India Runs on Voice (Scaler x Wispr Flow) — Healthcare Track',
+    creditsLabel: 'ट्रैक',
+    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare',
   },
   skipToContent: 'मुख्य सामग्री पर जाएँ',
   headerNavLabel: 'मुख्य नेविगेशन',
@@ -319,11 +331,12 @@ const hi: CopyBundle = {
 const en: CopyBundle = {
   appName: 'SunoASHA',
   aiName: 'Sakhi',
-  aiGreetPrefix: "Hey, I'm",
+  aiGreetPrefix: "Namaste, I'm",
   aiGreetSuffix: '',
   aiSubtitle: 'Your home-visit recordkeeping companion — speak once, records ready.',
-  personaLabel: 'AI Companion',
-  modelLabel: 'Model / Engine',
+  statusReady: 'Ready',
+  statusOffline: 'Offline',
+  sakhiAsksPrefix: 'Sakhi asks:',
   greetingMorning: 'Good morning, ASHA',
   greetingAfternoon: 'Good afternoon, ASHA',
   greetingEvening: 'Good evening, ASHA',
@@ -331,17 +344,18 @@ const en: CopyBundle = {
   tapToSpeak: 'Tap to speak',
   listening: 'Listening…',
   stopListening: 'Stop',
-  understanding: 'Understanding…',
+  understanding: 'Preparing record details...',
   heard: 'Here is what we heard:',
   looksRight: 'Looks right',
   speakAgain: 'Speak again',
   typeInstead: 'Type instead',
-  tryDemo: 'Try demo',
+  tryDemo: 'Play sample',
   pleaseCheck: 'Please double-check',
   copy: 'Copy',
   copied: 'Copied',
   copyFailed: 'Copy was blocked. Select the text and copy manually.',
   share: 'Share',
+  sendWhatsapp: 'Send on WhatsApp',
   overdue: 'Overdue',
   thisWeek: 'This week',
   later: 'Later',
@@ -350,7 +364,7 @@ const en: CopyBundle = {
   allFilter: 'All',
   navSpeak: 'Speak',
   navToday: 'Today',
-  navAbout: 'About',
+  navAbout: 'Guide',
   todayTitle: 'Today',
   visitsDone: 'Visits today',
   avgTime: 'Average time',
@@ -359,7 +373,6 @@ const en: CopyBundle = {
   loggedSessionSub: 'Confirmed this session',
   upcomingSub: 'This week and later',
   zeroRetypingSub: 'Zero re-typing',
-  progressLabel: 'Schedule window',
   sessionQueueTitle: 'Session visit queue',
   copyWhatsappShort: 'Copy WhatsApp',
   install: 'Add to phone',
@@ -367,16 +380,14 @@ const en: CopyBundle = {
   iosInstallHint: 'Share, then Add to Home Screen.',
   noDataSaved: 'No data is saved. Closing the app clears everything.',
   noMedicalAdvice: 'This app gives no medical advice.',
-  offline: 'Speech service could not be reached. Please type below or dictate using Wispr Flow:',
+  offline: 'Speech service unavailable. Type below or use dictation to record:',
   micDenied: 'Microphone is blocked. Type instead.',
-  micUnsupported: 'Microphone is unavailable in this browser. Type instead or try demo.',
+  micUnsupported: 'Microphone is unavailable in this browser. Type instead or try a sample.',
   noSpeechHeard: 'No speech heard. Speak again or type instead.',
   noHindiVoice: 'This phone has no Hindi voice. Read it on screen.',
-  llmFallbackNotice: 'AI parser unavailable. Parsed with offline rules.',
+  llmFallbackNotice: 'Online parser unavailable. Built record with offline rules.',
   answerNotUnderstood: 'Could not read that value clearly. Speak again or type it.',
   parseFailed: 'Some details were not clear. Edit below or speak again.',
-  basicModeChip: 'AI enhancement off: key not set. Basic mode.',
-  aiModeChip: 'AI enhancement active',
   emptyToday: 'No visits yet. Speak to start.',
   loadDemoToday: 'Load demo schedule',
   goToSpeak: 'Add by voice',
@@ -385,26 +396,16 @@ const en: CopyBundle = {
   askTemplate: 'Tell us {field}',
   skipField: 'Skip',
   submitAnswer: 'Add answer',
+  replyByVoice: 'Reply by voice',
   transcriptPlaceholder: 'Speak or type here: e.g. Aaj Sunita Devi ke ghar gayi thi…',
   submitText: 'Build record',
-  demoSamplesLabel: 'Try a sample visit in one tap',
-  demoLabels: [
-    'Demo 1: Newborn (HI)',
-    'Demo 2: Child 5m',
-    'Demo 3: Ask weight',
-    'Demo 4: Weight flag',
-  ],
-  outputsPreviewTitle: 'Three ready records from one voice update',
-  outputsPreviewItems: [
-    { title: 'App entry sheet', detail: 'Clean labelled lines ready for official portals' },
-    { title: 'Register line', detail: 'Single-line summary for paper notebooks' },
-    { title: 'WhatsApp update', detail: 'Formatted message to share with your supervisor' },
-  ],
+  demoSamplesLabel: 'Try a sample scenario in one tap',
+  demoLabels: ['Newborn visit', '5-month child', 'Ask weight', 'Weight check'],
   speechInputLabel: 'Write the visit update',
   speechLangToggle: 'Speech language',
   speakingHi: 'Hindi (India)',
   speakingEn: 'English (India)',
-  readBackLabel: 'Listen to record',
+  readBackLabel: 'Listen to verify',
   nextVisitsHeading: 'Next visits',
   addAnotherVisit: 'Add another visit',
   timeToConfirmLabel: 'Time to confirm',
@@ -416,6 +417,15 @@ const en: CopyBundle = {
   kgUnit: 'kg',
   daysUnit: 'days',
   monthsUnit: 'months',
+  outputCardsHeading: 'Generated records',
+  outputCards: {
+    appEntryTitle: '1. App Entry',
+    appEntrySubtitle: 'For POSHAN / government portal',
+    registerTitle: '2. Register Line',
+    registerSubtitle: 'For physical register notebook',
+    whatsappTitle: '3. WhatsApp Report',
+    whatsappSubtitle: 'Ready for supervisor report',
+  },
   tabs: {
     appEntry: 'App entry',
     register: 'Register',
@@ -424,12 +434,13 @@ const en: CopyBundle = {
   fields: {
     visit_date: 'Visit date',
     household_name: 'Household',
-    person_name: 'Person',
+    person_name: 'Name / Person',
     person_type: 'Category',
     age: 'Age',
     dob: 'Date of birth',
     weight: 'Weight',
     delivery_type: 'Delivery',
+    status: 'Status / Notes',
     notes: 'Notes',
   },
   askFields: {
@@ -459,15 +470,15 @@ const en: CopyBundle = {
   howItWorksTitle: 'How it works',
   howItWorksSteps: [
     'Tap the mic and speak one home-visit update naturally.',
-    'If a required detail is missing, Asha asks by voice.',
-    'Listen or scan the read-back sheet and confirm.',
-    'Copy the app entry, register line, or WhatsApp message in one tap.',
+    'If a required detail is missing, Sakhi asks by voice.',
+    'Listen or scan the review sheet and confirm.',
+    'Copy the app entry, register line, or send the WhatsApp report in one tap.',
   ],
-  aboutTitle: 'About SunoASHA',
+  aboutTitle: 'Guide & Privacy',
   aboutSections: {
-    personaTitle: 'Sakhi AI Companion & Engine',
+    personaTitle: 'Sakhi — Your Record Companion',
     personaBody:
-      'Sakhi is a recordkeeping companion built specifically for ASHA health workers. It restates spoken visit details and official NHM/MoHFW schedules without giving medical advice.',
+      'Sakhi is a recordkeeping companion built for ASHA workers and Anganwadi staff. It organizes spoken visit updates and shows official NHM/MoHFW schedules without giving medical advice.',
     howItWorksTitle: 'How it works',
     privacyTitle: 'Privacy and safety',
     sourcesTitle: 'Schedule sources',
@@ -476,13 +487,13 @@ const en: CopyBundle = {
     limitsTitle: 'Known limits',
     limitsItems: [
       'Speech recognition can be weaker on regional dialects; confirmation is mandatory.',
-      'Default browser speech recognition needs internet; offline supports typing and rules parsing.',
+      'Voice recognition needs internet; offline supports typing and deterministic rules parsing.',
       'No data is stored between sessions in v1 by design.',
       'The app does not submit directly into government portals; copy and paste outputs.',
     ],
     versionLabel: 'Version',
-    creditsLabel: 'Built for',
-    creditsValue: 'India Runs on Voice (Scaler x Wispr Flow) — Healthcare Track',
+    creditsLabel: 'Track',
+    creditsValue: 'India Runs on Voice (Scaler × Wispr Flow) — Healthcare',
   },
   skipToContent: 'Skip to main content',
   headerNavLabel: 'Primary navigation',

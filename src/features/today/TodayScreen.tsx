@@ -1,13 +1,4 @@
-import {
-  AlertTriangle,
-  CalendarClock,
-  Check,
-  Clock,
-  Mic,
-  Sun,
-  Sunrise,
-  Sunset,
-} from 'lucide-react';
+import { CalendarClock, Mic, Sun, Sunrise, Sunset } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { groupFollowUps } from '../../domain/asha/followups';
 import { MS_PER_SECOND } from '../../lib/constants';
@@ -16,6 +7,7 @@ import { t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import { FollowUpList } from './FollowUpList';
 import { SessionQueueCard } from './SessionQueueCard';
+import { TodayMetricsGrid } from './TodayMetricsGrid';
 
 export function TodayScreen() {
   const { state, dispatch } = useAppState();
@@ -55,90 +47,51 @@ export function TodayScreen() {
     <section className="mx-auto max-w-[760px] space-y-6">
       <div className="space-y-1">
         <p className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[var(--teal)]">
-          <GreetingIcon aria-hidden="true" className="h-4 w-4" />
+          <GreetingIcon aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
           <span>{greetingText}</span>
         </p>
-        <h1 className="text-[1.75rem] font-bold sm:text-[2rem]">{copy.todayTitle}</h1>
+        <h1 className="text-[1.625rem] font-bold text-[var(--ink)] sm:text-[1.875rem]">
+          {copy.todayTitle}
+        </h1>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-              <AlertTriangle aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span>{copy.overdue}</span>
-          </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
-            {String(groups.overdue.length).padStart(2, '0')}
-          </p>
-          <p className="text-[0.8125rem] text-slate-500">{copy.needsAttentionSub}</p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <Check aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span>{copy.visitsDone}</span>
-          </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
-            {String(state.records.length).padStart(2, '0')}
-          </p>
-          <p className="text-[0.8125rem] text-slate-500">{copy.loggedSessionSub}</p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-purple-50 text-purple-600">
-              <CalendarClock aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span>{copy.pendingQueueLabel}</span>
-          </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
-            {String(upcomingCount).padStart(2, '0')}
-          </p>
-          <p className="text-[0.8125rem] text-slate-500">{copy.upcomingSub}</p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 text-[0.875rem] font-medium text-slate-500">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600">
-              <Clock aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span>{copy.avgTime}</span>
-          </div>
-          <p className="tabular-nums mt-2 text-[1.875rem] font-bold text-slate-900">
-            {avgSeconds !== null ? `${avgSeconds} ${copy.secondsShort}` : '—'}
-          </p>
-          <p className="text-[0.8125rem] text-slate-500">{copy.zeroRetypingSub}</p>
-        </div>
-      </div>
+      <TodayMetricsGrid
+        lang={state.lang}
+        overdueCount={groups.overdue.length}
+        visitsCount={state.records.length}
+        upcomingCount={upcomingCount}
+        avgSeconds={avgSeconds}
+      />
 
       <SessionQueueCard records={state.records} followUps={state.followUps} todayIso={todayIso} />
 
       {!hasAnyData ? (
-        <div className="space-y-4 rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
-          <CalendarClock aria-hidden="true" className="mx-auto h-10 w-10 text-[var(--teal)]" />
-          <p className="mx-auto text-[1.125rem] font-semibold">{copy.emptyToday}</p>
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="civic-card space-y-4 p-6 text-center">
+          <CalendarClock
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="mx-auto h-9 w-9 text-[var(--teal)]"
+          />
+          <p className="mx-auto text-[1.0625rem] font-semibold text-[var(--ink)]">
+            {copy.emptyToday}
+          </p>
+          <div className="flex flex-col justify-center gap-2.5 sm:flex-row">
             <Button
               variant="primary"
-              className="rounded-full"
-              icon={<Mic aria-hidden="true" className="h-4 w-4" />}
+              icon={<Mic aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />}
               onClick={() => {
                 dispatch({ type: 'SET_TAB', tab: 'speak' });
               }}
             >
               {copy.goToSpeak}
             </Button>
-            <Button variant="secondary" className="rounded-full" onClick={handleLoadDemo}>
+            <Button variant="secondary" onClick={handleLoadDemo}>
               {copy.loadDemoToday}
             </Button>
           </div>
         </div>
       ) : pendingCount === 0 && doneItems.length === 0 ? (
-        <div className="rounded-[var(--radius-sheet)] border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-xs">
+        <div className="civic-card p-6 text-center">
           <p className="font-semibold text-[var(--ok)]">{copy.allCaughtUp}</p>
         </div>
       ) : (

@@ -34,13 +34,13 @@ export function RecordSheet({ record, onChange, onConfirm, onSpeakAgain }: Recor
   return (
     <section
       aria-labelledby="review-heading"
-      className="sheet-enter w-full rounded-2xl border border-slate-200/80 bg-white p-5 text-start shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+      className="sheet-enter civic-card w-full p-5 text-start"
     >
-      <div className="flex items-center justify-between gap-3 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
         <h2 id="review-heading" className="text-[1.25rem] font-bold text-[var(--ink)]">
           {copy.heard}
         </h2>
-        <SpeakerButton text={readBackSpeech} />
+        <SpeakerButton text={readBackSpeech} label={copy.readBackLabel} />
       </div>
 
       <RecordFieldsList record={record} flags={flags} todayIso={todayIso} onChange={onChange} />
@@ -48,22 +48,26 @@ export function RecordSheet({ record, onChange, onConfirm, onSpeakAgain }: Recor
       {flags.length > 0 && (
         <div
           role="status"
-          className="mt-4 space-y-1 rounded-[var(--radius-input)] border border-[var(--alert)] bg-[var(--alert-bg)] px-4 py-3 text-[0.9375rem] font-semibold text-[var(--alert)]"
+          className="mt-4 space-y-1.5 rounded-[12px] border border-[var(--alert)] bg-[var(--alert-bg)] px-4 py-3 text-[0.9375rem] font-semibold text-[var(--alert)]"
         >
           {flags.map((flag) => (
             <p key={flag} className="flex items-start gap-2">
-              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+              <AlertTriangle
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className="mt-0.5 h-4 w-4 shrink-0"
+              />
               <span>{copy.flagMessages[flag]}</span>
             </p>
           ))}
         </div>
       )}
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
         <Button
           variant="confirm"
           className="flex-1"
-          icon={<Check aria-hidden="true" className="h-5 w-5" />}
+          icon={<Check aria-hidden="true" strokeWidth={1.75} className="h-5 w-5" />}
           onClick={() => {
             onConfirm({
               ...record,

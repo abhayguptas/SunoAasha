@@ -28,7 +28,7 @@ export function RecordFieldsList({ record, flags, todayIso, onChange }: RecordFi
   const [notesDraft, setNotesDraft] = useState(record.notes ?? '');
 
   const inputClass =
-    'w-full rounded-[var(--radius-input)] border border-[var(--line)] bg-[var(--paper)] px-3.5 py-2.5 text-[1rem] text-[var(--ink)]';
+    'min-h-[48px] w-full rounded-[12px] border border-[var(--line-strong)] bg-[var(--paper)] px-3.5 py-2.5 text-[1rem] text-[var(--ink)] focus:border-[var(--teal)] focus:bg-[var(--surface)] focus:outline-none';
 
   return (
     <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
