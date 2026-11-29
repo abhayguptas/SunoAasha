@@ -3,10 +3,19 @@ export const DEFAULT_LANG = 'hi' as const;
 
 export const MAX_TRANSCRIPT_CHARS = 1200;
 export const EXTRACT_TIMEOUT_MS = 8000;
+export const TRANSCRIBE_TIMEOUT_MS = 20000;
 export const HEALTH_TIMEOUT_MS = 2500;
 export const SPEECH_SILENCE_MS = 2200;
 export const SPEECH_MAX_DURATION_MS = 60000;
+export const SPEECH_CHUNK_TIMESLICE_MS = 250;
+export const AUDIO_MIN_BYTES = 800;
+export const SILENCE_THRESHOLD_RMS = 0.014;
+export const INITIAL_NO_SPEECH_MS = 8500;
+export const SILENCE_POLL_INTERVAL_MS = 120;
 export const TOAST_DURATION_MS = 2800;
+export const LLM_TEMPERATURE = 0;
+
+export const UPSTREAM_USER_AGENT = 'Mozilla/5.0 (compatible; SunoASHA/1.0)';
 
 export const RATE_LIMIT_WINDOW_MS = 60000;
 export const RATE_LIMIT_MAX_REQUESTS = 30;

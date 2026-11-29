@@ -3,12 +3,15 @@ import {
   buildExtractUserPrompt,
   EXTRACTION_SYSTEM_PROMPT,
   GEMINI_RESPONSE_SCHEMA,
+  GROQ_EXTRACTION_SYSTEM_PROMPT,
 } from '../src/features/extract/prompt.js';
 import { ExtractedRecordSchema, ExtractRequestSchema } from '../src/features/extract/schema.js';
 import {
   EXTRACT_TIMEOUT_MS,
+  LLM_TEMPERATURE,
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_WINDOW_MS,
+  UPSTREAM_USER_AGENT,
 } from '../src/lib/constants.js';
 import type { ServerEnv } from '../src/lib/env.js';
 
@@ -49,37 +52,6 @@ function isOriginAllowed(req: Request, allowedOrigin: string): boolean {
     return false;
   }
 }
-
-const GROQ_SYSTEM_PROMPT = `${EXTRACTION_SYSTEM_PROMPT}
-
-You act as an intelligent conversational AI middle layer that understands natural Hindi, Hinglish, and English speech (including intent, filler phrases, and ASR spelling quirks) rather than copying raw sentences verbatim:
-1. STRIP CARRIER PHRASES & EXTRACT CLEAN ENTITIES ONLY:
-   - If the speaker says "परिवार का नाम है गुप्ता फैमिली" or "parivar ka naam gupta family hai" or "सुनीता देवी के घर गए", extract household_name ONLY as "गुप्ता फैमिली" or "सुनीता देवी" (never include "परिवार का नाम है", "नाम है", "के घर गए", "family name is", "ji haan").
-   - Gently normalize obvious speech-to-text spelling glitches on common words (e.g., "गुपता फेमली" -> "गुप्ता फैमिली", "बचा" -> "बच्चा", "वजन" -> "वज़न"), while preserving real family names faithfully.
-   - Put the mother's/family's name (e.g. "मीरा यादव की बच्ची", "Gupta family", "Anita Sharma") in household_name. Put person_name ONLY when the child/patient's distinct individual name is also given.
-2. NOTES POLICY (CLINICAL / VISIT OBSERVATIONS ONLY):
-   - Put ONLY health observations, symptoms, care given, or feeding/status info in notes (e.g., "दूध पी रहा है, माँ ठीक हैं", "खांसी बुख़ार नहीं है", "आयरन की गोली दी").
-   - NEVER put dates, carrier phrases, greetings, or conversational meta-text like "आज दस तारीख है", "परिवार का नाम है गुप्ता फैमिली", "हाँ जी मैंने विज़िट की" into notes! If only structural fields or filler were spoken, set notes to null.
-3. DATES, AGES, WEIGHTS & CLASSIFICATIONS:
-   - Do NOT assume visit_date unless a day/date is mentioned (or targetField is visit_date with a clear day/date). If "10 तारीख" without month/year, resolve against TODAY's month/year; "आज" = TODAY; "कल" = yesterday.
-   - Classify visit_type accurately using exact enum: newborn (age <= 42 days) -> "HBNC"; older child (age > 42 days or months) -> "HBYC"; pregnant woman -> "ANC"; vaccination/टीका -> "immunisation"; otherwise "other" or null.
-   - Set dob_or_delivery_date ONLY if an explicit birth/delivery calendar date is spoken; otherwise null (fill age_days or age_months cleanly instead — e.g. "52 साल" -> age_months: 624, "10 weeks" -> age_days: 70).
-   - NEVER divide or scale implausible numbers: if speaker says "250 kilo" or "70 kg", keep weight_kg: 250 or 70 verbatim.
-
-You MUST return a JSON object with EXACTLY these keys (use null if unknown):
-- visit_date: string (YYYY-MM-DD) or null
-- household_name: string or null
-- person_type: "newborn" | "child" | "pregnant_woman" | "other" | null
-- person_name: string or null
-- dob_or_delivery_date: string (YYYY-MM-DD) or null
-- age_days: number or null
-- age_months: number or null
-- weight_kg: number or null
-- delivery_type: "institutional" | "home" | null
-- visit_type: "HBNC" | "HBYC" | "ANC" | "immunisation" | "other" | null
-- notes: string or null
-- missing_fields: string[] (names of missing critical fields, e.g. ["household_name", "weight_kg"])
-`;
 
 function cleanNonEmptyString(val: unknown): string | null {
   if (typeof val !== 'string') return null;
@@ -167,27 +139,26 @@ async function extractWithGroq(
   targetField: string | undefined,
   env: ServerEnv,
 ): Promise<unknown> {
-  const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-  const basePrompt = buildExtractUserPrompt(transcript, today, lang);
-  const userContent = targetField
-    ? `${basePrompt}\nASKED_FIELD=${targetField}\n(The worker is answering specifically for '${targetField}'. Strip conversational framing phrases and extract ONLY the clean value for '${targetField}' plus any extra volunteered facts; do not invent visit_date unless spoken.)`
-    : basePrompt;
+  const baseUrl = env.GROQ_API_BASE_URL.replace(/\/+$/, '');
+  const endpoint = `${baseUrl}/chat/completions`;
+  const systemPrompt = env.GROQ_EXTRACT_SYSTEM_PROMPT || GROQ_EXTRACTION_SYSTEM_PROMPT;
+  const userContent = buildExtractUserPrompt(transcript, today, lang, targetField);
 
   const apiRes = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${env.GROQ_API_KEY}`,
-      'User-Agent': 'Mozilla/5.0 (compatible; SunoASHA/1.0)',
+      'User-Agent': UPSTREAM_USER_AGENT,
     },
     body: JSON.stringify({
       model: env.GROQ_EXTRACT_MODEL,
       messages: [
-        { role: 'system', content: GROQ_SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent },
       ],
       response_format: { type: 'json_object' },
-      temperature: 0,
+      temperature: LLM_TEMPERATURE,
     }),
     signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
   });
@@ -210,9 +181,11 @@ async function extractWithGemini(
   transcript: string,
   today: string,
   lang: 'hi' | 'en',
+  targetField: string | undefined,
   env: ServerEnv,
 ): Promise<unknown> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent`;
+  const baseUrl = env.GEMINI_API_BASE_URL.replace(/\/+$/, '');
+  const endpoint = `${baseUrl}/models/${encodeURIComponent(env.GEMINI_MODEL)}:generateContent`;
   const apiRes = await fetch(endpoint, {
     method: 'POST',
     headers: {
@@ -222,12 +195,15 @@ async function extractWithGemini(
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: EXTRACTION_SYSTEM_PROMPT }] },
       contents: [
-        { role: 'user', parts: [{ text: buildExtractUserPrompt(transcript, today, lang) }] },
+        {
+          role: 'user',
+          parts: [{ text: buildExtractUserPrompt(transcript, today, lang, targetField) }],
+        },
       ],
       generationConfig: {
         responseMimeType: 'application/json',
         responseSchema: GEMINI_RESPONSE_SCHEMA,
-        temperature: 0,
+        temperature: LLM_TEMPERATURE,
       },
     }),
     signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
@@ -280,7 +256,7 @@ export async function handleExtractRequest(
   try {
     const rawParsed = env.GROQ_API_KEY
       ? await extractWithGroq(transcript, today, lang, targetField, env)
-      : await extractWithGemini(transcript, today, lang, env);
+      : await extractWithGemini(transcript, today, lang, targetField, env);
 
     const normalized = normalizeRawExtraction(rawParsed);
     const validated = ExtractedRecordSchema.safeParse(normalized);

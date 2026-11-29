@@ -1,8 +1,9 @@
-import { SPEECH_SILENCE_MS } from '../../lib/constants';
-
-const SPEECH_THRESHOLD_RMS = 0.014;
-const INITIAL_NO_SPEECH_MS = 8500;
-const POLL_INTERVAL_MS = 120;
+import {
+  INITIAL_NO_SPEECH_MS,
+  SILENCE_POLL_INTERVAL_MS,
+  SILENCE_THRESHOLD_RMS,
+  SPEECH_SILENCE_MS,
+} from '../../lib/constants';
 
 /**
  * Monitors microphone RMS energy to stop recording cleanly after ~2.2s of
@@ -39,7 +40,7 @@ export function attachSilenceDetector(stream: MediaStream, onSilence: () => void
       const rms = Math.sqrt(sumSquares / buffer.length);
       const now = Date.now();
 
-      if (rms >= SPEECH_THRESHOLD_RMS) {
+      if (rms >= SILENCE_THRESHOLD_RMS) {
         hasSpoken = true;
         lastSpeechAt = now;
         return;
@@ -52,7 +53,7 @@ export function attachSilenceDetector(stream: MediaStream, onSilence: () => void
         cleanup();
         onSilence();
       }
-    }, POLL_INTERVAL_MS);
+    }, SILENCE_POLL_INTERVAL_MS);
   } catch {
     return () => {};
   }

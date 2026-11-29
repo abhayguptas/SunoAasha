@@ -1,4 +1,10 @@
-import { MS_PER_SECOND, SPEECH_MAX_DURATION_MS, SPEECH_SILENCE_MS } from '../../lib/constants';
+import {
+  AUDIO_MIN_BYTES,
+  MS_PER_SECOND,
+  SPEECH_CHUNK_TIMESLICE_MS,
+  SPEECH_MAX_DURATION_MS,
+  SPEECH_SILENCE_MS,
+} from '../../lib/constants';
 import { attachSilenceDetector } from './silenceDetector';
 
 export type SpeechLang = 'hi-IN' | 'en-IN';
@@ -108,7 +114,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
           void this.handleRecordingStop();
         };
 
-        recorder.start(250);
+        recorder.start(SPEECH_CHUNK_TIMESLICE_MS);
         this.cleanupSilence = attachSilenceDetector(stream, () => {
           this.stop();
         });
@@ -174,7 +180,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
 
     const mimeType = this.mediaRecorder?.mimeType || 'audio/webm';
     const audioBlob = new Blob(this.audioChunks, { type: mimeType });
-    if (audioBlob.size < 800) {
+    if (audioBlob.size < AUDIO_MIN_BYTES) {
       callbacks.onError('no_speech');
       callbacks.onEnd();
       return;
