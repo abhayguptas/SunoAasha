@@ -28,6 +28,10 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
+function isLoopbackHost(hostname: string): boolean {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+}
+
 function isOriginAllowed(req: Request, allowedOrigin: string): boolean {
   const origin = req.get('origin');
   if (!origin) return true;
@@ -37,13 +41,22 @@ function isOriginAllowed(req: Request, allowedOrigin: string): boolean {
   const host = req.get('host');
   if (!host) return false;
   try {
-    return new URL(origin).host === host;
+    const parsedOrigin = new URL(origin);
+    if (parsedOrigin.host === host) return true;
+    const reqHostname = host.split(':')[0] ?? '';
+    return isLoopbackHost(parsedOrigin.hostname) && isLoopbackHost(reqHostname);
   } catch {
     return false;
   }
 }
 
 const GROQ_SYSTEM_PROMPT = `${EXTRACTION_SYSTEM_PROMPT}
+
+Additional strict rules:
+- When a family, mother, or household is named (e.g. "मीरा यादव की बच्ची", "सुनीता देवी के घर", "visited Anita Sharma"), put that name in household_name. Put the child's/patient's own name in person_name only if separately given.
+- Classify visit_type accurately: newborn (age <= 42 days) -> "HBNC"; older child (age > 42 days or months) -> "HBYC"; pregnant woman -> "ANC"; vaccination/टीका -> "immunisation".
+- Set dob_or_delivery_date ONLY if an explicit calendar date is spoken. If only age is spoken ("3 din ka", "10 weeks", "5 mahine"), set dob_or_delivery_date to null and fill age_days or age_months cleanly (do NOT calculate calendar dates mentally). For years (e.g. "52 साल" / "2 years"), convert to age_months (years * 12).
+- NEVER alter, divide, or normalize implausible measurements: if the speaker says "250 kilo" or "दो सौ पचास किलो", output weight_kg: 250 verbatim.
 
 You MUST return a JSON object with EXACTLY these keys (use null if unknown):
 - visit_date: string (YYYY-MM-DD) or null

@@ -1,10 +1,12 @@
 import { MS_PER_SECOND, SPEECH_MAX_DURATION_MS, SPEECH_SILENCE_MS } from '../../lib/constants';
+import { attachSilenceDetector } from './silenceDetector';
 
 export type SpeechLang = 'hi-IN' | 'en-IN';
 export type SpeechErrorCode = 'mic_denied' | 'no_speech' | 'unsupported' | 'network' | 'aborted';
 
 export interface SpeechCallbacks {
   onInterim: (text: string) => void;
+  onTranscribing?: () => void;
   onFinal: (text: string) => void;
   onError: (code: SpeechErrorCode) => void;
   onEnd: () => void;
@@ -43,6 +45,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
   private lang: SpeechLang = 'hi-IN';
   private callbacks: SpeechCallbacks | null = null;
   private maxTimer: number | null = null;
+  private cleanupSilence: (() => void) | null = null;
 
   isSupported(): boolean {
     if (typeof window === 'undefined') return false;
@@ -96,6 +99,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
 
         recorder.onerror = () => {
           this.active = false;
+          this.cleanupRecordingResources();
           callbacks.onError('network');
           callbacks.onEnd();
         };
@@ -105,11 +109,9 @@ export class ServerWhisperProvider implements SpeechInputProvider {
         };
 
         recorder.start(250);
-        callbacks.onInterim(
-          this.lang.startsWith('hi')
-            ? 'बोलिए, रिकॉर्ड हो रहा है... (रोकने के लिए दोबारा बटन दबाएँ)'
-            : 'Listening... (tap button when finished)',
-        );
+        this.cleanupSilence = attachSilenceDetector(stream, () => {
+          this.stop();
+        });
 
         this.maxTimer = window.setTimeout(() => {
           this.stop();
@@ -117,6 +119,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
       })
       .catch((err: unknown) => {
         this.active = false;
+        this.cleanupRecordingResources();
         const errName =
           typeof err === 'object' && err !== null && 'name' in err ? String(err.name) : '';
         if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
@@ -131,19 +134,26 @@ export class ServerWhisperProvider implements SpeechInputProvider {
   stop(): void {
     if (!this.active) return;
     this.active = false;
-    if (this.maxTimer !== null) {
-      window.clearTimeout(this.maxTimer);
-      this.maxTimer = null;
-    }
+    this.cleanupRecordingResources();
 
     if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
       try {
         this.mediaRecorder.stop();
       } catch {
-        // ignore
+        // ignore stop errors when already inactive
       }
     }
+  }
 
+  private cleanupRecordingResources(): void {
+    if (this.maxTimer !== null) {
+      window.clearTimeout(this.maxTimer);
+      this.maxTimer = null;
+    }
+    if (this.cleanupSilence) {
+      this.cleanupSilence();
+      this.cleanupSilence = null;
+    }
     if (this.mediaStream) {
       this.mediaStream.getTracks().forEach((t) => {
         t.stop();
@@ -170,7 +180,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
       return;
     }
 
-    callbacks.onInterim(this.lang.startsWith('hi') ? 'पहचान हो रही है...' : 'Transcribing...');
+    callbacks.onTranscribing?.();
 
     try {
       const base64 = await blobToBase64(audioBlob);
@@ -198,7 +208,6 @@ export class ServerWhisperProvider implements SpeechInputProvider {
         return;
       }
 
-      callbacks.onInterim(transcript);
       callbacks.onFinal(transcript);
       callbacks.onEnd();
     } catch {
@@ -231,7 +240,6 @@ interface SpeechRecognitionInstance {
   continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
-  processLocally?: boolean;
   onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: ((event: SpeechRecognitionErrorEventLike) => void) | null;
   onend: (() => void) | null;
@@ -408,8 +416,6 @@ export class SmartSpeechProvider implements SpeechInputProvider {
   }
 
   start(lang: SpeechLang, callbacks: SpeechCallbacks): void {
-    // In Arc, Safari, Brave, and modern browsers, ServerWhisperProvider uses standard MediaRecorder
-    // and sends audio to Groq Whisper for 100% reliable cross-browser transcription.
     if (this.serverProvider.isSupported()) {
       this.serverProvider.start(lang, callbacks);
     } else {

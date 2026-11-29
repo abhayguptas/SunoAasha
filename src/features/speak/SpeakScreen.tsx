@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { generateFollowUpsForRecord } from '../../domain/asha/followups';
 import { MAX_TRANSCRIPT_CHARS } from '../../lib/constants';
 import { getTodayIso } from '../../lib/dates';
-import { t } from '../../lib/i18n';
+import { formatAskField, t } from '../../lib/i18n';
 import { useAppState } from '../../state/context';
 import type { FollowUp, MissingFieldKey, SpeakStage, VisitRecord } from '../../types';
 import type { ExtractedRecord } from '../extract/schema';
@@ -107,10 +107,15 @@ export function SpeakScreen() {
     }
   }, [speech.errorCode]);
 
+  useEffect(() => {
+    if (stage === 'listening' && !speech.isListening && !speech.isTranscribing) {
+      setStage('idle');
+    }
+  }, [stage, speech.isListening, speech.isTranscribing]);
+
   const toggleMic = useCallback(() => {
     if (speech.isListening) {
       speech.stop();
-      setStage('idle');
     } else {
       setStage('listening');
       speech.start();
@@ -155,8 +160,55 @@ export function SpeakScreen() {
   };
 
   const currentMissing = missingQueue[0];
-  const orbMode = stage === 'processing' ? 'processing' : speech.isListening ? 'listening' : 'idle';
+  const orbMode =
+    stage === 'processing' || speech.isTranscribing
+      ? 'processing'
+      : speech.isListening
+        ? 'listening'
+        : 'idle';
   const showRightPanel = (stage === 'review' || stage === 'outputs') && activeRecord !== null;
+
+  const handleMissingFieldAnswer = async (
+    baseExtracted: ExtractedRecord,
+    field: MissingFieldKey,
+    answer: string,
+  ) => {
+    const todayIso = getTodayIso();
+    const { applyMissingFieldAnswer, extractRecordFromSpeech, getMissingFieldQueue } =
+      await import('../extract/extractRecord');
+    let updated = applyMissingFieldAnswer(baseExtracted, field, answer, todayIso);
+    let stillMissing = getMissingFieldQueue(updated, skippedFields).includes(field);
+
+    if (stillMissing && state.aiAvailable && !state.isOffline) {
+      const promptLine = `${formatAskField(state.lang, field)}: ${answer}`;
+      const llmOutcome = await extractRecordFromSpeech(promptLine, {
+        todayIso,
+        lang: state.lang,
+        aiAvailable: true,
+        isOffline: false,
+      });
+      const aiExt = llmOutcome.extracted;
+      updated = {
+        ...updated,
+        visit_date: updated.visit_date ?? aiExt.visit_date,
+        household_name: updated.household_name ?? aiExt.household_name,
+        person_name: updated.person_name ?? aiExt.person_name,
+        person_type: updated.person_type ?? aiExt.person_type,
+        dob_or_delivery_date: updated.dob_or_delivery_date ?? aiExt.dob_or_delivery_date,
+        age_days: updated.age_days ?? aiExt.age_days,
+        age_months: updated.age_months ?? aiExt.age_months,
+        weight_kg: updated.weight_kg ?? aiExt.weight_kg,
+      };
+      stillMissing = getMissingFieldQueue(updated, skippedFields).includes(field);
+    }
+
+    if (stillMissing) {
+      dispatch({ type: 'SHOW_TOAST', message: copy.answerNotUnderstood });
+      return;
+    }
+
+    await finalizeExtraction(updated, skippedFields);
+  };
 
   return (
     <div className="mx-auto max-w-[1080px] space-y-8">
@@ -193,15 +245,7 @@ export function SpeakScreen() {
                 <MissingFieldPrompt
                   field={currentMissing}
                   onAnswer={(answer) => {
-                    void import('../extract/extractRecord').then(({ applyMissingFieldAnswer }) => {
-                      const updated = applyMissingFieldAnswer(
-                        extracted,
-                        currentMissing,
-                        answer,
-                        getTodayIso(),
-                      );
-                      return finalizeExtraction(updated, skippedFields);
-                    });
+                    void handleMissingFieldAnswer(extracted, currentMissing, answer);
                   }}
                   onSkip={
                     currentMissing === 'weight'

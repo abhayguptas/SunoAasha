@@ -15,6 +15,7 @@ interface UseSpeechInputOptions {
 export function useSpeechInput({ speechLang, onFinalTranscript, provider }: UseSpeechInputOptions) {
   const speechProvider = useMemo(() => provider ?? new SmartSpeechProvider(), [provider]);
   const [isListening, setIsListening] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [errorCode, setErrorCode] = useState<SpeechErrorCode | null>(null);
   const finalCallbackRef = useRef(onFinalTranscript);
@@ -37,27 +38,37 @@ export function useSpeechInput({ speechLang, onFinalTranscript, provider }: UseS
     }
     setErrorCode(null);
     setTranscript('');
+    setIsTranscribing(false);
     latestInterimRef.current = '';
     setIsListening(true);
 
     let receivedFinal = false;
+    let hadError = false;
     speechProvider.start(speechLang, {
       onInterim: (text) => {
         latestInterimRef.current = text;
         setTranscript(text);
       },
+      onTranscribing: () => {
+        setIsListening(false);
+        setIsTranscribing(true);
+      },
       onFinal: (text) => {
         receivedFinal = true;
+        setIsTranscribing(false);
         setTranscript(text);
         finalCallbackRef.current(text);
       },
       onError: (code) => {
+        hadError = true;
         setErrorCode(code);
         setIsListening(false);
+        setIsTranscribing(false);
       },
       onEnd: () => {
         setIsListening(false);
-        if (!receivedFinal && latestInterimRef.current.trim()) {
+        setIsTranscribing(false);
+        if (!receivedFinal && !hadError && latestInterimRef.current.trim()) {
           finalCallbackRef.current(latestInterimRef.current.trim());
         }
       },
@@ -76,6 +87,7 @@ export function useSpeechInput({ speechLang, onFinalTranscript, provider }: UseS
   return {
     isSupported: speechProvider.isSupported(),
     isListening,
+    isTranscribing,
     transcript,
     errorCode,
     start,

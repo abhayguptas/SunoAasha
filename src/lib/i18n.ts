@@ -57,6 +57,7 @@ export interface CopyBundle {
   noSpeechHeard: string;
   noHindiVoice: string;
   llmFallbackNotice: string;
+  answerNotUnderstood: string;
   parseFailed: string;
   basicModeChip: string;
   aiModeChip: string;
@@ -194,13 +195,13 @@ const hi: CopyBundle = {
   iosInstallHint: 'शेयर बटन दबाएँ, फिर होम स्क्रीन पर जोड़ें।',
   noDataSaved: 'कोई जानकारी सेव नहीं होती। ऐप बंद करने पर सब मिट जाता है।',
   noMedicalAdvice: 'यह ऐप इलाज या दवा की सलाह नहीं देता।',
-  offline:
-    'Arc/Brave ब्राउज़र में इन-ऐप माइक समर्थित नहीं है। कृपया Google Chrome में खोलें, या नीचे Wispr Flow से बोलकर विज़िट दर्ज करें:',
+  offline: 'स्पीच सेवा से संपर्क नहीं हो सका। कृपया नीचे लिखकर या Wispr Flow डिक्टेशन से विज़िट दर्ज करें:',
   micDenied: 'माइक की अनुमति नहीं मिली। लिखकर बताइए।',
   micUnsupported: 'इस ब्राउज़र में माइक उपलब्ध नहीं है। लिखकर बताइए या डेमो चलाइए।',
   noSpeechHeard: 'आवाज़ सुनाई नहीं दी। फिर बोलिए या लिखकर बताइए।',
   noHindiVoice: 'इस फ़ोन में हिंदी आवाज़ नहीं है। स्क्रीन पर पढ़ लीजिए।',
   llmFallbackNotice: 'AI सेवा उपलब्ध नहीं थी। ऑफ़लाइन नियमों से रिकॉर्ड बनाया गया।',
+  answerNotUnderstood: 'यह मान स्पष्ट नहीं था। कृपया फिर से बोलें या टाइप करें।',
   parseFailed: 'पूरा विवरण नहीं मिला। नीचे से सुधारें या फिर बोलें।',
   basicModeChip: 'AI बिना कुंजी बंद है। बेसिक मोड चालू।',
   aiModeChip: 'AI मोड चालू',
@@ -366,13 +367,13 @@ const en: CopyBundle = {
   iosInstallHint: 'Share, then Add to Home Screen.',
   noDataSaved: 'No data is saved. Closing the app clears everything.',
   noMedicalAdvice: 'This app gives no medical advice.',
-  offline:
-    'In-app mic is not supported in Arc/Brave browsers. Please open in Google Chrome, or dictate below using Wispr Flow:',
+  offline: 'Speech service could not be reached. Please type below or dictate using Wispr Flow:',
   micDenied: 'Microphone is blocked. Type instead.',
   micUnsupported: 'Microphone is unavailable in this browser. Type instead or try demo.',
   noSpeechHeard: 'No speech heard. Speak again or type instead.',
   noHindiVoice: 'This phone has no Hindi voice. Read it on screen.',
   llmFallbackNotice: 'AI parser unavailable. Parsed with offline rules.',
+  answerNotUnderstood: 'Could not read that value clearly. Speak again or type it.',
   parseFailed: 'Some details were not clear. Edit below or speak again.',
   basicModeChip: 'AI enhancement off: key not set. Basic mode.',
   aiModeChip: 'AI enhancement active',

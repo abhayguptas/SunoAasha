@@ -102,6 +102,9 @@ const NUMBER_WORDS: Record<string, number> = {
   pachas: 50,
   fifty: 50,
   पचास: 50,
+  bawan: 52,
+  बावन: 52,
+  बावंद: 52,
   saath: 60,
   sixty: 60,
   साठ: 60,
@@ -436,7 +439,7 @@ export function inferPersonType(
   if (/नवजात|navjat|newborn/i.test(lower)) {
     return 'newborn';
   }
-  if (/बच्चा|बच्ची|बेटी|बेटा|bachcha|bacha|bachchi|beti|beta|baby|child|infant/i.test(lower)) {
+  if (/बच्चा|बच्ची|बचा|बची|बेटी|बेटा|bachcha|bacha|bachchi|beti|beta|baby|child|infant/i.test(lower)) {
     if (ageDays !== null && ageDays <= NEWBORN_MAX_DAYS && ageMonths === null) {
       return 'newborn';
     }

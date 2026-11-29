@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Mic, Square } from 'lucide-react';
+import { Mic, RefreshCw, Square } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { SpeakerButton } from '../../components/SpeakerButton';
 import { formatAskField, t } from '../../lib/i18n';
-import { speakText } from '../../lib/tts';
+import { speakText, stopSpeaking } from '../../lib/tts';
 import { useAppState } from '../../state/context';
 import type { MissingFieldKey } from '../../types';
 import { useSpeechInput } from './useSpeechInput';
@@ -41,7 +41,20 @@ export function MissingFieldPrompt({
         dispatch({ type: 'SHOW_TOAST', message: copy.noHindiVoice });
       }
     });
+    return () => {
+      stopSpeaking();
+    };
   }, [question, state.lang, dispatch, copy.noHindiVoice]);
+
+  const statusText = speech.isTranscribing
+    ? copy.understanding
+    : speech.errorCode === 'no_speech'
+      ? copy.noSpeechHeard
+      : speech.errorCode === 'mic_denied'
+        ? copy.micDenied
+        : speech.errorCode === 'network'
+          ? copy.offline
+          : speech.transcript;
 
   return (
     <section
@@ -57,14 +70,21 @@ export function MissingFieldPrompt({
         {speech.isSupported && (
           <button
             type="button"
+            disabled={speech.isTranscribing}
             aria-pressed={speech.isListening}
             onClick={() => {
+              stopSpeaking();
               if (speech.isListening) speech.stop();
               else speech.start();
             }}
-            className="touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] bg-[var(--voice)] px-4 py-3 font-semibold text-[var(--ink-on-voice)]"
+            className="touch-target inline-flex items-center gap-2 rounded-[var(--radius-btn)] bg-[var(--voice)] px-4 py-3 font-semibold text-[var(--ink-on-voice)] disabled:opacity-75"
           >
-            {speech.isListening ? (
+            {speech.isTranscribing ? (
+              <>
+                <RefreshCw aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" />
+                <span>{copy.understanding}</span>
+              </>
+            ) : speech.isListening ? (
               <>
                 <Square aria-hidden="true" className="h-4 w-4 fill-current" />
                 <span>{copy.stopListening}</span>
@@ -77,8 +97,8 @@ export function MissingFieldPrompt({
             )}
           </button>
         )}
-        {speech.transcript && (
-          <span className="text-[1rem] text-[var(--ink-muted)]">{speech.transcript}</span>
+        {statusText && !speech.isTranscribing && (
+          <span className="text-[1rem] text-[var(--ink-muted)]">{statusText}</span>
         )}
       </div>
 
