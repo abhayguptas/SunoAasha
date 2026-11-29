@@ -14,7 +14,7 @@ export function QuickScenariosGrid({ onSelectSample }: QuickScenariosGridProps) 
   const copy = t(state.lang);
 
   return (
-    <div className="w-full space-y-2.5 pt-1 text-start">
+    <div className="mt-1 w-full space-y-2.5 border-t border-[var(--line)] pt-4 text-start">
       <p className="text-[0.875rem] font-semibold text-[var(--ink-muted)]">
         {copy.demoSamplesLabel}
       </p>

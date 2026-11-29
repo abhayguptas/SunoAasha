@@ -219,16 +219,16 @@ export function SpeakScreen() {
   };
 
   return (
-    <div className="mx-auto max-w-[1080px]">
+    <div className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col">
       <div
         className={
           showRightPanel
-            ? 'mx-auto max-w-[720px] space-y-6 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
-            : 'mx-auto max-w-[540px]'
+            ? 'mx-auto w-full max-w-[720px] space-y-6 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-8 lg:space-y-0'
+            : 'mx-auto my-auto flex w-full max-w-[540px] flex-col py-2'
         }
       >
         <section
-          className={`flex flex-col items-center gap-5 pt-1 text-center ${
+          className={`flex flex-col items-center gap-5 text-center ${
             showRightPanel ? 'hidden lg:flex' : ''
           }`}
         >

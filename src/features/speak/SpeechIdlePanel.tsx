@@ -62,10 +62,10 @@ export function SpeechIdlePanel({
   };
 
   return (
-    <div className="flex w-full max-w-[520px] flex-col items-center gap-6">
+    <div className="flex w-full max-w-[520px] flex-col items-center gap-5 sm:gap-6">
       <SpeechLangSwitch />
 
-      <div className="space-y-1.5 text-center">
+      <div className="space-y-1 text-center">
         <h1 className="text-[1.625rem] font-bold tracking-tight text-[var(--ink)] sm:text-[1.875rem]">
           {copy.aiGreetPrefix}{' '}
           <span className="border-b-2 border-[var(--teal)] px-0.5 text-[var(--teal)]">
@@ -78,13 +78,15 @@ export function SpeechIdlePanel({
         </p>
       </div>
 
-      <MicOrb
-        mode={mode}
-        label={orbLabel}
-        stopLabel={copy.stopListening}
-        onPress={onToggleMic}
-        disabled={mode === 'processing'}
-      />
+      <div className="py-1">
+        <MicOrb
+          mode={mode}
+          label={orbLabel}
+          stopLabel={copy.stopListening}
+          onPress={onToggleMic}
+          disabled={mode === 'processing'}
+        />
+      </div>
 
       <div className="grid w-full max-w-[380px] grid-cols-2 gap-2.5">
         <button
