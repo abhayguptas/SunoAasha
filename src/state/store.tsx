@@ -38,19 +38,31 @@ export function AppProvider({ children }: AppProviderProps) {
 
     void fetch('/api/health', { signal: controller.signal })
       .then(async (res) => {
-        if (!res.ok) return { aiAvailable: false, modelName: 'Sakhi Rules Engine' };
-        const data = (await res.json()) as { aiAvailable?: boolean; modelName?: string };
+        if (!res.ok) {
+          return { aiAvailable: false, sttAvailable: false, modelName: 'Sakhi Rules Engine' };
+        }
+        const data = (await res.json()) as {
+          aiAvailable?: boolean;
+          sttAvailable?: boolean;
+          modelName?: string;
+        };
         return {
           aiAvailable: Boolean(data.aiAvailable),
+          sttAvailable: Boolean(data.sttAvailable),
           modelName: data.modelName ?? 'Sakhi Rules Engine',
         };
       })
-      .catch(() => ({ aiAvailable: false, modelName: 'Sakhi Rules Engine' }))
+      .catch(() => ({
+        aiAvailable: false,
+        sttAvailable: false,
+        modelName: 'Sakhi Rules Engine',
+      }))
       .then((result) => {
         if (active) {
           dispatch({
             type: 'SET_HEALTH',
             aiAvailable: result.aiAvailable,
+            sttAvailable: result.sttAvailable,
             modelName: result.modelName,
           });
         }

@@ -9,4 +9,5 @@ docs
 coverage
 out
 video
+public/launch-audio.wav
 *.log

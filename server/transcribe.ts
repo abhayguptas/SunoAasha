@@ -27,7 +27,7 @@ export async function handleTranscribeRequest(
   env: ServerEnv,
 ): Promise<void> {
   if (!env.GROQ_API_KEY) {
-    res.status(501).json({ error: 'groq_not_configured' });
+    res.status(501).json({ error: 'key_not_set' });
     return;
   }
 

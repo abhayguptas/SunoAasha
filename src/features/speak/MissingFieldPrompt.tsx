@@ -28,6 +28,7 @@ export function MissingFieldPrompt({
 
   const speech = useSpeechInput({
     speechLang: state.speechLang,
+    preferServerStt: state.sttAvailable,
     onFinalTranscript: (text) => {
       setAnswer(text);
       onAnswer(text);

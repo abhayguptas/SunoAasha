@@ -93,6 +93,7 @@ export function SpeakScreen() {
 
   const speech = useSpeechInput({
     speechLang: state.speechLang,
+    preferServerStt: state.sttAvailable,
     onFinalTranscript: (text) => {
       setDraftText(text);
       processTranscript(text);

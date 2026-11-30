@@ -201,7 +201,7 @@ export class ServerWhisperProvider implements SpeechInputProvider {
       });
 
       if (!res.ok) {
-        callbacks.onError('network');
+        callbacks.onError(res.status === 501 ? 'unsupported' : 'network');
         callbacks.onEnd();
         return;
       }
@@ -416,16 +416,33 @@ export class WebSpeechProvider implements SpeechInputProvider {
 export class SmartSpeechProvider implements SpeechInputProvider {
   private serverProvider = new ServerWhisperProvider();
   private webSpeechProvider = new WebSpeechProvider();
+  private preferServer = false;
+
+  constructor(preferServer = false) {
+    this.preferServer = preferServer;
+  }
+
+  setPreferServer(preferServer: boolean): void {
+    this.preferServer = preferServer;
+  }
 
   isSupported(): boolean {
-    return this.serverProvider.isSupported() || this.webSpeechProvider.isSupported();
+    if (this.preferServer) {
+      return this.serverProvider.isSupported() || this.webSpeechProvider.isSupported();
+    }
+    return this.webSpeechProvider.isSupported() || this.serverProvider.isSupported();
   }
 
   start(lang: SpeechLang, callbacks: SpeechCallbacks): void {
-    if (this.serverProvider.isSupported()) {
+    if (this.preferServer && this.serverProvider.isSupported()) {
+      this.serverProvider.start(lang, callbacks);
+    } else if (this.webSpeechProvider.isSupported()) {
+      this.webSpeechProvider.start(lang, callbacks);
+    } else if (this.serverProvider.isSupported()) {
       this.serverProvider.start(lang, callbacks);
     } else {
-      this.webSpeechProvider.start(lang, callbacks);
+      callbacks.onError('unsupported');
+      callbacks.onEnd();
     }
   }
 

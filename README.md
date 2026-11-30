@@ -36,7 +36,7 @@ For local development and verification:
 
 | Mode | Configuration | Behavior |
 | --- | --- | --- |
-| **Basic Mode (Default)** | No API key configured | Deterministic rules parser (`src/lib/parseHindi.ts`), browser Web Speech API, Hindi TTS read-back, input checks, all 3 outputs, and NHM schedules run offline and locally (`POST /api/extract` returns `501 {"error":"key_not_set"}` and triggers rules fallback cleanly). |
+| **Basic Mode (Default)** | No API key configured | Shows `Key not set` (`बेसिक मोड`) in the header; deterministic rules parser (`src/lib/parseHindi.ts`), browser Web Speech API, Hindi TTS read-back, input checks, all 3 outputs, and NHM schedules run locally (`POST /api/extract` and `POST /api/transcribe` return `501 {"error":"key_not_set"}` and fall back cleanly). |
 | **AI-Enhanced Mode** | `GEMINI_API_KEY` (or `GROQ_API_KEY`) set | Enables Zod-validated LLM semantic extraction via `gemini-2.5-flash` (or open-weight Groq models configured via env) for natural, multi-sentence speech, plus server-side audio transcription when `GROQ_API_KEY` is provided. |
 
 ## Field Context

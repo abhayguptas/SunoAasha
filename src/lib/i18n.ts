@@ -7,6 +7,7 @@ export interface CopyBundle {
   aiGreetSuffix: string;
   aiSubtitle: string;
   statusReady: string;
+  statusBasic: string;
   statusOffline: string;
   sakhiAsksPrefix: string;
   greetingMorning: string;
@@ -159,6 +160,7 @@ const hi: CopyBundle = {
   aiGreetSuffix: 'हूँ',
   aiSubtitle: 'आपकी विज़िट लिखने की साथी — एक बार बोलिए, रिकॉर्ड तैयार।',
   statusReady: 'तैयार',
+  statusBasic: 'बेसिक मोड',
   statusOffline: 'ऑफ़लाइन',
   sakhiAsksPrefix: 'सखी पूछ रही है:',
   greetingMorning: 'सुप्रभात, आशा साथी',
@@ -335,6 +337,7 @@ const en: CopyBundle = {
   aiGreetSuffix: '',
   aiSubtitle: 'Your home-visit recordkeeping companion — speak once, records ready.',
   statusReady: 'Ready',
+  statusBasic: 'Key not set',
   statusOffline: 'Offline',
   sakhiAsksPrefix: 'Sakhi asks:',
   greetingMorning: 'Good morning, ASHA',

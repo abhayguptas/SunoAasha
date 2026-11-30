@@ -6,6 +6,7 @@ export interface AppState {
   activeTab: ActiveTab;
   speechLang: 'hi-IN' | 'en-IN';
   aiAvailable: boolean;
+  sttAvailable: boolean;
   modelName: string;
   healthChecked: boolean;
   isOffline: boolean;
@@ -18,7 +19,7 @@ export type AppAction =
   | { type: 'SET_LANG'; lang: Lang }
   | { type: 'SET_TAB'; tab: ActiveTab }
   | { type: 'SET_SPEECH_LANG'; speechLang: 'hi-IN' | 'en-IN' }
-  | { type: 'SET_HEALTH'; aiAvailable: boolean; modelName: string }
+  | { type: 'SET_HEALTH'; aiAvailable: boolean; sttAvailable: boolean; modelName: string }
   | { type: 'SET_OFFLINE'; isOffline: boolean }
   | { type: 'ADD_VISIT'; record: VisitRecord; followUps: FollowUp[] }
   | { type: 'MARK_FOLLOWUP_DONE'; id: string }
@@ -31,6 +32,7 @@ export function createInitialState(): AppState {
     activeTab: 'speak',
     speechLang: 'hi-IN',
     aiAvailable: false,
+    sttAvailable: false,
     modelName: 'Sakhi Rules Engine',
     healthChecked: false,
     isOffline: typeof navigator !== 'undefined' ? !navigator.onLine : false,
@@ -52,6 +54,7 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         aiAvailable: action.aiAvailable,
+        sttAvailable: action.sttAvailable,
         modelName: action.modelName,
         healthChecked: true,
       };

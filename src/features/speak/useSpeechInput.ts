@@ -8,12 +8,24 @@ import {
 
 interface UseSpeechInputOptions {
   speechLang: SpeechLang;
+  preferServerStt?: boolean;
   onFinalTranscript: (text: string) => void;
   provider?: SpeechInputProvider;
 }
 
-export function useSpeechInput({ speechLang, onFinalTranscript, provider }: UseSpeechInputOptions) {
+export function useSpeechInput({
+  speechLang,
+  preferServerStt = false,
+  onFinalTranscript,
+  provider,
+}: UseSpeechInputOptions) {
   const speechProvider = useMemo(() => provider ?? new SmartSpeechProvider(), [provider]);
+
+  useEffect(() => {
+    if (!provider && speechProvider instanceof SmartSpeechProvider) {
+      speechProvider.setPreferServer(preferServerStt);
+    }
+  }, [preferServerStt, provider, speechProvider]);
   const [isListening, setIsListening] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [transcript, setTranscript] = useState('');

@@ -51,19 +51,40 @@ export function Header() {
         <div className="flex items-center gap-2">
           <div
             role="status"
-            aria-label={state.isOffline ? copy.statusOffline : copy.statusReady}
+            aria-label={
+              state.isOffline
+                ? copy.statusOffline
+                : state.healthChecked && !state.aiAvailable
+                  ? copy.statusBasic
+                  : copy.statusReady
+            }
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold ${
               state.isOffline
                 ? 'bg-[var(--alert-bg)] text-[var(--alert)]'
-                : 'bg-[var(--ok-bg)] text-[var(--ok)]'
+                : state.healthChecked && !state.aiAvailable
+                  ? 'bg-[var(--mist)] text-[var(--ink-muted)]'
+                  : 'bg-[var(--ok-bg)] text-[var(--ok)]'
             }`}
           >
             {state.isOffline ? (
               <WifiOff aria-hidden="true" strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0" />
             ) : (
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[var(--ok)]" />
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 shrink-0 rounded-full ${
+                  state.healthChecked && !state.aiAvailable
+                    ? 'bg-[var(--ink-muted)]'
+                    : 'bg-[var(--ok)]'
+                }`}
+              />
             )}
-            <span>{state.isOffline ? copy.statusOffline : copy.statusReady}</span>
+            <span>
+              {state.isOffline
+                ? copy.statusOffline
+                : state.healthChecked && !state.aiAvailable
+                  ? copy.statusBasic
+                  : copy.statusReady}
+            </span>
           </div>
 
           <LangToggle />
