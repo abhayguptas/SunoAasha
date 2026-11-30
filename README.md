@@ -4,6 +4,16 @@ After a home visit, an ASHA worker speaks one update in Hindi, Hinglish, or Engl
 
 > **Privacy & Clinical Safety:** Gives no medical advice—only restates the worker's words and official NHM/MoHFW schedules. **Zero data is saved**; all session state stays strictly in memory.
 
+<p align="center">
+  <a href="./out/sunoasha-launch-reel.mp4" title="Watch the 32s 1080p 60fps Launch Reel with audio">
+    <img src="./docs/launch-reel.gif" alt="SunoASHA 32s Product Launch Reel" width="320" />
+  </a>
+  <br />
+  <sub>
+    <a href="./out/sunoasha-launch-reel.mp4">▶ Watch 32s Launch Reel (1080×1920 @ 60fps with audio)</a>
+  </sub>
+</p>
+
 ## Quickstart
 
 Run locally with a single command (zero API keys required):
