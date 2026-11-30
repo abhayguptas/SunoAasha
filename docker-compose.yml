@@ -9,12 +9,15 @@ services:
       GROQ_API_BASE_URL: ${GROQ_API_BASE_URL:-https://api.groq.com/openai/v1}
       GROQ_EXTRACT_MODEL: ${GROQ_EXTRACT_MODEL:-qwen/qwen3.8-27b}
       GROQ_WHISPER_MODEL: ${GROQ_WHISPER_MODEL:-whisper-large-v3}
+      GROQ_EXTRACT_SYSTEM_PROMPT: ${GROQ_EXTRACT_SYSTEM_PROMPT:-}
+      WHISPER_PROMPT_HI: ${WHISPER_PROMPT_HI:-}
+      WHISPER_PROMPT_EN: ${WHISPER_PROMPT_EN:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_API_BASE_URL: ${GEMINI_API_BASE_URL:-https://generativelanguage.googleapis.com/v1beta}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
       ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-}
     healthcheck:
-      test: ['CMD', 'wget', '-qO-', 'http://localhost:8080/api/health']
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/api/health']
       interval: 30s
       timeout: 5s
       retries: 3
