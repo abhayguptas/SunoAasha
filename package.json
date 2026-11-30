@@ -16,7 +16,8 @@
     "test": "vitest run",
     "generate-icons": "pwa-assets-generator",
     "generate-og": "node scripts/make-og.mjs",
-    "render:video": "node scripts/renderVideo.mjs"
+    "render:video": "node scripts/renderVideo.mjs",
+    "render:walkthrough": "node scripts/renderWalkthrough.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-devanagari": "^5.3.0",

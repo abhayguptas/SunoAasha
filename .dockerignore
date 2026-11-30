@@ -10,4 +10,6 @@ coverage
 out
 video
 public/launch-audio.wav
+public/walkthrough-audio.wav
+scratch
 *.log
